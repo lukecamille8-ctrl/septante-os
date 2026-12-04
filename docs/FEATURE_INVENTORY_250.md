@@ -2,7 +2,7 @@
 
 This inventory tracks 200 additional implementation capabilities (F201–F400) and 50 behavior-adaptive capabilities (B401–B450) against the full Septante product requirements. Some entries overlap or elaborate master-spec requirements rather than being net-new; `docs/MASTER_SPEC_TRACEABILITY.md` maps the full master checklist and flags material overlaps. The inventory reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. It is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. The Phase column is product priority; planned labels in Verification indicate the current implementation queue and may differ where an item is deferred or pulled forward. Status labels are **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**; short evidence or limitations may follow a label.
 
-Current verification roll-up: **46 implemented, 52 tested, 151 planned, and 1 blocked** (250 unique IDs). This inventory is not evidence that all master-spec requirements are complete; see the separate 197-item traceability matrix.
+Current verification roll-up: **46 implemented, 78 tested, 125 planned, and 1 blocked** (250 unique IDs). This inventory is not evidence that all master-spec requirements are complete; see the separate 197-item traceability matrix.
 
 ## Additional 200
 
@@ -107,10 +107,10 @@ Current verification roll-up: **46 implemented, 52 tested, 151 planned, and 1 bl
 | F297 | P1 | CSV to table preview | Local parser | Tested; quoted fields, escaped quotes, multiline cells and uneven rows |
 | F298 | P1 | Table to CSV export | Local formatter | Tested; Markdown table rows and CSV escaping |
 | F299 | P1 | Markdown to plain text | Local parser | Tested; common headings/lists/links/images/code markers |
-| F300 | P1 | Plain text to Markdown | Local formatter | P1 planned |
-| F301 | P1 | Markdown table preview | Result Window | P1 planned |
+| F300 | P1 | Plain text to Markdown | Local formatter | Tested; paragraph joining plus ATX heading and bullet/numbering normalization; no full Markdown parse |
+| F301 | P1 | Markdown table preview | Result Window | Tested; aligned plain-text grid for simple pipe tables; not rendered Markdown and no full spec support |
 | F302 | P1 | Code block preview | Result Window | P1 planned |
-| F303 | P1 | Diff preview | Local text tools | P1 planned |
+| F303 | P1 | Diff preview | Local text tools | Tested; line-level LCS preview, capped at 120 lines per side |
 | F304 | P1 | Character count | Local text tools | Tested; preview counts Unicode code points |
 | F305 | P1 | Word count | Local Unicode tokenizer | Tested; Unicode letters/numbers and combining marks |
 | F306 | P1 | Reading-time estimate | Local text tools | Tested; heuristic 200 words/minute |
@@ -118,14 +118,14 @@ Current verification roll-up: **46 implemented, 52 tested, 151 planned, and 1 bl
 | F308 | P1 | Byte count | Local text tools | Tested; UTF-8 bytes |
 | F309 | P1 | Sentence count | Local text tools | Tested; heuristic punctuation segmentation |
 | F310 | P1 | Paragraph count | Local text tools | Tested; blank-line segmentation |
-| F311 | P1 | Unicode character inspector | Unicode API | P1 planned |
-| F312 | P1 | Invisible-character viewer | Unicode API | P1 planned |
-| F313 | P1 | RTL text isolation | Layout direction | P1 planned |
-| F314 | P1 | Locale-aware capitalization | Locale API | P1 planned |
-| F315 | P1 | Locale-aware number format | Locale API | P1 planned |
-| F316 | P1 | Locale-aware date format | Locale API | P1 planned |
-| F317 | P1 | Locale-aware sort | Locale API | P1 planned |
-| F318 | P1 | Bidi text safety preview | Android bidi | P1 planned |
+| F311 | P1 | Unicode character inspector | Unicode API | Tested; names and code points, capped at 256 entries |
+| F312 | P1 | Invisible-character viewer | Unicode API | Tested; escapes format/control characters in preview |
+| F313 | P1 | RTL text isolation | Layout direction | Tested; wraps preview in U+2067/U+2069 isolate markers |
+| F314 | P1 | Locale-aware capitalization | Locale API | Tested; locale-tagged upper/lower/title preview |
+| F315 | P1 | Locale-aware number format | Locale API | Tested; platform locale data; dot-decimal input only |
+| F316 | P1 | Locale-aware date format | Locale API | Tested; ISO input formatted with platform locale data |
+| F317 | P1 | Locale-aware sort | Locale API | Tested; first line is the locale tag; platform collation |
+| F318 | P1 | Bidi text safety preview | Android bidi | Tested; counts and reveals common bidi controls, not a spoofing verdict |
 | F319 | P1 | Keyboard language quick switch | Subtype manager | P0 planned |
 | F320 | P1 | Language layout preview | Layout manager | P1 planned |
 | F321 | P1 | Regional spelling variant | Dictionary provider | P1 planned |
@@ -156,7 +156,7 @@ Current verification roll-up: **46 implemented, 52 tested, 151 planned, and 1 bl
 | F346 | P1 | Search result card | Provider adapter | P2 planned |
 | F347 | P1 | URL preview card | Network provider | P2 planned |
 | F348 | P1 | Tracking parameter removal | Local URL parser | Tested; removes common UTM/ad query parameters and preserves other URL components |
-| F349 | P1 | Address format preview | Locale/address tools | P1 planned |
+| F349 | P1 | Address format preview | Locale/address tools | Tested; envelope/form layout for US, GB, DE, FR, JP, CA and AU only; no geocoding or address validation |
 | F350 | P1 | Date difference preview | Local date parser | Tested; signed ISO date difference in days |
 | F351 | P1 | Time zone conversion | Local timezone API | Tested; IANA zones, rejects ambiguous/nonexistent local times |
 | F352 | P1 | Currency conversion | Configured provider | P2 planned |
@@ -170,25 +170,25 @@ Current verification roll-up: **46 implemented, 52 tested, 151 planned, and 1 bl
 | F360 | P1 | Percentage change calculation | Expression parser | Tested; positive/negative change from a baseline |
 | F361 | P1 | Tax calculation | Expression/parser | Tested; percentage added to an amount, rounded to cents |
 | F362 | P1 | Tip calculation | Expression/parser | Tested; percentage and optional even split, rounded to cents |
-| F363 | P1 | Loan amortization preview | Local finance calculator | P1 planned |
+| F363 | P1 | Loan amortization preview | Local finance calculator | Tested; fixed-rate equal monthly payment, interest and total; no schedule table, taxes, fees or insurance |
 | F364 | P1 | Date arithmetic | Local date API | Tested; ISO date plus/minus days, weeks, months or years |
-| F365 | P1 | Time duration arithmetic | Local date API | P1 planned |
+| F365 | P1 | Time duration arithmetic | Local date API | Tested; clock and compact unit durations |
 | F366 | P1 | Equation solve preview | Expression/provider | P2 planned |
 | F367 | P1 | LaTeX conversion | Expression/provider | P2 planned |
 | F368 | P1 | Code format preview | Language/provider | P2 planned |
 | F369 | P1 | Code explain preview | Provider adapter | P2 planned |
 | F370 | P1 | Code debug preview | Provider adapter | P2 planned |
-| F371 | P1 | Developer log formatting | Local text tools | P1 planned |
-| F372 | P1 | JSON log redaction | Local text tools | P1 planned |
-| F373 | P1 | Secret-pattern redaction | Local text tools | P1 planned |
-| F374 | P1 | HTTP header redaction | Local text tools | P1 planned |
-| F375 | P1 | Stack trace summary | Provider adapter | P2 planned |
-| F376 | P1 | Shell-command safety preview | Local parser | P2 planned |
-| F377 | P1 | SQL format preview | Local formatter | P1 planned |
-| F378 | P1 | SQL injection warning | Static analyzer | P2 planned |
-| F379 | P1 | Regex test preview | Java regex | P1 planned |
+| F371 | P1 | Developer log formatting | Local text tools | Tested; ISO and logcat line alignment with normalized levels; lines without a detected timestamp fail closed |
+| F372 | P1 | JSON log redaction | Local text tools | Tested; listed secret field names only |
+| F373 | P1 | Secret-pattern redaction | Local text tools | Tested; fixed pattern list; pattern-only coverage |
+| F374 | P1 | HTTP header redaction | Local text tools | Tested; listed header names; headers only |
+| F375 | P1 | Stack trace summary | Provider adapter | Tested; static local frame summary only; no provider, deobfuscation or minified-frame resolution |
+| F376 | P1 | Shell-command safety preview | Local parser | Tested; fixed pattern list with nothing executed; a clean result does not prove a command is safe |
+| F377 | P1 | SQL format preview | Local formatter | Tested; clause-per-line formatting with literals and comments preserved; unbalanced quotes and non-SQL fail closed |
+| F378 | P1 | SQL injection warning | Static analyzer | Tested; static pattern scan of pasted text only; no query executed and a clean result is not a guarantee |
+| F379 | P1 | Regex test preview | Java regex | Tested; 128-char pattern and 4,096-char subject caps; ambiguous quantifiers rejected |
 | F380 | P1 | Regex explanation | Provider adapter | P2 planned |
-| F381 | P1 | Cron expression preview | Local parser | P1 planned |
+| F381 | P1 | Cron expression preview | Local parser | Tested; five-field minute schedules; next five local times |
 | F382 | P1 | UUID generation | Java UUID | Tested; generated locally on explicit action |
 | F383 | P1 | Timestamp conversion | Java time | Tested; explicit epoch seconds/milliseconds or ISO instant to UTC |
 | F384 | P1 | Base64 encode/decode | Java Base64 | Tested; UTF-8 input/output, malformed decode fails closed |
@@ -196,8 +196,8 @@ Current verification roll-up: **46 implemented, 52 tested, 151 planned, and 1 bl
 | F386 | P1 | Hash preview | Java crypto | Tested; local SHA-256 digest preview |
 | F387 | P1 | File-size converter | Local converter | Tested; SI and IEC units, no filesystem access |
 | F388 | P1 | Color conversion | Local converter | Tested; six-digit hex/RGB to HEX, RGB and HSL |
-| F389 | P1 | Hex color preview | Local converter | P1 planned |
-| F390 | P1 | DPI/PPI converter | Local converter | P1 planned |
+| F389 | P1 | Hex color preview | Local converter | Tested; luminance and WCAG contrast text preview for six/three-digit hex and rgb(); no color swatch is rendered |
+| F390 | P1 | DPI/PPI converter | Local converter | Tested; pixel-density and physical-length forms |
 | F391 | P1 | Audio waveform preview | Media provider | P2 planned |
 | F392 | P1 | Video caption preview | Media provider | P2 planned |
 | F393 | P1 | Image crop preview | Android image APIs | P2 planned |

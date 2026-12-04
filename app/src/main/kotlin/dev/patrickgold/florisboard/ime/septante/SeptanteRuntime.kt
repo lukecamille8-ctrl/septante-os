@@ -152,7 +152,8 @@ object SeptanteRuntime {
         if (output == null) {
             _windowState.value = current.copy(
                 status = SeptanteWindowStatus.ERROR,
-                notice = "This tool could not process the current text",
+                notice = SeptanteLocalTextTools.usage(actionId)
+                    ?: "This tool could not process the current text",
             )
             return
         }
