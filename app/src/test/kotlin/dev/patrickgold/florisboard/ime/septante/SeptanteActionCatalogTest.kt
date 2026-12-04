@@ -56,6 +56,13 @@ class SeptanteActionCatalogTest {
         assertTrue(SeptanteActionCatalog.search("diff").any { it.id == "text-diff" })
         assertTrue(SeptanteActionCatalog.search("locale sort").any { it.id == "text-locale-sort" })
         assertTrue(SeptanteActionCatalog.search("duration").any { it.id == "text-duration" })
+        assertTrue(SeptanteActionCatalog.search("loan amortization").any { it.id == "finance-loan" })
+        assertTrue(SeptanteActionCatalog.search("sql format").any { it.id == "text-sql-format" })
+        assertTrue(SeptanteActionCatalog.search("stack trace").any { it.id == "text-stack-trace" })
+        assertTrue(SeptanteActionCatalog.search("shell safety").any { it.id == "text-shell-safety" })
+        assertTrue(SeptanteActionCatalog.search("address format").any { it.id == "text-address-format" })
+        assertTrue(SeptanteActionCatalog.search("markdown table").any { it.id == "text-md-preview" })
+        assertTrue(SeptanteActionCatalog.search("contrast preview").any { it.id == "color-preview" })
         assertFalse(SeptanteActionCatalog.search("not-a-real-action").isNotEmpty())
     }
 

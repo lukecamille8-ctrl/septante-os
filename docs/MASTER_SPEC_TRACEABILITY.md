@@ -2,7 +2,7 @@
 
 This matrix transcribes all 197 unchecked acceptance items in Section 26 of the supplied 4 December 2026 master specification. Statuses are against this Android repository and its current source/tests; a broad existing FlorisBoard capability is not treated as a Septante-specific implementation. `Partial` means only the named subset is present. `Planned` means no complete implementation was verified. `Blocked` means a missing platform/provider prevents this repository from delivering the specified surface. `Not applicable` means the capability is not offered or claimed. This matrix covers every Section 26 checkbox line-by-line; it does not assert that every non-checklist narrative requirement in Sections 0–34 is implemented.
 
-Current checklist status: **14 implemented, 43 partial, 129 planned, 8 blocked, 2 deferred, and 1 not applicable**. These counts describe the 197 Section 26 checklist lines only, not the broader narrative requirements or the separate 250-item inventory.
+Current checklist status: **14 implemented, 45 partial, 127 planned, 8 blocked, 2 deferred, and 1 not applicable**. These counts describe the 197 Section 26 checklist lines only, not the broader narrative requirements or the separate 250-item inventory.
 
 | # | Specification requirement | Status | Evidence / limitation |
 |---:|---|---|---|
@@ -57,7 +57,7 @@ Current checklist status: **14 implemented, 43 partial, 129 planned, 8 blocked, 
 | 49 | Sentence-level recommendations. | Planned | See `FEATURE_STATUS.md`; unsupported host-editor ranges fail closed. |
 | 50 | Paragraph/document recommendations. | Planned | See `FEATURE_STATUS.md`; unsupported host-editor ranges fail closed. |
 | 51 | Email/message recommendations. | Planned | See `FEATURE_STATUS.md`; unsupported host-editor ranges fail closed. |
-| 52 | URL/address/date/number/equation/code/table actions. | Planned | See `FEATURE_STATUS.md`; unsupported host-editor ranges fail closed. |
+| 52 | URL/address/date/number/equation/code/table actions. | Partial | Local Result Window previews cover address layout, pipe tables, SQL/code formatting, locale dates and numbers; equation solving and host-editor contextual actions beyond selection-based local tools are absent. |
 | 53 | Free-form custom instruction. | Planned | See `FEATURE_STATUS.md`; unsupported host-editor ranges fail closed. |
 | 54 | Chained transformations. | Planned | See `FEATURE_STATUS.md`; unsupported host-editor ranges fail closed. |
 | 55 | Saved personal Skills. | Planned | See `FEATURE_STATUS.md`; unsupported host-editor ranges fail closed. |
@@ -166,7 +166,7 @@ Current checklist status: **14 implemented, 43 partial, 129 planned, 8 blocked, 
 | 158 | Algebra/solve/factor/graph. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
 | 159 | Percent/ratio/statistics. | Partial | Local percentage-of/change, tax/tip arithmetic, common unit conversions, ISO date arithmetic/time-zone conversion and text statistics are available; currency and general ratio tools remain absent. |
 | 160 | Units and currency. | Partial | Currency is not implemented (no rate provider); local length/weight/volume/temperature/base, file-size and DPI/PPI conversions are available. |
-| 161 | Loan/interest/savings. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
+| 161 | Loan/interest/savings. | Partial | Fixed-rate loan amortization (monthly payment, total interest, total paid) is a tested local preview; savings goals, other interest shapes and currency/locale selection are absent. |
 | 162 | Date/time/timezone. | Partial | Local ISO date difference/arithmetic, IANA time-zone conversion, Unix/ISO timestamp conversion and duration arithmetic are implemented and tested; scheduling, recurrence, world clocks and calendar integration are absent. |
 | 163 | Search/web results and embedded reader. | Partial | Google browser handoff is explicit; inline search results/reader are absent. |
 | 164 | Sources/citations/freshness. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |

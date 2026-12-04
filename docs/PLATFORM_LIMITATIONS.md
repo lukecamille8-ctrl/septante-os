@@ -26,8 +26,32 @@
   ISO/Gregorian `java.time` behavior, and timestamps require an explicit Unix unit
   or ISO instant.
 - File-size conversion uses SI/IEC byte units entered as text, not actual file
-  metadata. Color conversion accepts six-digit hex or `rgb(...)`; it reports
-  HSL values as text and does not render a swatch or support alpha/short hex.
+  metadata. Color conversion accepts six-digit hex, three-digit hex or
+  `rgb(...)`; it reports HSL values as text and does not render a swatch or
+  support alpha. The color preview computes WCAG relative luminance and
+  contrast ratios as text from the parsed value only; it shows no rendered
+  color and does not judge any real UI context.
+- Loan amortization accepts one fixed-rate principal, annual percentage rate
+  and term in months, and returns the equal monthly payment, total interest and
+  total paid (zero rate supported). It has no amortization schedule table,
+  compounding options, taxes, fees, insurance or currency/locale selection.
+- Address formatting accepts explicit `country`/`name`/`street`/`locality`/
+  `region`/`postal` key/value lines and supports only US, GB, DE, FR, JP, CA
+  and AU layouts. It does not geocode, validate or look up postal codes, and
+  unknown countries or malformed input fail closed.
+- Plain text to Markdown joins wrapped paragraphs and normalizes ATX headings,
+  bullets and numbering only; Markdown table preview renders an aligned
+  plain-text grid for simple pipe tables. Neither is a full Markdown parser or
+  a rendered Markdown view, and both reject input that does not match.
+- SQL formatting splits statements and places major clauses on new lines while
+  preserving string literals and comments, but it is not a full SQL parser and
+  rejects unbalanced quotes or text without SQL keywords. Log formatting
+  requires a detected ISO or logcat timestamp per line and normalizes level
+  names; stack trace summarizing is static text analysis that does not
+  deobfuscate, symbolicate or resolve minified frames. Shell safety and SQL
+  injection scans are fixed pattern lists over pasted text that execute
+  nothing: a clean result proves nothing about real safety, unlisted patterns
+  are missed, and only the listed shapes are reported.
 - CSV conversion supports strict comma-separated fields, double-quoted values
   and doubled quote escapes; Markdown conversion handles simple pipe tables and
   does not implement the full Markdown specification.

@@ -67,10 +67,16 @@ object SeptanteLocalTextTools {
                 ?: SeptanteLocalDataFormats.execute(actionId, source)
                 ?: SeptanteUnicodeTools.execute(actionId, source)
                 ?: SeptanteLocalPreviewTools.execute(actionId, source)
+                ?: SeptanteDeveloperTools.execute(actionId, source)
+                ?: SeptanteMarkupTools.execute(actionId, source)
         }?.takeIf { it.length <= SeptanteTextLimits.MAX_TEXT_LENGTH }
     }
 
-    fun usage(actionId: String): String? = SeptanteLocalPreviewTools.usage(actionId)
+    fun usage(actionId: String): String? =
+        SeptanteLocalPreviewTools.usage(actionId)
+            ?: SeptanteDeveloperTools.usage(actionId)
+            ?: SeptanteMarkupTools.usage(actionId)
+            ?: SeptanteLocalFormatConverters.usage(actionId)
 
     private fun analyze(source: String): String {
         val trimmed = source.trim()

@@ -61,6 +61,7 @@ object SeptanteLocalConversions {
         "unit-hex-decimal" -> convertHexDecimal(source)
         "finance-tax" -> calculateFinance(source, "tax")
         "finance-tip" -> calculateFinance(source, "tip")
+        "finance-loan" -> calculateLoan(source)
         "text-reading-time" -> estimateReadingTime(source)
         else -> null
     }
@@ -152,6 +153,31 @@ object SeptanteLocalConversions {
             return "$result\nPer person ($partySize): ${format(perPerson)}"
         }
         return result
+    }
+
+    private fun calculateLoan(source: String): String? {
+        val match = Regex(
+            """^\s*($number)\s+at\s+($number)\s*%\s+for\s+([1-9]\d*)\s*(?:months?|mos?|m)\s*$""",
+            RegexOption.IGNORE_CASE,
+        ).matchEntire(source) ?: return null
+        val principal = match.groupValues[1].toBigDecimalOrNull() ?: return null
+        val annualRate = match.groupValues[2].toBigDecimalOrNull() ?: return null
+        val months = match.groupValues[3].toIntOrNull() ?: return null
+        if (principal.signum() <= 0 || annualRate.signum() < 0 || months <= 0 || months > 1200) return null
+        val monthlyRate = annualRate.divide(BigDecimal.valueOf(1200), 10, RoundingMode.HALF_UP)
+        val payment = if (monthlyRate.signum() == 0) {
+            principal.divide(BigDecimal.valueOf(months.toLong()), 2, RoundingMode.HALF_UP)
+        } else {
+            val growth = BigDecimal.ONE.add(monthlyRate).pow(months)
+            monthlyRate.multiply(growth).divide(growth.subtract(BigDecimal.ONE), 10, RoundingMode.HALF_UP)
+                .multiply(principal).setScale(2, RoundingMode.HALF_UP)
+        }
+        val totalPaid = payment.multiply(BigDecimal.valueOf(months.toLong())).setScale(2, RoundingMode.HALF_UP)
+        val totalInterest = totalPaid.subtract(principal).setScale(2, RoundingMode.HALF_UP)
+        return "Monthly payment: ${format(payment)}\n" +
+            "Total interest: ${format(totalInterest)}\n" +
+            "Total paid: ${format(totalPaid)}\n" +
+            "Fixed-rate equal monthly payments over $months months; excludes taxes, fees and insurance."
     }
 
     private fun estimateReadingTime(source: String): String {

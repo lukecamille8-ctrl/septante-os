@@ -18,7 +18,13 @@ This foundation performs transformations entirely inside the keyboard process.
 - Date/time utilities: ISO dates, timestamps and named time zones are processed
   locally. No device location, calendar, or network time service is accessed.
 - File-size and color converters: only the text entered in the Result Window is
-  parsed locally; no filesystem, image, or device-color data is read.
+  parsed locally; no filesystem, image, or device-color data is read. The color
+  preview's luminance and contrast numbers are computed on-device from that
+  parsed value.
+- Developer and markup previews (SQL and log formatting, stack trace summary,
+  shell/SQL injection scans, address layout, plain text to Markdown and table
+  preview): operate only on the pasted preview text, entirely on-device. The
+  scans execute no commands and no queries, and nothing is transmitted.
 - CSV/table conversion: parsing and formatting operate only on the current text
   preview and remain local until the user applies, saves, or shares the result.
 - XML formatting: parses only the current preview on-device; DTD and external
