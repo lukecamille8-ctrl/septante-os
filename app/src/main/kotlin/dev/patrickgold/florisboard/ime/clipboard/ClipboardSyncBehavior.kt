@@ -29,6 +29,11 @@ internal object ClipboardReadPolicy {
     fun isSensitiveInput(isIncognitoMode: Boolean, keyVariation: KeyVariation): Boolean =
         isIncognitoMode || keyVariation == KeyVariation.PASSWORD
 
+    fun shouldAutoCleanSensitiveClip(isPinned: Boolean, isSensitive: Boolean): Boolean =
+        !isPinned && isSensitive
+
+    fun shouldImportSystemClip(isSensitive: Boolean): Boolean = !isSensitive
+
     fun shouldReadSystemClipboard(
         explicitlyAllowed: Boolean,
         internalClipboardEnabled: Boolean,

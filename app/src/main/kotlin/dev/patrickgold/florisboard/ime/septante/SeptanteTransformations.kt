@@ -42,6 +42,17 @@ object SeptanteTransformations {
         SeptanteOperationKind.REMOVE_LINE_BREAKS -> collapseWhitespace(source)
     }
 
+    fun calculatePercentageChange(expression: String): String? {
+        val match = PERCENT_CHANGE_PATTERN.matchEntire(expression.trim()) ?: return null
+        val previous = calculate(match.groupValues[1])?.toBigDecimalOrNull() ?: return null
+        val current = calculate(match.groupValues[2])?.toBigDecimalOrNull() ?: return null
+        if (previous.compareTo(BigDecimal.ZERO) == 0) return null
+        val change = current.subtract(previous)
+            .multiply(BigDecimal.valueOf(100))
+            .divide(previous, 6, RoundingMode.HALF_UP)
+        return formatDecimal(change)
+    }
+
     private fun collapseWhitespace(source: String): String = buildString {
         var pendingSpace = false
         source.forEach { character ->
@@ -81,23 +92,35 @@ object SeptanteTransformations {
     }
 
     internal fun calculate(expression: String): String? {
+        val percentageOf = PERCENT_OF_PATTERN.matchEntire(expression.trim())
+        if (percentageOf != null) {
+            val percentage = calculate(percentageOf.groupValues[1])?.toBigDecimalOrNull() ?: return null
+            val amount = calculate(percentageOf.groupValues[2])?.toBigDecimalOrNull() ?: return null
+            return formatDecimal(
+                percentage.multiply(amount).divide(BigDecimal.valueOf(100), 12, RoundingMode.HALF_UP),
+            )
+        }
         val sanitized = expression.filter { !it.isWhitespace() }
         if (sanitized.isEmpty()) return null
         return try {
             val parser = ExpressionParser(sanitized)
             val value = parser.parse()
             if (parser.position != sanitized.length) return null
-            if (value.stripTrailingZeros().scale() < 0) {
-                value.stripTrailingZeros().setScale(0)
-            } else {
-                value.stripTrailingZeros()
-            }.toPlainString()
+            formatDecimal(value)
         } catch (_: ArithmeticException) {
             null
         } catch (_: RuntimeException) {
             null
         }
     }
+
+    private fun formatDecimal(value: BigDecimal): String {
+        val normalized = value.stripTrailingZeros()
+        return if (normalized.scale() < 0) normalized.setScale(0).toPlainString() else normalized.toPlainString()
+    }
+
+    private val PERCENT_OF_PATTERN = Regex("""(.+?)\s*%\s+of\s+(.+)""", RegexOption.IGNORE_CASE)
+    private val PERCENT_CHANGE_PATTERN = Regex("""from\s+(.+?)\s+to\s+(.+)""", RegexOption.IGNORE_CASE)
 
     private class ExpressionParser(private val input: String) {
         var position = 0

@@ -21,7 +21,8 @@
   consent (off by default), is suppressed in incognito/password fields, and is
   subject to OS foreground/IME restrictions.
 - The local calculator supports decimal arithmetic, parentheses, powers, roots,
-  trigonometric/logarithmic functions, absolute value, and `pi`/`e`; it is not a
+  trigonometric/logarithmic functions, absolute value, percentage-of and percentage
+  change operations, and `pi`/`e`; it is not a
   symbolic algebra, graphing, or arbitrary-precision scientific engine.
 - Account sign-in/sign-up requires a build-configured HTTPS provider base URL.
   No provider, credentials or backend endpoints exist in this repository.

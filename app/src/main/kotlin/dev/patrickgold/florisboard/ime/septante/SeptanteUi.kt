@@ -228,6 +228,12 @@ fun SeptanteResultWindow() {
                     SeptanteRuntime.transform(SeptanteOperationKind.CALCULATE)
                 }) { SnyggText(text = "Calculate") }
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = {
+                    SeptanteRuntime.sendRequest("percent ${result.source}")
+                }) { SnyggText(text = "Percent of") }
+                SnyggButton(FlorisImeUi.Key.elementName, onClick = {
+                    SeptanteRuntime.sendRequest("percent change ${result.source}")
+                }) { SnyggText(text = "Percent change") }
+                SnyggButton(FlorisImeUi.Key.elementName, onClick = {
                     SeptanteRuntime.transform(SeptanteOperationKind.UPPERCASE)
                 }) { SnyggText(text = "Upper") }
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = {

@@ -1,6 +1,6 @@
 # Septante feature status
 
-The 250-entry inventory currently records 44 implemented, 10 tested, 195 planned, and 1 blocked item. Its distinctness from the unavailable original master-spec attachment has not been verified line by line.
+The 250-entry inventory records the requested 200 F-items and 50 B-items, but some overlap or elaborate the master specification rather than being net-new. Its current verification roll-up is maintained in `docs/FEATURE_INVENTORY_250.md`; `docs/MASTER_SPEC_TRACEABILITY.md` contains a line-by-line status for each checked requirement.
 
 | Capability | Status | Notes |
 |---|---|---|
@@ -9,6 +9,7 @@ The 250-entry inventory currently records 44 implemented, 10 tested, 195 planned
 | Septante Result Window | Implemented | Shared embedded IME surface |
 | Uppercase/lowercase/trim | Implemented | Local transformations; Trim removes leading/trailing whitespace |
 | Decimal calculator | Implemented | Precedence and parentheses |
+| Percentage of / change | Implemented | Local deterministic commands: `percent 20% of 50` and `percent change from 50 to 60` |
 | Insert/Replace | Implemented | Uses host `InputConnection`; fails closed when the original range is unavailable or changed |
 | Preview before writing | Implemented | Result is shown before a separate Insert or Replace action |
 | Context-checked undo | Implemented | Requires the inserted result and nearby editor text to match; host-editor integration remains untested |

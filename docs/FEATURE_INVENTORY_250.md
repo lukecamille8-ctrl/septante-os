@@ -1,6 +1,8 @@
 # Septante additional feature inventory
 
-This inventory tracks the requested 200 additional capabilities and 50 behavior-adaptive capabilities against the cumulative Septante requirements. The original master-spec attachment was not available in this session or repository, so whether every entry is distinct from that source could not be verified line by line. The inventory reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. It is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. The Phase column is product priority; planned labels in Verification indicate the current implementation queue and may differ where an item is deferred or pulled forward. Status labels are **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**; short evidence or limitations may follow a label.
+This inventory tracks 200 additional implementation capabilities (F201–F400) and 50 behavior-adaptive capabilities (B401–B450) against the full Septante product requirements. Some entries overlap or elaborate master-spec requirements rather than being net-new; `docs/MASTER_SPEC_TRACEABILITY.md` maps the full master checklist and flags material overlaps. The inventory reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. It is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. The Phase column is product priority; planned labels in Verification indicate the current implementation queue and may differ where an item is deferred or pulled forward. Status labels are **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**; short evidence or limitations may follow a label.
+
+Current verification roll-up: **46 implemented, 13 tested, 190 planned, and 1 blocked** (250 unique IDs). This inventory is not evidence that all master-spec requirements are complete; see the separate 197-item traceability matrix.
 
 ## Additional 200
 
@@ -15,15 +17,15 @@ This inventory tracks the requested 200 additional capabilities and 50 behavior-
 | F207 | P0 | Exact Replace undo | Transaction snapshot | Tested; host integration untested |
 | F208 | P0 | Text-transform preview | Local transformer | Implemented; host integration untested |
 | F209 | P0 | Calculator decimal arithmetic | Local parser | Tested; local unit tests |
-| F210 | P0 | Calculator percentage helper | Expression parser | P0 planned |
-| F211 | P0 | Calculator currency display | Locale format | P1 planned |
+| F210 | P0 | Percentage-of helper in calculator | Decimal parser | Tested; e.g. 20% of 50 |
+| F211 | P0 | Calculator result history pinning | Local history store | P1 planned |
 | F212 | P0 | Dock collapse persistence | Preference store | P0 planned |
 | F213 | P0 | Stable pinned Dock slots | Smartbar arrangement | P0 planned |
 | F214 | P0 | Searchable Dock action catalog | Action catalog | Implemented; Dock Actions opens a searchable catalog in the Result Window |
 | F215 | P0 | One-step return to typing | Result Window close | Implemented |
 | F216 | P0 | Back-key Result Window dismissal | IME lifecycle | P0 planned |
 | F217 | P0 | Press-safe result copy | Android clipboard | Implemented; previewed result copies only on explicit tap and is size-limited |
-| F218 | P0 | Clipboard text preview redaction | Clipboard privacy settings | P1 planned |
+| F218 | P0 | Clipboard text preview redaction | Clipboard privacy settings | Implemented; sensitive clips use Android metadata and redacted history display |
 | F219 | P0 | Sensitive field clipboard suppression | Password input attributes | Implemented; system clipboard reads and history surface are suppressed |
 | F220 | P0 | Explicit clipboard paste confirmation | Paste action | P0 planned |
 | F221 | P0 | Word delete preview | Selection snapshot | P0 planned |
@@ -64,8 +66,8 @@ This inventory tracks the requested 200 additional capabilities and 50 behavior-
 | F256 | P0 | No raw clipboard telemetry | Telemetry policy | Implemented; Septante has no clipboard telemetry path |
 | F257 | P0 | No raw audio telemetry | Voice policy | Implemented; voice is handed to Android |
 | F258 | P0 | Session-only text preview | Result Window state | Implemented; persistence requires explicit Save |
-| F259 | P0 | Sensitive clipboard auto-clean | Clipboard database | P1 planned |
-| F260 | P0 | Clipboard pin protects cleanup | Clipboard database | P1 planned |
+| F259 | P0 | Sensitive clipboard auto-clean | Clipboard database | Implemented; configurable on Android 13+, disabled by default |
+| F260 | P0 | Clipboard pin protects cleanup | Clipboard database | Tested; pinned clips are excluded from sensitive and age-based cleanup |
 | F261 | P0 | Clipboard item delete | Clipboard database | Implemented; existing FlorisBoard clipboard history |
 | F262 | P0 | Clipboard collection groups | Clipboard database | P1 planned |
 | F263 | P0 | Clipboard text-only mode | Clipboard settings | P1 planned |
@@ -165,7 +167,7 @@ This inventory tracks the requested 200 additional capabilities and 50 behavior-
 | F357 | P1 | Volume conversion | Local converter | P1 planned |
 | F358 | P1 | Base conversion | Local converter | P1 planned |
 | F359 | P1 | Hex to decimal conversion | Local converter | P1 planned |
-| F360 | P1 | Percentage calculation | Expression parser | P1 planned |
+| F360 | P1 | Percentage change calculation | Expression parser | Tested; positive/negative change from a baseline |
 | F361 | P1 | Tax calculation | Expression/parser | P1 planned |
 | F362 | P1 | Tip calculation | Expression/parser | P1 planned |
 | F363 | P1 | Loan amortization preview | Local finance calculator | P1 planned |

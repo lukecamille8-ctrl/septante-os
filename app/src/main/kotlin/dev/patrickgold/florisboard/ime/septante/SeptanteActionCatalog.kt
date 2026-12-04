@@ -42,6 +42,8 @@ object SeptanteActionCatalog {
         SeptanteAction("gif-picker", "GIF search", "Media", SeptanteActionAvailability.PROVIDER_REQUIRED, setOf("gif", "animated", "search")),
         SeptanteAction("sticker-picker", "Sticker search", "Media", SeptanteActionAvailability.PROVIDER_REQUIRED, setOf("sticker", "stickers")),
         SeptanteAction("math-calculate", "Complex math", "Calculator", SeptanteActionAvailability.AVAILABLE, setOf("math", "equation", "calculate", "sqrt", "trigonometry")),
+        SeptanteAction("math-percent-of", "Percentage of", "Calculator", SeptanteActionAvailability.AVAILABLE, setOf("percent", "percentage", "of", "amount")),
+        SeptanteAction("math-percent-change", "Percentage change", "Calculator", SeptanteActionAvailability.AVAILABLE, setOf("percent", "percentage", "change", "increase", "decrease")),
         SeptanteAction("text-uppercase", "Uppercase", "Writing", SeptanteActionAvailability.AVAILABLE, setOf("text", "case", "upper")),
         SeptanteAction("text-lowercase", "Lowercase", "Writing", SeptanteActionAvailability.AVAILABLE, setOf("text", "case", "lower")),
         SeptanteAction("text-whitespace-cleanup", "Clean whitespace", "Writing", SeptanteActionAvailability.AVAILABLE, setOf("text", "whitespace", "spaces", "format")),
