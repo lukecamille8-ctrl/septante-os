@@ -43,11 +43,20 @@ fun ClipboardScreen() = FlorisScreen {
             title = stringRes(R.string.pref__clipboard__use_internal_clipboard__label),
             summary = stringRes(R.string.pref__clipboard__use_internal_clipboard__summary),
         )
+        SwitchPreference(
+            prefs.clipboard.systemClipboardReadEnabled,
+            title = "Allow system clipboard reads",
+            summary = "Requires internal clipboard mode. Off by default; when enabled, clipboard changes may be read for suggestions or history.",
+            enabledIf = { prefs.clipboard.useInternalClipboard isEqualTo true },
+        )
         ListPreference(
             prefs.clipboard.syncToFloris,
             title = stringRes(R.string.pref__clipboard__sync_from_system_clipboard__label),
             entries = enumDisplayEntriesOf(ClipboardSyncBehavior::class),
-            enabledIf = { prefs.clipboard.useInternalClipboard isEqualTo true },
+            enabledIf = {
+                prefs.clipboard.useInternalClipboard isEqualTo true &&
+                    prefs.clipboard.systemClipboardReadEnabled isEqualTo true
+            },
         )
         ListPreference(
             prefs.clipboard.syncToSystem,

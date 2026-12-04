@@ -16,6 +16,10 @@
 - Insert and Replace depend on the host editor's `InputConnection` support. Raw or
   unconventional input editors may not expose a valid selection or reliable cursor
   state.
+- System clipboard import belongs to FlorisBoard's existing clipboard feature, not
+  Septante's Result Window. It requires internal clipboard mode plus explicit
+  consent (off by default), is suppressed in incognito/password fields, and is
+  subject to OS foreground/IME restrictions.
 - The local calculator supports decimal arithmetic, parentheses, powers, roots,
   trigonometric/logarithmic functions, absolute value, and `pi`/`e`; it is not a
   symbolic algebra, graphing, or arbitrary-precision scientific engine.

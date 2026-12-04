@@ -95,6 +95,14 @@ object SeptanteRuntime {
         )
     }
 
+    fun openAccountSettings(context: Context): Boolean {
+        val intent = Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse("ui://florisboard/settings/account"),
+        ).addCategory(Intent.CATEGORY_BROWSABLE)
+        return launchExternal(context, intent)
+    }
+
     fun updateSource(source: String) {
         val current = _windowState.value ?: return
         val exceedsLimit = source.length > SeptanteTextLimits.MAX_TEXT_LENGTH

@@ -13,6 +13,11 @@ This foundation performs transformations entirely inside the keyboard process.
   item, or clearing all saved results. At most 20 results (32,768 UTF-16 code units each)
   are retained.
 - Clipboard copy: uses Android clipboard only after explicit user action.
+- System clipboard import: handled by the existing FlorisBoard clipboard feature only
+  when internal clipboard mode is enabled and after a separate explicit setting is
+  enabled (off by default). Import is blocked in incognito and password fields.
+  Existing history is hidden in those fields but is retained until the user deletes
+  it; history retention has its own setting.
 - Insert/Replace: writes to the current host field only after explicit user action.
 - Undo: replaces the latest Septante output with the exact captured original text.
 - Behavior-informed suggestions: when explicitly enabled, local preferences store

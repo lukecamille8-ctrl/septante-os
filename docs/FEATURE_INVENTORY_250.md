@@ -1,6 +1,6 @@
 # Septante additional feature inventory
 
-This inventory contains 250 additional, distinguishable capabilities beyond the attached master specification. It reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. This is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. Status values: **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**.
+This inventory contains 250 additional, distinguishable capabilities beyond the attached master specification. It reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. This is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. Status labels are **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**; short evidence or limitations may follow a label.
 
 ## Additional 200
 
@@ -10,32 +10,32 @@ This inventory contains 250 additional, distinguishable capabilities beyond the 
 | F202 | P0 | Accessibility target-size preview | Android resources | P0 planned |
 | F203 | P0 | Per-field password-mode lock | Editor input attributes | P0 planned |
 | F204 | P0 | Selection to Result Window handoff | Editor selection snapshot | Implemented |
-| F205 | P0 | Explicit Replace-selection confirmation | Result Window actions | P0 planned |
-| F206 | P0 | Exact Insert undo | Transaction snapshot | Context matcher tested; host integration untested |
-| F207 | P0 | Exact Replace undo | Transaction snapshot | Context matcher tested; host integration untested |
+| F205 | P0 | Explicit Replace-selection confirmation | Result Window actions | Implemented; separate Replace action follows preview |
+| F206 | P0 | Exact Insert undo | Transaction snapshot | Tested; host integration untested |
+| F207 | P0 | Exact Replace undo | Transaction snapshot | Tested; host integration untested |
 | F208 | P0 | Text-transform preview | Local transformer | Implemented; host integration untested |
-| F209 | P0 | Calculator decimal arithmetic | Local parser | Unit tested |
+| F209 | P0 | Calculator decimal arithmetic | Local parser | Tested; local unit tests |
 | F210 | P0 | Calculator percentage helper | Expression parser | P0 planned |
 | F211 | P0 | Calculator currency display | Locale format | P1 planned |
 | F212 | P0 | Dock collapse persistence | Preference store | P0 planned |
 | F213 | P0 | Stable pinned Dock slots | Smartbar arrangement | P0 planned |
-| F214 | P0 | Dock overflow search | Action catalog | P0 planned |
+| F214 | P0 | Dock overflow search | Action catalog | Implemented; searchable catalog is available from the Result Window |
 | F215 | P0 | One-step return to typing | Result Window close | Implemented |
 | F216 | P0 | Back-key Result Window dismissal | IME lifecycle | P0 planned |
-| F217 | P0 | Press-safe result copy | Android clipboard | P0 planned |
+| F217 | P0 | Press-safe result copy | Android clipboard | Implemented; previewed result copies only on explicit tap and is size-limited |
 | F218 | P0 | Clipboard text preview redaction | Clipboard privacy settings | P1 planned |
-| F219 | P0 | Sensitive field clipboard suppression | Password input attributes | P0 planned |
+| F219 | P0 | Sensitive field clipboard suppression | Password input attributes | Implemented; system clipboard reads and history surface are suppressed |
 | F220 | P0 | Explicit clipboard paste confirmation | Paste action | P0 planned |
 | F221 | P0 | Word delete preview | Selection snapshot | P0 planned |
 | F222 | P0 | Sentence delete preview | Break iterator | P0 planned |
 | F223 | P0 | Cursor left/right action | InputConnection | P1 planned |
-| F224 | P0 | Select-all action | InputConnection | P0 planned |
+| F224 | P0 | Select-all action | InputConnection | Implemented in existing keyboard quick actions |
 | F225 | P0 | Selection end expansion | Selection snapshot | P1 planned |
 | F226 | P0 | Selection start contraction | Selection snapshot | P1 planned |
-| F227 | P0 | Caps-lock reset on field change | Editor lifecycle | P0 planned |
+| F227 | P0 | Caps-lock reset on field change | Editor lifecycle | Implemented; user can opt to remember caps-lock state |
 | F228 | P0 | Keyboard field-type reset | Editor lifecycle | Implemented |
 | F229 | P0 | Reduced-motion key feedback | Accessibility settings | P1 planned |
-| F230 | P0 | Haptic feedback opt-in | Haptic API | P0 planned |
+| F230 | P0 | Haptic feedback opt-in | Haptic API | Implemented in existing input-feedback settings |
 | F231 | P0 | Long-press delay setting | Gesture controller | P1 planned |
 | F232 | P0 | Gesture sensitivity reset | Preference store | P1 planned |
 | F233 | P0 | Accent popup edge clamping | Popup layout | P0 planned |
@@ -45,36 +45,36 @@ This inventory contains 250 additional, distinguishable capabilities beyond the 
 | F237 | P0 | High-contrast theme guard | Theme system | P1 planned |
 | F238 | P0 | Large-font layout preview | Compose density | P1 planned |
 | F239 | P0 | Right-to-left action mirroring | Layout direction | P0 planned |
-| F240 | P0 | Incognito field behavior | Editor input attributes | P0 planned |
-| F241 | P0 | Account sign-out state | Secure session store | In progress |
-| F242 | P0 | Account sign-in validation | Auth provider | In progress |
-| F243 | P0 | Account sign-up validation | Auth provider | In progress |
+| F240 | P0 | Incognito field behavior | Editor input attributes | Implemented for Septante actions and clipboard history |
+| F241 | P0 | Account sign-out state | Secure session store | Implemented; remote provider logout is best-effort |
+| F242 | P0 | Account sign-in validation | Auth provider | Implemented; live provider not configured |
+| F243 | P0 | Account sign-up validation | Auth provider | Implemented; live provider not configured |
 | F244 | P0 | HTTPS-only account transport | Auth provider | Implemented |
 | F245 | P0 | Android Keystore session token | Android Keystore | Implemented |
 | F246 | P0 | Password not persisted | Account repository | Implemented |
 | F247 | P0 | Remote logout best-effort | Auth provider | Implemented |
 | F248 | P0 | Local logout offline | Secure session store | Implemented |
 | F249 | P0 | Account-provider missing-state UI | Build configuration | Implemented |
-| F250 | P0 | Keyboard remains usable signed out | IME lifecycle | P0 planned |
+| F250 | P0 | Keyboard remains usable signed out | IME lifecycle | Implemented; account is optional |
 | F251 | P0 | Privacy behavior opt-in | Preference store | Implemented |
 | F252 | P0 | Cloud behavior opt-out default | Preference store | Implemented |
 | F253 | P0 | Personalization reset | Preference store | Implemented |
-| F254 | P0 | No raw text telemetry | Telemetry policy | P0 planned |
-| F255 | P0 | No raw keystroke telemetry | Telemetry policy | P0 planned |
-| F256 | P0 | No raw clipboard telemetry | Telemetry policy | P0 planned |
-| F257 | P0 | No raw audio telemetry | Voice policy | P0 planned |
-| F258 | P0 | Session-only text preview | Result Window state | P0 planned |
+| F254 | P0 | No raw text telemetry | Telemetry policy | Implemented; Septante has no content telemetry path |
+| F255 | P0 | No raw keystroke telemetry | Telemetry policy | Implemented; Septante has no keystroke telemetry path |
+| F256 | P0 | No raw clipboard telemetry | Telemetry policy | Implemented; Septante has no clipboard telemetry path |
+| F257 | P0 | No raw audio telemetry | Voice policy | Implemented; voice is handed to Android |
+| F258 | P0 | Session-only text preview | Result Window state | Implemented; persistence requires explicit Save |
 | F259 | P0 | Sensitive clipboard auto-clean | Clipboard database | P1 planned |
 | F260 | P0 | Clipboard pin protects cleanup | Clipboard database | P1 planned |
-| F261 | P0 | Clipboard item delete | Clipboard database | P0 planned |
+| F261 | P0 | Clipboard item delete | Clipboard database | Implemented; existing FlorisBoard clipboard history |
 | F262 | P0 | Clipboard collection groups | Clipboard database | P1 planned |
 | F263 | P0 | Clipboard text-only mode | Clipboard settings | P1 planned |
-| F264 | P0 | Clipboard sync opt-in | Clipboard settings | P0 planned |
-| F265 | P0 | System clipboard read opt-in | Android clipboard | P0 planned |
+| F264 | P0 | Clipboard sync opt-in | Clipboard settings | Implemented; explicit read consent is off by default |
+| F265 | P0 | System clipboard read opt-in | Android clipboard | Implemented; internal clipboard, consent, and a sync mode are required |
 | F266 | P0 | Primary clip clear confirmation | Clipboard manager | P0 planned |
-| F267 | P0 | History-size limit setting | Clipboard database | P0 planned |
-| F268 | P0 | History age cleanup setting | Clipboard database | P0 planned |
-| F269 | P0 | Incognito history suppression | Incognito state | P0 planned |
+| F267 | P0 | History-size limit setting | Clipboard database | Implemented in existing clipboard settings and manager |
+| F268 | P0 | History age cleanup setting | Clipboard database | Implemented in existing clipboard settings and manager |
+| F269 | P0 | Incognito history suppression | Incognito state | Implemented; reads are blocked and the history panel is hidden |
 | F270 | P0 | Clipboard search | Clipboard database | P1 planned |
 | F271 | P0 | Local note draft | Result Window state | P1 planned |
 | F272 | P0 | Pinned note | Local database | P1 planned |
@@ -109,8 +109,8 @@ This inventory contains 250 additional, distinguishable capabilities beyond the 
 | F301 | P1 | Markdown table preview | Result Window | P1 planned |
 | F302 | P1 | Code block preview | Result Window | P1 planned |
 | F303 | P1 | Diff preview | Local text tools | P1 planned |
-| F304 | P1 | Character count | Local text tools | P1 planned |
-| F305 | P1 | Word count | Break iterator | P1 planned |
+| F304 | P1 | Character count | Local text tools | Tested; preview counts Unicode code points |
+| F305 | P1 | Word count | Local Unicode tokenizer | Tested; Unicode letters/numbers and combining marks |
 | F306 | P1 | Reading-time estimate | Local text tools | P1 planned |
 | F307 | P1 | Line count | Local text tools | P1 planned |
 | F308 | P1 | Byte count | Local text tools | P1 planned |
@@ -149,8 +149,8 @@ This inventory contains 250 additional, distinguishable capabilities beyond the 
 | F341 | P1 | Photo document scan | CameraX/provider | P2 planned |
 | F342 | P1 | PDF text export | Android storage | P2 planned |
 | F343 | P1 | Markdown export | Android storage | P1 planned |
-| F344 | P1 | Share result | Android share sheet | P1 planned |
-| F345 | P1 | Save result | Local storage | P1 planned |
+| F344 | P1 | Share result | Android share sheet | Implemented; explicit Android share handoff |
+| F345 | P1 | Save result | Local storage | Implemented; explicit local save, preview, and delete |
 | F346 | P1 | Search result card | Provider adapter | P2 planned |
 | F347 | P1 | URL preview card | Network provider | P2 planned |
 | F348 | P1 | Tracking parameter removal | Local URL parser | P1 planned |
@@ -211,7 +211,7 @@ This inventory contains 250 additional, distinguishable capabilities beyond the 
 
 | ID | Phase | Feature | Dependencies | Verification | Privacy guardrail |
 |---|---|---|---|---|---|
-| B401 | P1 | Frequently used local action ranking | Opt-in derived counters | P1 planned | Minimal on-device counters |
+| B401 | P1 | Frequently used local action ranking | Opt-in derived counters | Implemented; limited to three fixed Dock actions | Minimal on-device counters |
 | B402 | P1 | Contextual action recommendation slot | Opt-in context classifier | P1 planned | No pinned movement |
 | B403 | P1 | Dock density adaptation | Screen size/accessibility settings | P1 planned | User override persists |
 | B404 | P1 | Recent action unpinned slot | Opt-in action history | P1 planned | Inspectable/resettable |
@@ -238,8 +238,8 @@ This inventory contains 250 additional, distinguishable capabilities beyond the 
 | B425 | P1 | Email-writing quick actions | Field category | P1 planned | Preview-only |
 | B426 | P1 | Code-field quick actions | Local field category | P1 planned | Preview-only |
 | B427 | P1 | Numeric-field quick actions | Field input type | P1 planned | Preview-only |
-| B428 | P1 | Password-field action suppression | Password field attributes | P1 planned | Mandatory |
-| B429 | P1 | Incognito-field action suppression | Incognito attributes | P1 planned | Mandatory |
+| B428 | P1 | Password-field action suppression | Password field attributes | Implemented; Septante and clipboard history | Mandatory |
+| B429 | P1 | Incognito-field action suppression | Incognito attributes | Implemented; Septante and clipboard history | Mandatory |
 | B430 | P1 | Accessibility mode recommendation | Local accessibility settings | P1 planned | User approval |
 | B431 | P1 | TalkBack workflow simplification | TalkBack state | P1 planned | No input text |
 | B432 | P1 | Large-text preview scaling | System font scale | P1 planned | User approval |
@@ -255,9 +255,9 @@ This inventory contains 250 additional, distinguishable capabilities beyond the 
 | B442 | P1 | Personal vocabulary reset | Local dictionary | P1 planned | Immediate reset |
 | B443 | P1 | Misspelling pattern reduction | Opt-in local aggregate | P2 planned | No raw text |
 | B444 | P1 | Suggestion confidence calibration | Local aggregate feedback | P2 planned | No cloud profiling |
-| B445 | P1 | Privacy dashboard | Preference/repository state | P1 planned | Inspectable |
+| B445 | P1 | Privacy dashboard | Preference/repository state | Implemented; local counters are inspectable and resettable | Inspectable |
 | B446 | P1 | Data export | Local derived data | P1 planned | Explicit export |
 | B447 | P1 | Data deletion | Local derived data | P1 planned | Immediate |
-| B448 | P1 | Consent revocation | Preference repository | P1 planned | Stops future collection |
-| B449 | P1 | Cloud profiling hard lock | Privacy preferences | P1 planned | Mandatory default off |
-| B450 | P1 | Raw-text collection hard lock | Repository policy | P1 planned | Mandatory never |
+| B448 | P1 | Consent revocation | Preference repository | Implemented; disabling personalization stops future counters | Stops future collection |
+| B449 | P1 | Cloud profiling hard lock | Privacy preferences | Blocked; no cloud-profile feature or service exists | Mandatory default off |
+| B450 | P1 | Raw-text collection hard lock | Repository policy | Implemented; Septante has no raw-content collection path | Mandatory never |

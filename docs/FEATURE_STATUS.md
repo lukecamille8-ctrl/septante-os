@@ -11,16 +11,17 @@
 | Preview before writing | Implemented | Result is shown before a separate Insert or Replace action |
 | Context-checked undo | Implemented | Requires the inserted result and nearby editor text to match; host-editor integration remains untested |
 | Saved result shelf | Implemented | Explicit local save; browse, preview, remove, clear, retain up to 20 items |
-| Clipboard history | Existing Android capability | Uses FlorisBoard's clipboard history; Septante does not duplicate its storage |
+| Clipboard history | Existing Android capability | Uses FlorisBoard's clipboard history; internal clipboard mode and a separate read opt-in (off by default) are required; reads are suppressed in incognito/password fields |
 | Title/sentence case | Implemented | Local deterministic formatting |
 | Bullets and whitespace cleanup | Implemented | Cleanup collapses runs of Unicode whitespace and removes leading/trailing whitespace |
 | Word and character counts | Implemented | Preview-only counts; characters are Unicode code points, and word boundaries use a Unicode letter/number rule |
 | Selected-text size limits | Implemented | Local request/input/output operations are capped at 32,768 UTF-16 code units and reject oversized or stale replace sources |
-| Account settings | Implemented | Validation, sign-in/sign-up adapter and sign-out entry points |
+| Account settings | Implemented | Settings and keyboard Dock entry points; signed-in state is restored on the keyboard surface |
 | Secure account session | Implemented | Android Keystore ciphertext; no password persistence |
 | Account provider | Blocked | No existing provider/base URL configured in the repository |
-| Behavior personalization | Implemented | Opt-in local action-ID counters; no raw content or cloud profile |
+| Behavior personalization | Implemented | Opt-in local action-ID counters rank three fixed Dock actions; suggestions are appended after stable controls |
 | Privacy reset | Implemented | Resets opt-in preferences |
+| Septante content telemetry | Not collected | No raw text, keystroke, clipboard, or audio telemetry path |
 | Central Result Window assistant | Implemented | Local commands and conversation-style request UI |
 | Web search handoff | Implemented | Explicit Google browser action |
 | Maps handoff | Implemented | Explicit Android Maps intent |
