@@ -1,5 +1,7 @@
 # Septante feature status
 
+The 250-entry inventory currently records 44 implemented, 10 tested, 195 planned, and 1 blocked item. Its distinctness from the unavailable original master-spec attachment has not been verified line by line.
+
 | Capability | Status | Notes |
 |---|---|---|
 | Native keyboard text entry | Implemented | Preserved from FlorisBoard |
@@ -23,11 +25,11 @@
 | Privacy reset | Implemented | Resets opt-in preferences |
 | Septante content telemetry | Not collected | No raw text, keystroke, clipboard, or audio telemetry path |
 | Central Result Window assistant | Implemented | Local commands and conversation-style request UI |
+| Searchable action catalog | Implemented | Dock Actions displays category/availability results in the Result Window; actions still require separate explicit controls or commands |
 | Web search handoff | Implemented | Explicit Google browser action |
 | Maps handoff | Implemented | Explicit Android Maps intent |
 | Music handoff | Implemented | Installed Spotify or web-provider fallback |
 | Complex local math | Implemented | Powers, roots, trig, logs and constants |
-| Searchable action catalog | Implemented | Available/app/provider states |
 | Image generation | Blocked | No configured image provider |
 | Emoji palette | Implemented | Existing offline emoji picker retained |
 | System voice input | Implemented | Hands off to Android's configured voice IME |

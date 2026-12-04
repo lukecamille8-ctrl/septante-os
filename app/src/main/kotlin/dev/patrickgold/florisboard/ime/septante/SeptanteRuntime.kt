@@ -23,6 +23,7 @@ import android.net.Uri
 import android.provider.CalendarContract
 import dev.patrickgold.florisboard.editorInstance
 import dev.patrickgold.florisboard.ime.editor.EditorInstance
+import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -150,28 +151,37 @@ object SeptanteRuntime {
     }
 
     fun sendRequest(request: String) {
-        val current = _windowState.value ?: return
+        val initial = _windowState.value ?: return
         val trimmed = request.trim()
         if (trimmed.isEmpty()) {
-            _windowState.value = current.copy(
+            _windowState.value = initial.copy(
                 status = SeptanteWindowStatus.ERROR,
+                searchQuery = null,
+                handoffType = SeptanteHandoffType.NONE,
                 notice = "Enter a request",
             )
             return
         }
         if (trimmed.length > SeptanteTextLimits.MAX_TEXT_LENGTH) {
-            _windowState.value = current.copy(
+            _windowState.value = initial.copy(
                 status = SeptanteWindowStatus.ERROR,
+                searchQuery = null,
+                handoffType = SeptanteHandoffType.NONE,
                 notice = "Requests are limited to 32,768 UTF-16 code units",
             )
             return
         }
+        val current = initial.copy(searchQuery = null, handoffType = SeptanteHandoffType.NONE)
         val messages = current.messages + SeptanteMessage("You", trimmed)
-        val normalized = trimmed.lowercase()
+        val normalized = trimmed.lowercase(Locale.ROOT)
+        val searchQuery = SeptanteCommandParser.argument(trimmed, "search")
+        val actionsQuery = SeptanteCommandParser.argument(trimmed, "actions")
+        val mapsQuery = SeptanteCommandParser.argument(trimmed, "maps")
+        val musicQuery = SeptanteCommandParser.argument(trimmed, "music")
+        val imageQuery = SeptanteCommandParser.argument(trimmed, "image")
         when {
-            normalized.startsWith("search ") -> {
-                val query = trimmed.substringAfter("search ").trim()
-                if (query.isEmpty()) {
+            searchQuery != null -> {
+                if (searchQuery.isEmpty()) {
                     _windowState.value = current.copy(
                         status = SeptanteWindowStatus.ERROR,
                         messages = messages,
@@ -181,16 +191,15 @@ object SeptanteRuntime {
                     _windowState.value = current.copy(
                         status = SeptanteWindowStatus.READY,
                         messages = messages,
-                        searchQuery = query,
+                        searchQuery = searchQuery,
                         handoffType = SeptanteHandoffType.WEB,
                         notice = "Search request ready. It opens the browser only when you tap Open search.",
                     )
                 }
                 return
             }
-            normalized.startsWith("actions ") -> {
-                val query = trimmed.substringAfter("actions ").trim()
-                val matches = SeptanteActionCatalog.search(query)
+            actionsQuery != null -> {
+                val matches = SeptanteActionCatalog.search(actionsQuery)
                 val summary = if (matches.isEmpty()) {
                     "No matching actions"
                 } else {
@@ -209,9 +218,8 @@ object SeptanteRuntime {
                 )
                 return
             }
-            normalized.startsWith("maps ") -> {
-                val query = trimmed.substringAfter("maps ").trim()
-                if (query.isEmpty()) {
+            mapsQuery != null -> {
+                if (mapsQuery.isEmpty()) {
                     _windowState.value = current.copy(
                         status = SeptanteWindowStatus.ERROR,
                         messages = messages,
@@ -222,15 +230,14 @@ object SeptanteRuntime {
                 _windowState.value = current.copy(
                     status = SeptanteWindowStatus.READY,
                     messages = messages,
-                    searchQuery = query,
+                    searchQuery = mapsQuery,
                     handoffType = SeptanteHandoffType.MAPS,
                     notice = "Maps request ready. Choose Open Maps to leave Septante.",
                 )
                 return
             }
-            normalized.startsWith("music ") -> {
-                val query = trimmed.substringAfter("music ").trim()
-                if (query.isEmpty()) {
+            musicQuery != null -> {
+                if (musicQuery.isEmpty()) {
                     _windowState.value = current.copy(
                         status = SeptanteWindowStatus.ERROR,
                         messages = messages,
@@ -241,13 +248,13 @@ object SeptanteRuntime {
                 _windowState.value = current.copy(
                     status = SeptanteWindowStatus.READY,
                     messages = messages,
-                    searchQuery = query,
+                    searchQuery = musicQuery,
                     handoffType = SeptanteHandoffType.MUSIC,
                     notice = "Music request ready. Choose Open music to hand off to an installed app/provider.",
                 )
                 return
             }
-            normalized == "image" || normalized.startsWith("image ") -> {
+            imageQuery != null -> {
                 _windowState.value = current.copy(
                     status = SeptanteWindowStatus.READY,
                     messages = messages + SeptanteMessage(
@@ -259,15 +266,19 @@ object SeptanteRuntime {
                 return
             }
         }
+        val calculateQuery = SeptanteCommandParser.argument(trimmed, "calculate")
+        val uppercaseQuery = SeptanteCommandParser.argument(trimmed, "uppercase")
+        val lowercaseQuery = SeptanteCommandParser.argument(trimmed, "lowercase")
+        val bulletsQuery = SeptanteCommandParser.argument(trimmed, "bullets")
         val response = when {
-            normalized.startsWith("calculate ") ->
-                SeptanteTransformations.calculate(trimmed.substringAfter("calculate ").trim())?.let { "Result: $it" }
-            normalized.startsWith("uppercase ") ->
-                SeptanteTransformations.transform(trimmed.substringAfter("uppercase ").trim(), SeptanteOperationKind.UPPERCASE)
-            normalized.startsWith("lowercase ") ->
-                SeptanteTransformations.transform(trimmed.substringAfter("lowercase ").trim(), SeptanteOperationKind.LOWERCASE)
-            normalized.startsWith("bullets ") ->
-                SeptanteTransformations.transform(trimmed.substringAfter("bullets ").trim(), SeptanteOperationKind.TO_BULLETS)
+            calculateQuery != null ->
+                SeptanteTransformations.calculate(calculateQuery)?.let { "Result: $it" }
+            uppercaseQuery != null ->
+                SeptanteTransformations.transform(uppercaseQuery, SeptanteOperationKind.UPPERCASE)
+            lowercaseQuery != null ->
+                SeptanteTransformations.transform(lowercaseQuery, SeptanteOperationKind.LOWERCASE)
+            bulletsQuery != null ->
+                SeptanteTransformations.transform(bulletsQuery, SeptanteOperationKind.TO_BULLETS)
             normalized == "help" ->
                 "Try: calculate 12 * 3, uppercase hello, lowercase HELLO, bullets line one | line two, or search Android keyboard privacy"
             else ->

@@ -16,6 +16,8 @@
 
 package dev.patrickgold.florisboard.ime.septante
 
+import java.util.Locale
+
 enum class SeptanteActionAvailability {
     AVAILABLE,
     EXTERNAL_APP,
@@ -57,12 +59,12 @@ object SeptanteActionCatalog {
     )
 
     fun search(query: String): List<SeptanteAction> {
-        val normalized = query.trim().lowercase()
+        val normalized = query.trim().lowercase(Locale.ROOT)
         if (normalized.isEmpty()) return actions
         val terms = normalized.split(Regex("\\s+"))
         return actions.filter { action ->
             val haystack = (action.name + " " + action.category + " " + action.keywords.joinToString(" "))
-                .lowercase()
+                .lowercase(Locale.ROOT)
             terms.all { haystack.contains(it) }
         }
     }

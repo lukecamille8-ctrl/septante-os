@@ -1,6 +1,6 @@
 # Septante additional feature inventory
 
-This inventory contains 250 additional, distinguishable capabilities beyond the attached master specification. It reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. This is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. Status labels are **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**; short evidence or limitations may follow a label.
+This inventory tracks the requested 200 additional capabilities and 50 behavior-adaptive capabilities against the cumulative Septante requirements. The original master-spec attachment was not available in this session or repository, so whether every entry is distinct from that source could not be verified line by line. The inventory reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. It is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. The Phase column is product priority; planned labels in Verification indicate the current implementation queue and may differ where an item is deferred or pulled forward. Status labels are **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**; short evidence or limitations may follow a label.
 
 ## Additional 200
 
@@ -19,7 +19,7 @@ This inventory contains 250 additional, distinguishable capabilities beyond the 
 | F211 | P0 | Calculator currency display | Locale format | P1 planned |
 | F212 | P0 | Dock collapse persistence | Preference store | P0 planned |
 | F213 | P0 | Stable pinned Dock slots | Smartbar arrangement | P0 planned |
-| F214 | P0 | Dock overflow search | Action catalog | Implemented; searchable catalog is available from the Result Window |
+| F214 | P0 | Searchable Dock action catalog | Action catalog | Implemented; Dock Actions opens a searchable catalog in the Result Window |
 | F215 | P0 | One-step return to typing | Result Window close | Implemented |
 | F216 | P0 | Back-key Result Window dismissal | IME lifecycle | P0 planned |
 | F217 | P0 | Press-safe result copy | Android clipboard | Implemented; previewed result copies only on explicit tap and is size-limited |
