@@ -1,6 +1,6 @@
 # Septante additional feature inventory
 
-This inventory contains 250 additional, distinguishable capabilities beyond the attached master specification. It reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. Status values: **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**.
+This inventory contains 250 additional, distinguishable capabilities beyond the attached master specification. It reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. This is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. Status values: **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**.
 
 ## Additional 200
 
@@ -11,8 +11,8 @@ This inventory contains 250 additional, distinguishable capabilities beyond the 
 | F203 | P0 | Per-field password-mode lock | Editor input attributes | P0 planned |
 | F204 | P0 | Selection to Result Window handoff | Editor selection snapshot | Implemented |
 | F205 | P0 | Explicit Replace-selection confirmation | Result Window actions | P0 planned |
-| F206 | P0 | Exact Insert undo | Transaction snapshot | Implemented; host integration untested |
-| F207 | P0 | Exact Replace undo | Transaction snapshot | Implemented; host integration untested |
+| F206 | P0 | Exact Insert undo | Transaction snapshot | Context matcher tested; host integration untested |
+| F207 | P0 | Exact Replace undo | Transaction snapshot | Context matcher tested; host integration untested |
 | F208 | P0 | Text-transform preview | Local transformer | Implemented; host integration untested |
 | F209 | P0 | Calculator decimal arithmetic | Local parser | Unit tested |
 | F210 | P0 | Calculator percentage helper | Expression parser | P0 planned |

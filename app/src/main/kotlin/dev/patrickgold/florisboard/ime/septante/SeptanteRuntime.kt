@@ -27,13 +27,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-data class SeptanteOperation(
-    val start: Int,
-    val end: Int,
-    val originalText: String,
-    val replacementText: String,
-)
-
 enum class SeptanteWindowStatus {
     EMPTY,
     LOADING,
@@ -78,9 +71,9 @@ object SeptanteRuntime {
         val content = editorInstance.activeContent
         val selected = content.selectedText
         val source = sourceOverride
-            ?: selected.ifBlank { content.currentWordText }
+            ?: selected.takeIf { it.isNotEmpty() } ?: content.currentWordText
         val sourceRange = if (selected.isNotEmpty()) content.selection else content.currentWord
-        val sourceOriginal = selected.ifBlank { content.currentWordText }
+        val sourceOriginal = selected.takeIf { it.isNotEmpty() } ?: content.currentWordText
         _windowState.value = SeptanteResultWindowState(
             title = "Septante",
             source = source,
@@ -301,35 +294,72 @@ object SeptanteRuntime {
     fun insert(context: Context) {
         val state = _windowState.value ?: return
         val editorInstance by context.editorInstance()
-        val beforeSelection = editorInstance.activeContent.selection
-        val original = editorInstance.activeContent.selectedText
-        if (editorInstance.commitText(state.output)) {
-            val start = beforeSelection.start.coerceAtLeast(0)
-            _windowState.value = state.copy(operation = SeptanteOperation(
-                start = start,
-                end = start + state.output.length,
-                originalText = original,
-                replacementText = state.output,
-            ))
+        val content = editorInstance.activeContent
+        val selection = content.selection
+        if (!selection.isValid) {
+            _windowState.value = state.copy(notice = "This editor does not expose a safe range for reversible insert")
+            return
+        }
+        val before = content.textBeforeSelection
+        val after = content.textAfterSelection
+        val original = content.selectedText
+        if (editorInstance.replaceRange(selection.start, selection.end, state.output)) {
+            _windowState.value = state.copy(
+                operation = SeptanteOperation.capture(
+                    start = selection.start,
+                    end = selection.start + state.output.length,
+                    originalText = original,
+                    replacementText = state.output,
+                    textBeforeSelection = before,
+                    textAfterSelection = after,
+                ),
+                notice = "Inserted. You can undo while the text and surrounding context remain unchanged.",
+            )
+        } else {
+            _windowState.value = state.copy(notice = "The host editor could not insert this result")
         }
     }
 
     fun replace(context: Context) {
         val state = _windowState.value ?: return
         val editorInstance by context.editorInstance()
-        val selection = editorInstance.activeContent.selection
+        val initialContent = editorInstance.activeContent
+        val selection = initialContent.selection
+        if (!selection.isValid) {
+            _windowState.value = state.copy(notice = "This editor does not expose a safe range for reversible replace")
+            return
+        }
         val useSourceRange = state.sourceStart >= 0 && state.sourceEnd >= state.sourceStart
-        val start = if (useSourceRange) state.sourceStart else if (selection.isSelectionMode) selection.start else selection.start
-        val end = if (useSourceRange) state.sourceEnd else if (selection.isSelectionMode) selection.end else selection.start
-        val original = if (selection.isSelectionMode) editorInstance.activeContent.selectedText
-        else state.sourceOriginal
+        val start = if (useSourceRange) state.sourceStart else selection.start
+        val end = if (useSourceRange) state.sourceEnd else selection.end
+        if (!editorInstance.setSelection(start, end)) {
+            _windowState.value = state.copy(notice = "The host editor could not select the original text")
+            return
+        }
+        val targetContent = editorInstance.activeContent
+        if (targetContent.selectedText != state.sourceOriginal) {
+            editorInstance.setSelection(selection.start, selection.end)
+            _windowState.value = state.copy(notice = "The original text changed. Reopen Septante to refresh the preview.")
+            return
+        }
+        val before = targetContent.textBeforeSelection
+        val after = targetContent.textAfterSelection
+        val original = targetContent.selectedText
         if (editorInstance.replaceRange(start, end, state.output)) {
-            _windowState.value = state.copy(operation = SeptanteOperation(
-                start = start,
-                end = start + state.output.length,
-                originalText = original,
-                replacementText = state.output,
-            ))
+            _windowState.value = state.copy(
+                operation = SeptanteOperation.capture(
+                    start = start,
+                    end = start + state.output.length,
+                    originalText = original,
+                    replacementText = state.output,
+                    textBeforeSelection = before,
+                    textAfterSelection = after,
+                ),
+                notice = "Replaced. You can undo while the text and surrounding context remain unchanged.",
+            )
+        } else {
+            editorInstance.setSelection(selection.start, selection.end)
+            _windowState.value = state.copy(notice = "The host editor could not replace this text")
         }
     }
 
@@ -338,14 +368,28 @@ object SeptanteRuntime {
         val operation = state.operation ?: return
         val editorInstance by context.editorInstance()
         val previousSelection = editorInstance.activeContent.selection
-        if (!editorInstance.setSelection(operation.start, operation.end)) return
-        if (editorInstance.activeContent.selectedText != operation.replacementText) {
+        if (!previousSelection.isValid || !editorInstance.setSelection(operation.start, operation.end)) {
+            _windowState.value = state.copy(notice = "The host editor could not select the Septante result for undo")
+            return
+        }
+        val currentContent = editorInstance.activeContent
+        if (!operation.matchesCurrentText(
+                selectedText = currentContent.selectedText,
+                textBeforeSelection = currentContent.textBeforeSelection,
+                textAfterSelection = currentContent.textAfterSelection,
+            )
+        ) {
             editorInstance.setSelection(previousSelection.start, previousSelection.end)
-            _windowState.value = state.copy(notice = "Undo is unavailable because the inserted text has changed")
+            _windowState.value = state.copy(
+                notice = "Undo is unavailable because the result or nearby text has changed",
+            )
             return
         }
         if (editorInstance.replaceRange(operation.start, operation.end, operation.originalText)) {
-            _windowState.value = state.copy(operation = null)
+            _windowState.value = state.copy(operation = null, notice = "Undone")
+        } else {
+            editorInstance.setSelection(previousSelection.start, previousSelection.end)
+            _windowState.value = state.copy(notice = "The host editor could not undo this result")
         }
     }
 

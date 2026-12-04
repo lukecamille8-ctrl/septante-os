@@ -89,6 +89,7 @@ fun SeptanteResultWindow() {
                     .height(36.dp),
                 textStyle = TextStyle.Default,
             )
+            SnyggText(text = "Preview")
             SnyggText(text = result.output)
             for (message in result.messages.takeLast(4)) {
                 SnyggText(text = "${message.role}: ${message.text}")
