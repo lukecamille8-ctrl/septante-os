@@ -61,6 +61,7 @@ fun SeptanteResultWindow() {
     var request by remember { mutableStateOf("") }
     var showSavedResults by remember { mutableStateOf(false) }
     var confirmClearSavedResults by remember { mutableStateOf(false) }
+    val previewStats = remember(result.output) { SeptanteTextAnalysis.analyze(result.output) }
     androidx.compose.runtime.LaunchedEffect(context) {
         SeptanteRuntime.loadSavedResults(context)
     }
@@ -99,6 +100,14 @@ fun SeptanteResultWindow() {
             )
             SnyggText(text = "Preview")
             SnyggText(text = result.output)
+            if (previewStats != null) {
+                SnyggText(
+                    text = "Preview counts: ${previewStats.words} words, " +
+                        "${previewStats.characters} characters (Unicode code points)",
+                )
+            } else {
+                SnyggText(text = "Preview counts unavailable above 32,768 UTF-16 code units")
+            }
             for (message in result.messages.takeLast(4)) {
                 SnyggText(text = "${message.role}: ${message.text}")
             }
@@ -226,6 +235,9 @@ fun SeptanteResultWindow() {
                     SeptanteRuntime.transform(SeptanteOperationKind.TITLE_CASE)
                 }) { SnyggText(text = "Title") }
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = {
+                    SeptanteRuntime.transform(SeptanteOperationKind.TRIM)
+                }) { SnyggText(text = "Trim") }
+                SnyggButton(FlorisImeUi.Key.elementName, onClick = {
                     SeptanteRuntime.transform(SeptanteOperationKind.SENTENCE_CASE)
                 }) { SnyggText(text = "Sentence") }
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = {
@@ -233,7 +245,7 @@ fun SeptanteResultWindow() {
                 }) { SnyggText(text = "Bullets") }
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = {
                     SeptanteRuntime.transform(SeptanteOperationKind.REMOVE_LINE_BREAKS)
-                }) { SnyggText(text = "Unwrap") }
+                }) { SnyggText(text = "Clean whitespace") }
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = { SeptanteRuntime.copy(context) }) {
                     SnyggText(text = "Copy")
                 }

@@ -10,6 +10,9 @@
 - The Septante Result Window is embedded in the IME surface. It is not a separate
   system overlay.
 - Text transformation is local and deterministic. No text leaves the device.
+- Local Septante text operations are limited to 32,768 UTF-16 code units per
+  request/input/output. Word counts use Unicode letters/numbers; character counts
+  count Unicode code points, not user-perceived grapheme clusters.
 - Insert and Replace depend on the host editor's `InputConnection` support. Raw or
   unconventional input editors may not expose a valid selection or reliable cursor
   state.

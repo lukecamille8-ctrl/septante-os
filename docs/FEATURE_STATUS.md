@@ -5,7 +5,7 @@
 | Native keyboard text entry | Implemented | Preserved from FlorisBoard |
 | Septante Dock shell | Implemented | Local P0 actions |
 | Septante Result Window | Implemented | Shared embedded IME surface |
-| Uppercase/lowercase/trim | Implemented | Local transformations |
+| Uppercase/lowercase/trim | Implemented | Local transformations; Trim removes leading/trailing whitespace |
 | Decimal calculator | Implemented | Precedence and parentheses |
 | Insert/Replace | Implemented | Uses host `InputConnection`; fails closed when the original range is unavailable or changed |
 | Preview before writing | Implemented | Result is shown before a separate Insert or Replace action |
@@ -13,7 +13,9 @@
 | Saved result shelf | Implemented | Explicit local save; browse, preview, remove, clear, retain up to 20 items |
 | Clipboard history | Existing Android capability | Uses FlorisBoard's clipboard history; Septante does not duplicate its storage |
 | Title/sentence case | Implemented | Local deterministic formatting |
-| Bullets and unwrap | Implemented | Local deterministic formatting |
+| Bullets and whitespace cleanup | Implemented | Cleanup collapses runs of Unicode whitespace and removes leading/trailing whitespace |
+| Word and character counts | Implemented | Preview-only counts; characters are Unicode code points, and word boundaries use a Unicode letter/number rule |
+| Selected-text size limits | Implemented | Local request/input/output operations are capped at 32,768 UTF-16 code units and reject oversized or stale replace sources |
 | Account settings | Implemented | Validation, sign-in/sign-up adapter and sign-out entry points |
 | Secure account session | Implemented | Android Keystore ciphertext; no password persistence |
 | Account provider | Blocked | No existing provider/base URL configured in the repository |

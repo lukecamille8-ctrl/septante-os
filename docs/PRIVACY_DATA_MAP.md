@@ -5,9 +5,12 @@ This foundation performs transformations entirely inside the keyboard process.
 - Source text for the Result Window: read from the existing editor snapshot or the
   current word/selection. It is held in process memory only.
 - Transformation output: held in process memory; no network calls or persistence.
+- Word/character analysis: computed locally from the current preview only; not
+  persisted or sent over the network. The operation limit is 32,768 UTF-16 code
+  units; displayed character counts use Unicode code points.
 - Saved result: stored in app-private local preferences only after the user taps Save;
   not synced to an account. The keyboard shelf supports previewing, deleting one
-  item, or clearing all saved results. At most 20 results (32,768 characters each)
+  item, or clearing all saved results. At most 20 results (32,768 UTF-16 code units each)
   are retained.
 - Clipboard copy: uses Android clipboard only after explicit user action.
 - Insert/Replace: writes to the current host field only after explicit user action.

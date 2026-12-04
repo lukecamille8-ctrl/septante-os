@@ -36,6 +36,9 @@ class SeptanteActionCatalogTest {
             it.availability == SeptanteActionAvailability.PROVIDER_REQUIRED
         })
         assertTrue(SeptanteActionCatalog.search("math").any { it.id == "math-calculate" })
+        assertTrue(SeptanteActionCatalog.search("whitespace").any { it.id == "text-whitespace-cleanup" })
+        assertTrue(SeptanteActionCatalog.search("word count").any { it.id == "text-word-count" })
+        assertTrue(SeptanteActionCatalog.search("character count").any { it.id == "text-character-count" })
         assertFalse(SeptanteActionCatalog.search("not-a-real-action").isNotEmpty())
     }
 }

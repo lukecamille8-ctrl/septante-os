@@ -57,6 +57,10 @@ class SeptanteTransformationsTest {
             "Hello\nworld",
             SeptanteOperationKind.REMOVE_LINE_BREAKS,
         ))
+        assertEquals("A B C", SeptanteTransformations.transform(
+            " \tA\u00A0\r\n B   C ",
+            SeptanteOperationKind.REMOVE_LINE_BREAKS,
+        ))
     }
 
     @Test
