@@ -16,11 +16,73 @@
 
 package dev.patrickgold.florisboard.ime.septante
 
+import java.io.IOException
+import java.io.StringReader
+import java.io.StringWriter
+import javax.xml.XMLConstants
+import javax.xml.parsers.DocumentBuilderFactory
+import javax.xml.parsers.ParserConfigurationException
+import javax.xml.transform.OutputKeys
+import javax.xml.transform.TransformerException
+import javax.xml.transform.TransformerFactory
+import javax.xml.transform.dom.DOMSource
+import javax.xml.transform.stream.StreamResult
+import org.xml.sax.InputSource
+import org.xml.sax.SAXException
+
 object SeptanteLocalDataFormats {
+    private const val ACCESS_EXTERNAL_DTD = "http://javax.xml.XMLConstants/property/accessExternalDTD"
+    private const val ACCESS_EXTERNAL_SCHEMA = "http://javax.xml.XMLConstants/property/accessExternalSchema"
+    private const val ACCESS_EXTERNAL_STYLESHEET = "http://javax.xml.XMLConstants/property/accessExternalStylesheet"
+
     fun execute(actionId: String, source: String): String? = when (actionId) {
         "text-csv-table" -> csvToMarkdownTable(source)
         "text-table-csv" -> markdownTableToCsv(source)
+        "text-xml-format" -> formatXml(source)
         else -> null
+    }
+
+    private fun formatXml(source: String): String? {
+        val document = try {
+            val factory = DocumentBuilderFactory.newInstance().apply {
+                isNamespaceAware = true
+                isXIncludeAware = false
+                isExpandEntityReferences = false
+                setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true)
+                setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
+                setFeature("http://xml.org/sax/features/external-general-entities", false)
+                setFeature("http://xml.org/sax/features/external-parameter-entities", false)
+                setAttribute(ACCESS_EXTERNAL_DTD, "")
+                setAttribute(ACCESS_EXTERNAL_SCHEMA, "")
+            }
+            factory.newDocumentBuilder().parse(InputSource(StringReader(source)))
+        } catch (_: ParserConfigurationException) {
+            return null
+        } catch (_: SAXException) {
+            return null
+        } catch (_: IOException) {
+            return null
+        } catch (_: IllegalArgumentException) {
+            return null
+        }
+        return try {
+            val transformerFactory = TransformerFactory.newInstance().apply {
+                setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true)
+                setAttribute(ACCESS_EXTERNAL_DTD, "")
+                setAttribute(ACCESS_EXTERNAL_STYLESHEET, "")
+            }
+            val writer = StringWriter()
+            val transformer = transformerFactory.newTransformer().apply {
+                setOutputProperty(OutputKeys.INDENT, "yes")
+                setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "2")
+            }
+            transformer.transform(DOMSource(document), StreamResult(writer))
+            writer.toString()
+        } catch (_: TransformerException) {
+            null
+        } catch (_: IllegalArgumentException) {
+            null
+        }
     }
 
     private fun csvToMarkdownTable(source: String): String? {

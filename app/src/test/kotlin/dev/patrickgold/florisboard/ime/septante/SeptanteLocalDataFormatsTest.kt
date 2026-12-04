@@ -19,8 +19,23 @@ package dev.patrickgold.florisboard.ime.septante
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class SeptanteLocalDataFormatsTest {
+    @Test
+    fun `XML formatter formats valid input and rejects malformed or external entity documents`() {
+        val formatted = SeptanteLocalDataFormats.execute("text-xml-format", "<root><item>one</item></root>")
+        assertTrue(formatted.orEmpty().contains("<root>"))
+        assertTrue(formatted.orEmpty().contains("\n  <item>one</item>"))
+        assertNull(SeptanteLocalDataFormats.execute("text-xml-format", "<root>"))
+        assertNull(
+            SeptanteLocalDataFormats.execute(
+                "text-xml-format",
+                """<!DOCTYPE root [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><root>&xxe;</root>""",
+            ),
+        )
+    }
+
     @Test
     fun `CSV parser supports quoted commas escaped quotes and uneven rows`() {
         assertEquals(

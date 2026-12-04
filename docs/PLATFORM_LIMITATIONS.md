@@ -31,6 +31,9 @@
 - CSV conversion supports strict comma-separated fields, double-quoted values
   and doubled quote escapes; Markdown conversion handles simple pipe tables and
   does not implement the full Markdown specification.
+- XML formatting requires a platform parser that supports all configured secure
+  processing controls; if those controls are unavailable, formatting is rejected
+  rather than falling back to external-entity processing.
 - Insert and Replace depend on the host editor's `InputConnection` support. Raw or
   unconventional input editors may not expose a valid selection or reliable cursor
   state.
