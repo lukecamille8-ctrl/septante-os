@@ -21,6 +21,10 @@
   uses standard Celsius/Fahrenheit/Kelvin formulas. Tax/tip outputs are generic
   amounts rounded to cents with no currency/locale selection, and reading time is
   an estimate based on 200 words per minute.
+- Date/time tools accept ISO date/time input and IANA time-zone IDs; ambiguous or
+  nonexistent local wall times are rejected. Date arithmetic uses the platform's
+  ISO/Gregorian `java.time` behavior, and timestamps require an explicit Unix unit
+  or ISO instant.
 - Insert and Replace depend on the host editor's `InputConnection` support. Raw or
   unconventional input editors may not expose a valid selection or reliable cursor
   state.

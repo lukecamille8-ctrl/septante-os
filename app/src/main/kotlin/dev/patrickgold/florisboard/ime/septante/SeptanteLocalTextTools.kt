@@ -62,6 +62,7 @@ object SeptanteLocalTextTools {
             "text-sha256" -> sha256(source)
             "text-uuid" -> UUID.randomUUID().toString()
             else -> SeptanteLocalConversions.execute(actionId, source)
+                ?: SeptanteLocalDateTimeTools.execute(actionId, source)
         }?.takeIf { it.length <= SeptanteTextLimits.MAX_TEXT_LENGTH }
     }
 

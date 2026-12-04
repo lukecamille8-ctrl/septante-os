@@ -2,7 +2,7 @@
 
 This inventory tracks 200 additional implementation capabilities (F201–F400) and 50 behavior-adaptive capabilities (B401–B450) against the full Septante product requirements. Some entries overlap or elaborate master-spec requirements rather than being net-new; `docs/MASTER_SPEC_TRACEABILITY.md` maps the full master checklist and flags material overlaps. The inventory reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. It is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. The Phase column is product priority; planned labels in Verification indicate the current implementation queue and may differ where an item is deferred or pulled forward. Status labels are **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**; short evidence or limitations may follow a label.
 
-Current verification roll-up: **46 implemented, 43 tested, 160 planned, and 1 blocked** (250 unique IDs). This inventory is not evidence that all master-spec requirements are complete; see the separate 197-item traceability matrix.
+Current verification roll-up: **46 implemented, 47 tested, 156 planned, and 1 blocked** (250 unique IDs). This inventory is not evidence that all master-spec requirements are complete; see the separate 197-item traceability matrix.
 
 ## Additional 200
 
@@ -157,8 +157,8 @@ Current verification roll-up: **46 implemented, 43 tested, 160 planned, and 1 bl
 | F347 | P1 | URL preview card | Network provider | P2 planned |
 | F348 | P1 | Tracking parameter removal | Local URL parser | Tested; removes common UTM/ad query parameters and preserves other URL components |
 | F349 | P1 | Address format preview | Locale/address tools | P1 planned |
-| F350 | P1 | Date difference preview | Local date parser | P1 planned |
-| F351 | P1 | Time zone conversion | Local timezone API | P1 planned |
+| F350 | P1 | Date difference preview | Local date parser | Tested; signed ISO date difference in days |
+| F351 | P1 | Time zone conversion | Local timezone API | Tested; IANA zones, rejects ambiguous/nonexistent local times |
 | F352 | P1 | Currency conversion | Configured provider | P2 planned |
 | F353 | P1 | Unit conversion | Local converter | Tested; common length, weight and volume units |
 | F354 | P1 | Temperature conversion | Local converter | Tested; Celsius, Fahrenheit and Kelvin |
@@ -171,7 +171,7 @@ Current verification roll-up: **46 implemented, 43 tested, 160 planned, and 1 bl
 | F361 | P1 | Tax calculation | Expression/parser | Tested; percentage added to an amount, rounded to cents |
 | F362 | P1 | Tip calculation | Expression/parser | Tested; percentage and optional even split, rounded to cents |
 | F363 | P1 | Loan amortization preview | Local finance calculator | P1 planned |
-| F364 | P1 | Date arithmetic | Local date API | P1 planned |
+| F364 | P1 | Date arithmetic | Local date API | Tested; ISO date plus/minus days, weeks, months or years |
 | F365 | P1 | Time duration arithmetic | Local date API | P1 planned |
 | F366 | P1 | Equation solve preview | Expression/provider | P2 planned |
 | F367 | P1 | LaTeX conversion | Expression/provider | P2 planned |
@@ -190,7 +190,7 @@ Current verification roll-up: **46 implemented, 43 tested, 160 planned, and 1 bl
 | F380 | P1 | Regex explanation | Provider adapter | P2 planned |
 | F381 | P1 | Cron expression preview | Local parser | P1 planned |
 | F382 | P1 | UUID generation | Java UUID | Tested; generated locally on explicit action |
-| F383 | P1 | Timestamp conversion | Java time | P1 planned |
+| F383 | P1 | Timestamp conversion | Java time | Tested; explicit epoch seconds/milliseconds or ISO instant to UTC |
 | F384 | P1 | Base64 encode/decode | Java Base64 | Tested; UTF-8 input/output, malformed decode fails closed |
 | F385 | P1 | URL encode/decode | Java URI | Tested; UTF-8 form encoding |
 | F386 | P1 | Hash preview | Java crypto | Tested; local SHA-256 digest preview |

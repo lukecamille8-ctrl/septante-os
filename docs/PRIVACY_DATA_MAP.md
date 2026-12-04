@@ -15,6 +15,8 @@ This foundation performs transformations entirely inside the keyboard process.
 - Local converters and estimates: values are parsed and computed on-device from
   the current preview. No conversion input or result is transmitted or stored
   unless the user explicitly applies/saves/shares the preview.
+- Date/time utilities: ISO dates, timestamps and named time zones are processed
+  locally. No device location, calendar, or network time service is accessed.
 - Saved result: stored in app-private local preferences only after the user taps Save;
   not synced to an account. The keyboard shelf supports previewing, deleting one
   item, or clearing all saved results. At most 20 results (32,768 UTF-16 code units each)

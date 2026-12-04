@@ -45,6 +45,7 @@ class SeptanteActionCatalogTest {
         assertTrue(SeptanteActionCatalog.search("sha256").any { it.id == "text-sha256" })
         assertTrue(SeptanteActionCatalog.search("length conversion").any { it.id == "unit-length" })
         assertTrue(SeptanteActionCatalog.search("tip").any { it.id == "finance-tip" })
+        assertTrue(SeptanteActionCatalog.search("time zone").any { it.id == "text-time-zone" })
         assertFalse(SeptanteActionCatalog.search("not-a-real-action").isNotEmpty())
     }
 
