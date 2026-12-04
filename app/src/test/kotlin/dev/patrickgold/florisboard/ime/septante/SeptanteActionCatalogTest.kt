@@ -46,6 +46,7 @@ class SeptanteActionCatalogTest {
         assertTrue(SeptanteActionCatalog.search("length conversion").any { it.id == "unit-length" })
         assertTrue(SeptanteActionCatalog.search("tip").any { it.id == "finance-tip" })
         assertTrue(SeptanteActionCatalog.search("time zone").any { it.id == "text-time-zone" })
+        assertTrue(SeptanteActionCatalog.search("file size").any { it.id == "file-size-convert" })
         assertFalse(SeptanteActionCatalog.search("not-a-real-action").isNotEmpty())
     }
 

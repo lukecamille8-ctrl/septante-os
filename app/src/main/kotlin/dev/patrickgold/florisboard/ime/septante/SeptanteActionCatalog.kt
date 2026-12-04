@@ -80,6 +80,8 @@ object SeptanteActionCatalog {
         SeptanteAction("text-date-add", "Date arithmetic", "Calculator", SeptanteActionAvailability.AVAILABLE, setOf("date", "add", "subtract", "calendar")),
         SeptanteAction("text-time-zone", "Time zone conversion", "Calculator", SeptanteActionAvailability.AVAILABLE, setOf("time", "timezone", "zone", "convert")),
         SeptanteAction("text-timestamp", "Timestamp conversion", "Developer", SeptanteActionAvailability.AVAILABLE, setOf("timestamp", "unix", "epoch", "utc", "convert")),
+        SeptanteAction("file-size-convert", "File-size conversion", "Developer", SeptanteActionAvailability.AVAILABLE, setOf("file", "size", "bytes", "kib", "mib", "convert")),
+        SeptanteAction("color-convert", "Color conversion", "Developer", SeptanteActionAvailability.AVAILABLE, setOf("color", "hex", "rgb", "hsl", "convert")),
         SeptanteAction("text-bullets", "To bullets", "Writing", SeptanteActionAvailability.AVAILABLE, setOf("text", "bullets", "list")),
         SeptanteAction("clipboard-copy", "Copy result", "Clipboard", SeptanteActionAvailability.AVAILABLE, setOf("copy", "clipboard")),
         SeptanteAction("clipboard-save", "Save locally", "Notes", SeptanteActionAvailability.AVAILABLE, setOf("save", "note", "local")),

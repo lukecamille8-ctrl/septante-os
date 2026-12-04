@@ -2,7 +2,7 @@
 
 This inventory tracks 200 additional implementation capabilities (F201–F400) and 50 behavior-adaptive capabilities (B401–B450) against the full Septante product requirements. Some entries overlap or elaborate master-spec requirements rather than being net-new; `docs/MASTER_SPEC_TRACEABILITY.md` maps the full master checklist and flags material overlaps. The inventory reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. It is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. The Phase column is product priority; planned labels in Verification indicate the current implementation queue and may differ where an item is deferred or pulled forward. Status labels are **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**; short evidence or limitations may follow a label.
 
-Current verification roll-up: **46 implemented, 47 tested, 156 planned, and 1 blocked** (250 unique IDs). This inventory is not evidence that all master-spec requirements are complete; see the separate 197-item traceability matrix.
+Current verification roll-up: **46 implemented, 49 tested, 154 planned, and 1 blocked** (250 unique IDs). This inventory is not evidence that all master-spec requirements are complete; see the separate 197-item traceability matrix.
 
 ## Additional 200
 
@@ -194,8 +194,8 @@ Current verification roll-up: **46 implemented, 47 tested, 156 planned, and 1 bl
 | F384 | P1 | Base64 encode/decode | Java Base64 | Tested; UTF-8 input/output, malformed decode fails closed |
 | F385 | P1 | URL encode/decode | Java URI | Tested; UTF-8 form encoding |
 | F386 | P1 | Hash preview | Java crypto | Tested; local SHA-256 digest preview |
-| F387 | P1 | File-size converter | Local converter | P1 planned |
-| F388 | P1 | Color conversion | Local converter | P1 planned |
+| F387 | P1 | File-size converter | Local converter | Tested; SI and IEC units, no filesystem access |
+| F388 | P1 | Color conversion | Local converter | Tested; six-digit hex/RGB to HEX, RGB and HSL |
 | F389 | P1 | Hex color preview | Local converter | P1 planned |
 | F390 | P1 | DPI/PPI converter | Local converter | P1 planned |
 | F391 | P1 | Audio waveform preview | Media provider | P2 planned |
