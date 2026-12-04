@@ -2,7 +2,7 @@
 
 This matrix transcribes all 197 unchecked acceptance items in Section 26 of the supplied 4 December 2026 master specification. Statuses are against this Android repository and its current source/tests; a broad existing FlorisBoard capability is not treated as a Septante-specific implementation. `Partial` means only the named subset is present. `Planned` means no complete implementation was verified. `Blocked` means a missing platform/provider prevents this repository from delivering the specified surface. `Not applicable` means the capability is not offered or claimed. This matrix covers every Section 26 checkbox line-by-line; it does not assert that every non-checklist narrative requirement in Sections 0–34 is implemented.
 
-Current checklist status: **14 implemented, 40 partial, 132 planned, 8 blocked, 2 deferred, and 1 not applicable**. These counts describe the 197 Section 26 checklist lines only, not the broader narrative requirements or the separate 250-item inventory.
+Current checklist status: **14 implemented, 43 partial, 129 planned, 8 blocked, 2 deferred, and 1 not applicable**. These counts describe the 197 Section 26 checklist lines only, not the broader narrative requirements or the separate 250-item inventory.
 
 | # | Specification requirement | Status | Evidence / limitation |
 |---:|---|---|---|
@@ -61,7 +61,7 @@ Current checklist status: **14 implemented, 40 partial, 132 planned, 8 blocked, 
 | 53 | Free-form custom instruction. | Planned | See `FEATURE_STATUS.md`; unsupported host-editor ranges fail closed. |
 | 54 | Chained transformations. | Planned | See `FEATURE_STATUS.md`; unsupported host-editor ranges fail closed. |
 | 55 | Saved personal Skills. | Planned | See `FEATURE_STATUS.md`; unsupported host-editor ranges fail closed. |
-| 56 | Original/proposed diff. | Partial | Source and output are previewed separately; changed-span diff is absent. |
+| 56 | Original/proposed diff. | Partial | Source and output are previewed separately; a bounded standalone line diff exists for manually entered before/after text, but the Result Window has no source-vs-output changed-span diff. |
 | 57 | Protected names/numbers/dates/URLs. | Planned | See `FEATURE_STATUS.md`; unsupported host-editor ranges fail closed. |
 | 58 | Insert/Replace/Copy/Save/Share. | Implemented | Explicit Result Window controls are implemented and size limited. |
 | 59 | Exact Omni undo/redo. | Partial | Context-checked text Undo exists; redo and formatting-preserving transactions are absent. |
@@ -158,16 +158,16 @@ Current checklist status: **14 implemented, 40 partial, 132 planned, 8 blocked, 
 | 150 | Tone adjustment. | Planned | Existing user dictionary and local formatters cover only a small subset. |
 | 151 | Simplify/reading level. | Planned | Existing user dictionary and local formatters cover only a small subset. |
 | 152 | Summarize. | Planned | Existing user dictionary and local formatters cover only a small subset. |
-| 153 | Bullets/table conversion. | Partial | Local bullet formatting exists; table conversion does not. |
+| 153 | Bullets/table conversion. | Partial | Local bullet formatting and CSV/Markdown table conversion exist; converting arbitrary prose into a table does not. |
 | 154 | Email/reply/subject generator. | Planned | Existing user dictionary and local formatters cover only a small subset. |
 | 155 | Style profile. | Planned | Existing user dictionary and local formatters cover only a small subset. |
 | 156 | Flashcards/quizzes/study notes. | Planned | Existing user dictionary and local formatters cover only a small subset. |
 | 157 | Basic/scientific calculator. | Partial | Local deterministic calculator supports decimal expressions, powers, roots, trig and logs; no full scientific UI. |
 | 158 | Algebra/solve/factor/graph. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
 | 159 | Percent/ratio/statistics. | Partial | Local percentage-of/change, tax/tip arithmetic, common unit conversions, ISO date arithmetic/time-zone conversion and text statistics are available; currency and general ratio tools remain absent. |
-| 160 | Units and currency. | Partial | Currency is not implemented; percentage helpers added in this audit. |
+| 160 | Units and currency. | Partial | Currency is not implemented (no rate provider); local length/weight/volume/temperature/base, file-size and DPI/PPI conversions are available. |
 | 161 | Loan/interest/savings. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
-| 162 | Date/time/timezone. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
+| 162 | Date/time/timezone. | Partial | Local ISO date difference/arithmetic, IANA time-zone conversion, Unix/ISO timestamp conversion and duration arithmetic are implemented and tested; scheduling, recurrence, world clocks and calendar integration are absent. |
 | 163 | Search/web results and embedded reader. | Partial | Google browser handoff is explicit; inline search results/reader are absent. |
 | 164 | Sources/citations/freshness. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
 | 165 | Local search over clips/notes/discussions. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
@@ -177,7 +177,7 @@ Current checklist status: **14 implemented, 40 partial, 132 planned, 8 blocked, 
 | 169 | Templates and dynamic snippets. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
 | 170 | Shopping/travel helpers. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
 | 171 | Safe link preview and tracking cleanup. | Partial | Local common tracking-parameter removal exists; no preview/reputation service, and it makes no safety guarantee. |
-| 172 | Sensitive-data detection/redaction. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
+| 172 | Sensitive-data detection/redaction. | Partial | Local pattern, JSON field and HTTP header redaction previews exist with explicit pattern-list limits; no provider-backed detection or safety verdict. |
 | 173 | Explicit screenshot/image OCR. | Planned | No OCR provider or user-mediated image import flow is configured. |
 | 174 | Screen Lens with platform-compliant capture. | Planned | No capture flow exists; Android MediaProjection requires user consent and lifecycle handling. |
 | 175 | Image description/translation. | Blocked | No image-understanding provider is configured. |

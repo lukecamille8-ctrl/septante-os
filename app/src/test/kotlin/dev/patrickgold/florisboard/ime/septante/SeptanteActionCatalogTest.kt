@@ -49,6 +49,13 @@ class SeptanteActionCatalogTest {
         assertTrue(SeptanteActionCatalog.search("file size").any { it.id == "file-size-convert" })
         assertTrue(SeptanteActionCatalog.search("csv table").any { it.id == "text-csv-table" })
         assertTrue(SeptanteActionCatalog.search("xml format").any { it.id == "text-xml-format" })
+        assertTrue(SeptanteActionCatalog.search("unicode invisible").any { it.id == "text-invisible-view" })
+        assertTrue(SeptanteActionCatalog.search("redact secret").any { it.id == "text-redact-secrets" })
+        assertTrue(SeptanteActionCatalog.search("cron").any { it.id == "text-cron" })
+        assertTrue(SeptanteActionCatalog.search("dpi").any { it.id == "unit-dpi" })
+        assertTrue(SeptanteActionCatalog.search("diff").any { it.id == "text-diff" })
+        assertTrue(SeptanteActionCatalog.search("locale sort").any { it.id == "text-locale-sort" })
+        assertTrue(SeptanteActionCatalog.search("duration").any { it.id == "text-duration" })
         assertFalse(SeptanteActionCatalog.search("not-a-real-action").isNotEmpty())
     }
 
