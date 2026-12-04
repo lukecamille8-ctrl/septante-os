@@ -25,6 +25,12 @@
   nonexistent local wall times are rejected. Date arithmetic uses the platform's
   ISO/Gregorian `java.time` behavior, and timestamps require an explicit Unix unit
   or ISO instant.
+- File-size conversion uses SI/IEC byte units entered as text, not actual file
+  metadata. Color conversion accepts six-digit hex or `rgb(...)`; it reports
+  HSL values as text and does not render a swatch or support alpha/short hex.
+- CSV conversion supports strict comma-separated fields, double-quoted values
+  and doubled quote escapes; Markdown conversion handles simple pipe tables and
+  does not implement the full Markdown specification.
 - Insert and Replace depend on the host editor's `InputConnection` support. Raw or
   unconventional input editors may not expose a valid selection or reliable cursor
   state.

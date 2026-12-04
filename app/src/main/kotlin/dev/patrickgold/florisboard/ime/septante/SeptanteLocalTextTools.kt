@@ -63,6 +63,8 @@ object SeptanteLocalTextTools {
             "text-uuid" -> UUID.randomUUID().toString()
             else -> SeptanteLocalConversions.execute(actionId, source)
                 ?: SeptanteLocalDateTimeTools.execute(actionId, source)
+                ?: SeptanteLocalFormatConverters.execute(actionId, source)
+                ?: SeptanteLocalDataFormats.execute(actionId, source)
         }?.takeIf { it.length <= SeptanteTextLimits.MAX_TEXT_LENGTH }
     }
 

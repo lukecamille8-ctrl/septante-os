@@ -70,7 +70,8 @@ fun SeptanteResultWindow() {
     val localTools = remember(localToolQuery) {
         SeptanteActionCatalog.search(localToolQuery)
             .filter {
-                (it.id.startsWith("text-") || it.id.startsWith("unit-") || it.id.startsWith("finance-")) &&
+                (it.id.startsWith("text-") || it.id.startsWith("unit-") || it.id.startsWith("finance-") ||
+                    it.id.startsWith("file-") || it.id.startsWith("color-")) &&
                     it.availability == SeptanteActionAvailability.AVAILABLE
             }
     }
