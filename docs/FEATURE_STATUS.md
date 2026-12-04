@@ -1,0 +1,35 @@
+# Septante feature status
+
+| Capability | Status | Notes |
+|---|---|---|
+| Native keyboard text entry | Implemented | Preserved from FlorisBoard |
+| Septante Dock shell | Implemented | Local P0 actions |
+| Septante Result Window | Implemented | Shared embedded IME surface |
+| Uppercase/lowercase/trim | Implemented | Local transformations |
+| Decimal calculator | Implemented | Precedence and parentheses |
+| Insert/Replace | Implemented | Uses host `InputConnection` |
+| Exact-range undo | Implemented | Per latest Septante operation |
+| Title/sentence case | Implemented | Local deterministic formatting |
+| Bullets and unwrap | Implemented | Local deterministic formatting |
+| Account settings | Implemented | Validation, sign-in/sign-up adapter and sign-out entry points |
+| Secure account session | Implemented | Android Keystore ciphertext; no password persistence |
+| Account provider | Blocked | No existing provider/base URL configured in the repository |
+| Behavior personalization | Implemented | Opt-in local action-ID counters; no raw content or cloud profile |
+| Privacy reset | Implemented | Resets opt-in preferences |
+| Central Result Window assistant | Implemented | Local commands and conversation-style request UI |
+| Web search handoff | Implemented | Explicit Google browser action |
+| Maps handoff | Implemented | Explicit Android Maps intent |
+| Music handoff | Implemented | Installed Spotify or web-provider fallback |
+| Complex local math | Implemented | Powers, roots, trig, logs and constants |
+| Searchable action catalog | Implemented | Available/app/provider states |
+| Image generation | Blocked | No configured image provider |
+| Emoji palette | Implemented | Existing offline emoji picker retained |
+| System voice input | Implemented | Hands off to Android's configured voice IME |
+| GIF search | Blocked | No GIF provider or insertion service configured |
+| Stickers | Blocked | No sticker provider configured; no fake gallery shown |
+| Copy result | Implemented | Android clipboard |
+| Voice input | Implemented | Hands off to the configured Android voice input method |
+| Translation | Not started | No provider configured |
+| Cloud AI | Not started | No server or disclosure flow |
+| Third-party Skills | Not started | Extension architecture needs separate design |
+| iOS companion app and keyboard extension | Not implemented | No Apple targets or shared multiplatform module; see `PLATFORM_SUPPORT.md` |

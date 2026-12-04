@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -36,6 +37,10 @@ import dev.patrickgold.florisboard.ime.smartbar.IncognitoDisplayMode
 import dev.patrickgold.florisboard.ime.smartbar.InlineSuggestionsStyleCache
 import dev.patrickgold.florisboard.ime.smartbar.Smartbar
 import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickActionsOverflowPanel
+import dev.patrickgold.florisboard.ime.septante.SeptanteDock
+import dev.patrickgold.florisboard.ime.septante.SeptanteResultWindow
+import dev.patrickgold.florisboard.ime.septante.SeptanteRuntime
+import dev.patrickgold.florisboard.ime.text.key.KeyVariation
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyboardLayout
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.keyboardManager
@@ -53,6 +58,11 @@ fun TextInputLayout(
 
     val state by keyboardManager.activeState.collectAsState()
     val evaluator by keyboardManager.activeEvaluator.collectAsState()
+    val septanteRestricted = state.isIncognitoMode || state.keyVariation == KeyVariation.PASSWORD
+
+    LaunchedEffect(septanteRestricted) {
+        if (septanteRestricted) SeptanteRuntime.close()
+    }
 
     InlineSuggestionsStyleCache()
 
@@ -62,7 +72,9 @@ fun TextInputLayout(
                 .fillMaxWidth()
                 .wrapContentHeight(),
         ) {
+            if (!septanteRestricted) SeptanteResultWindow()
             Smartbar()
+            if (!septanteRestricted) SeptanteDock()
             if (state.isActionsOverflowVisible) {
                 QuickActionsOverflowPanel()
             } else {

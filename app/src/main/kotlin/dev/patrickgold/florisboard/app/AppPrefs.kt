@@ -443,6 +443,18 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
     }
 
+    val septante = Septante()
+    inner class Septante {
+        val behaviorPersonalization = boolean(
+            key = "septante__behavior_personalization",
+            default = false,
+        )
+        val accessibilityCompactControls = boolean(
+            key = "septante__accessibility_compact_controls",
+            default = false,
+        )
+    }
+
     val internal = Internal()
     inner class Internal {
         val homeIsBetaToolboxCollapsed = boolean(

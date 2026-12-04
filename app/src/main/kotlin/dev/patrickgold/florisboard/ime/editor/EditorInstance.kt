@@ -34,6 +34,7 @@ import dev.patrickgold.florisboard.ime.input.InputShiftState
 import dev.patrickgold.florisboard.ime.keyboard.IncognitoMode
 import dev.patrickgold.florisboard.ime.keyboard.KeyboardMode
 import dev.patrickgold.florisboard.ime.nlp.SuggestionCandidate
+import dev.patrickgold.florisboard.ime.septante.SeptanteRuntime
 import dev.patrickgold.florisboard.ime.text.composing.Appender
 import dev.patrickgold.florisboard.ime.text.composing.Composer
 import dev.patrickgold.florisboard.ime.text.key.KeyVariation
@@ -65,6 +66,7 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
     private fun currentInputConnection() = FlorisImeService.currentInputConnection()
 
     override fun handleStartInputView(editorInfo: FlorisEditorInfo, isRestart: Boolean) {
+        SeptanteRuntime.close()
         if (!prefs.correction.rememberCapsLockState.get()) {
             activeState.inputShiftState = InputShiftState.UNSHIFTED
         }
@@ -164,6 +166,19 @@ class EditorInstance(context: Context) : AbstractEditorInstance(context) {
         phantomSpace.setInactive()
         val selection = EditorRange.normalized(start, end)
         return super.setSelection(selection)
+    }
+
+    /**
+     * Replaces an exact editor range and leaves a reliable undo snapshot to the Septante runtime.
+     * The selected range is first normalized before [text] is committed by the host editor.
+     */
+    fun replaceRange(start: Int, end: Int, text: String): Boolean {
+        autoSpace.setInactive()
+        phantomSpace.setInactive()
+        val safeStart = start.coerceAtLeast(0)
+        val safeEnd = end.coerceAtLeast(safeStart)
+        if (!setSelection(safeStart, safeEnd)) return false
+        return commitText(text)
     }
 
     private fun shouldInsertAutoSpaceBefore(text: String): Boolean {

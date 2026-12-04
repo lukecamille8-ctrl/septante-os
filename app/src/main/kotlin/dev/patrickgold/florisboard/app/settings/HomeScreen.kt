@@ -28,6 +28,8 @@ import androidx.compose.material.icons.filled.Spellcheck
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Keyboard
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -119,6 +121,16 @@ fun HomeScreen() = FlorisScreen {
             icon = Icons.Outlined.Keyboard,
             title = stringRes(R.string.settings__keyboard__title),
             onClick = { navController.navigate(Routes.Settings.Keyboard) },
+        )
+        Preference(
+            icon = Icons.Outlined.AccountCircle,
+            title = "Septante account",
+            onClick = { navController.navigate(Routes.Settings.Account) },
+        )
+        Preference(
+            icon = Icons.Outlined.Security,
+            title = "Privacy",
+            onClick = { navController.navigate(Routes.Settings.Privacy) },
         )
         Preference(
             icon = Icons.Default.SmartButton,

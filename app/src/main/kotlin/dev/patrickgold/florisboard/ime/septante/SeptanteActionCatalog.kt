@@ -1,0 +1,66 @@
+/*
+ * Copyright (C) 2026 The FlorisBoard Contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package dev.patrickgold.florisboard.ime.septante
+
+enum class SeptanteActionAvailability {
+    AVAILABLE,
+    EXTERNAL_APP,
+    PROVIDER_REQUIRED,
+}
+
+data class SeptanteAction(
+    val id: String,
+    val name: String,
+    val category: String,
+    val availability: SeptanteActionAvailability,
+    val keywords: Set<String>,
+)
+
+object SeptanteActionCatalog {
+    val actions = listOf(
+        SeptanteAction("web-search", "Web search", "Research", SeptanteActionAvailability.EXTERNAL_APP, setOf("web", "google", "search")),
+        SeptanteAction("maps-search", "Open Maps", "Location", SeptanteActionAvailability.EXTERNAL_APP, setOf("maps", "directions", "address", "location")),
+        SeptanteAction("music-search", "Search music", "Media", SeptanteActionAvailability.EXTERNAL_APP, setOf("music", "song", "album", "artist", "spotify")),
+        SeptanteAction("emoji-picker", "Emoji picker", "Media", SeptanteActionAvailability.AVAILABLE, setOf("emoji", "emoticon", "smiley")),
+        SeptanteAction("voice-input", "System voice input", "Voice", SeptanteActionAvailability.EXTERNAL_APP, setOf("voice", "dictation", "speech")),
+        SeptanteAction("gif-picker", "GIF search", "Media", SeptanteActionAvailability.PROVIDER_REQUIRED, setOf("gif", "animated", "search")),
+        SeptanteAction("sticker-picker", "Sticker search", "Media", SeptanteActionAvailability.PROVIDER_REQUIRED, setOf("sticker", "stickers")),
+        SeptanteAction("math-calculate", "Complex math", "Calculator", SeptanteActionAvailability.AVAILABLE, setOf("math", "equation", "calculate", "sqrt", "trigonometry")),
+        SeptanteAction("text-uppercase", "Uppercase", "Writing", SeptanteActionAvailability.AVAILABLE, setOf("text", "case", "upper")),
+        SeptanteAction("text-lowercase", "Lowercase", "Writing", SeptanteActionAvailability.AVAILABLE, setOf("text", "case", "lower")),
+        SeptanteAction("text-bullets", "To bullets", "Writing", SeptanteActionAvailability.AVAILABLE, setOf("text", "bullets", "list")),
+        SeptanteAction("clipboard-copy", "Copy result", "Clipboard", SeptanteActionAvailability.AVAILABLE, setOf("copy", "clipboard")),
+        SeptanteAction("clipboard-save", "Save locally", "Notes", SeptanteActionAvailability.AVAILABLE, setOf("save", "note", "local")),
+        SeptanteAction("share-result", "Share result", "Communication", SeptanteActionAvailability.EXTERNAL_APP, setOf("share", "send")),
+        SeptanteAction("image-generation", "Image generation", "Media", SeptanteActionAvailability.PROVIDER_REQUIRED, setOf("image", "art", "generate")),
+        SeptanteAction("voice-transcription", "Voice transcription", "Voice", SeptanteActionAvailability.PROVIDER_REQUIRED, setOf("voice", "dictation", "transcript")),
+        SeptanteAction("translation", "Translation", "Language", SeptanteActionAvailability.PROVIDER_REQUIRED, setOf("translate", "language")),
+        SeptanteAction("cloud-chat", "Cloud assistant", "Assistant", SeptanteActionAvailability.PROVIDER_REQUIRED, setOf("ai", "assistant", "chat")),
+        SeptanteAction("calendar-event", "Calendar event", "Productivity", SeptanteActionAvailability.EXTERNAL_APP, setOf("calendar", "event", "reminder")),
+    )
+
+    fun search(query: String): List<SeptanteAction> {
+        val normalized = query.trim().lowercase()
+        if (normalized.isEmpty()) return actions
+        val terms = normalized.split(Regex("\\s+"))
+        return actions.filter { action ->
+            val haystack = (action.name + " " + action.category + " " + action.keywords.joinToString(" "))
+                .lowercase()
+            terms.all { haystack.contains(it) }
+        }
+    }
+}

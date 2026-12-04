@@ -1,0 +1,374 @@
+/*
+ * Copyright (C) 2026 The FlorisBoard Contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package dev.patrickgold.florisboard.ime.septante
+
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.CalendarContract
+import dev.patrickgold.florisboard.editorInstance
+import dev.patrickgold.florisboard.ime.editor.EditorInstance
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+data class SeptanteOperation(
+    val start: Int,
+    val end: Int,
+    val originalText: String,
+    val replacementText: String,
+)
+
+enum class SeptanteWindowStatus {
+    EMPTY,
+    LOADING,
+    READY,
+    ERROR,
+}
+
+enum class SeptanteHandoffType {
+    NONE,
+    WEB,
+    MAPS,
+    MUSIC,
+}
+
+data class SeptanteMessage(
+    val role: String,
+    val text: String,
+)
+
+data class SeptanteResultWindowState(
+    val title: String,
+    val source: String,
+    val output: String,
+    val localOnly: Boolean = true,
+    val operation: SeptanteOperation? = null,
+    val sourceStart: Int = -1,
+    val sourceEnd: Int = -1,
+    val status: SeptanteWindowStatus = SeptanteWindowStatus.EMPTY,
+    val messages: List<SeptanteMessage> = emptyList(),
+    val searchQuery: String? = null,
+    val handoffType: SeptanteHandoffType = SeptanteHandoffType.NONE,
+    val notice: String? = null,
+    val sourceOriginal: String = source,
+)
+
+object SeptanteRuntime {
+    private val _windowState = MutableStateFlow<SeptanteResultWindowState?>(null)
+    val windowState: StateFlow<SeptanteResultWindowState?> = _windowState.asStateFlow()
+
+    fun open(context: Context, sourceOverride: String? = null) {
+        val editorInstance by context.editorInstance()
+        val content = editorInstance.activeContent
+        val selected = content.selectedText
+        val source = sourceOverride
+            ?: selected.ifBlank { content.currentWordText }
+        val sourceRange = if (selected.isNotEmpty()) content.selection else content.currentWord
+        val sourceOriginal = selected.ifBlank { content.currentWordText }
+        _windowState.value = SeptanteResultWindowState(
+            title = "Septante",
+            source = source,
+            output = source,
+            sourceStart = if (sourceRange.isValid) sourceRange.start else -1,
+            sourceEnd = if (sourceRange.isValid) sourceRange.end else -1,
+            sourceOriginal = sourceOriginal,
+        )
+    }
+
+    fun updateSource(source: String) {
+        val current = _windowState.value ?: return
+        _windowState.value = current.copy(source = source, output = source)
+    }
+
+    fun transform(operation: SeptanteOperationKind) {
+        val current = _windowState.value ?: return
+        val output = SeptanteTransformations.transform(current.source, operation)
+            ?: "Unable to calculate"
+        _windowState.value = current.copy(output = output)
+    }
+
+    fun close() {
+        _windowState.value = null
+    }
+
+    fun sendRequest(request: String) {
+        val current = _windowState.value ?: return
+        val trimmed = request.trim()
+        if (trimmed.isEmpty()) {
+            _windowState.value = current.copy(
+                status = SeptanteWindowStatus.ERROR,
+                notice = "Enter a request",
+            )
+            return
+        }
+        val messages = current.messages + SeptanteMessage("You", trimmed)
+        val normalized = trimmed.lowercase()
+        when {
+            normalized.startsWith("search ") -> {
+                val query = trimmed.substringAfter("search ").trim()
+                if (query.isEmpty()) {
+                    _windowState.value = current.copy(
+                        status = SeptanteWindowStatus.ERROR,
+                        messages = messages,
+                        notice = "Enter text to search",
+                    )
+                } else {
+                    _windowState.value = current.copy(
+                        status = SeptanteWindowStatus.READY,
+                        messages = messages,
+                        searchQuery = query,
+                        handoffType = SeptanteHandoffType.WEB,
+                        notice = "Search request ready. It opens the browser only when you tap Open search.",
+                    )
+                }
+                return
+            }
+            normalized.startsWith("actions ") -> {
+                val query = trimmed.substringAfter("actions ").trim()
+                val matches = SeptanteActionCatalog.search(query)
+                val summary = if (matches.isEmpty()) {
+                    "No matching actions"
+                } else {
+                    matches.joinToString("\n") { action ->
+                        "${action.category}: ${action.name} — ${when (action.availability) {
+                            SeptanteActionAvailability.AVAILABLE -> "available"
+                            SeptanteActionAvailability.EXTERNAL_APP -> "opens with permission"
+                            SeptanteActionAvailability.PROVIDER_REQUIRED -> "provider required"
+                        }}"
+                    }
+                }
+                _windowState.value = current.copy(
+                    status = SeptanteWindowStatus.READY,
+                    messages = messages + SeptanteMessage("Septante", summary),
+                    notice = "Action catalog is searchable and does not run actions without approval.",
+                )
+                return
+            }
+            normalized.startsWith("maps ") -> {
+                val query = trimmed.substringAfter("maps ").trim()
+                if (query.isEmpty()) {
+                    _windowState.value = current.copy(
+                        status = SeptanteWindowStatus.ERROR,
+                        messages = messages,
+                        notice = "Enter a place or address to search",
+                    )
+                    return
+                }
+                _windowState.value = current.copy(
+                    status = SeptanteWindowStatus.READY,
+                    messages = messages,
+                    searchQuery = query,
+                    handoffType = SeptanteHandoffType.MAPS,
+                    notice = "Maps request ready. Choose Open Maps to leave Septante.",
+                )
+                return
+            }
+            normalized.startsWith("music ") -> {
+                val query = trimmed.substringAfter("music ").trim()
+                if (query.isEmpty()) {
+                    _windowState.value = current.copy(
+                        status = SeptanteWindowStatus.ERROR,
+                        messages = messages,
+                        notice = "Enter an artist, song, or album to search",
+                    )
+                    return
+                }
+                _windowState.value = current.copy(
+                    status = SeptanteWindowStatus.READY,
+                    messages = messages,
+                    searchQuery = query,
+                    handoffType = SeptanteHandoffType.MUSIC,
+                    notice = "Music request ready. Choose Open music to hand off to an installed app/provider.",
+                )
+                return
+            }
+            normalized == "image" || normalized.startsWith("image ") -> {
+                _windowState.value = current.copy(
+                    status = SeptanteWindowStatus.READY,
+                    messages = messages + SeptanteMessage(
+                        "Septante",
+                        "Image generation unavailable: no configured image-generation provider is present. No request or image data was sent.",
+                    ),
+                    notice = "Provider required",
+                )
+                return
+            }
+        }
+        val response = when {
+            normalized.startsWith("calculate ") ->
+                SeptanteTransformations.calculate(trimmed.substringAfter("calculate ").trim())?.let { "Result: $it" }
+            normalized.startsWith("uppercase ") ->
+                SeptanteTransformations.transform(trimmed.substringAfter("uppercase ").trim(), SeptanteOperationKind.UPPERCASE)
+            normalized.startsWith("lowercase ") ->
+                SeptanteTransformations.transform(trimmed.substringAfter("lowercase ").trim(), SeptanteOperationKind.LOWERCASE)
+            normalized.startsWith("bullets ") ->
+                SeptanteTransformations.transform(trimmed.substringAfter("bullets ").trim(), SeptanteOperationKind.TO_BULLETS)
+            normalized == "help" ->
+                "Try: calculate 12 * 3, uppercase hello, lowercase HELLO, bullets line one | line two, or search Android keyboard privacy"
+            else ->
+                "Local assistant ready. This build has no cloud AI provider configured; no text was sent."
+        }
+        _windowState.value = current.copy(
+            status = SeptanteWindowStatus.READY,
+            messages = messages + SeptanteMessage("Septante", response ?: "Unable to process that request"),
+            output = response ?: current.output,
+            notice = null,
+        )
+    }
+
+    fun openSearch(context: Context) {
+        val query = _windowState.value?.searchQuery?.takeIf { it.isNotBlank() } ?: return
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(
+            "https://www.google.com/search?q=" + Uri.encode(query),
+        ))
+        if (!launchExternal(context, intent)) {
+            showExternalAppError("No browser is available to open search")
+        }
+    }
+
+    fun openMaps(context: Context) {
+        val query = _windowState.value?.searchQuery?.takeIf { it.isNotBlank() } ?: return
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(query)))
+        if (launchExternal(context, intent)) return
+        val webIntent = Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse("https://www.google.com/maps/search/?api=1&query=" + Uri.encode(query)),
+        )
+        if (!launchExternal(context, webIntent)) {
+            showExternalAppError("No Maps app or browser is available")
+        }
+    }
+
+    fun openMusic(context: Context) {
+        val query = _windowState.value?.searchQuery?.takeIf { it.isNotBlank() } ?: return
+        val spotifyIntent = Intent(Intent.ACTION_VIEW, Uri.parse("spotify:search:" + Uri.encode(query)))
+        if (launchExternal(context, spotifyIntent)) return
+        val webIntent = Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse("https://open.spotify.com/search/" + Uri.encode(query)),
+        )
+        if (!launchExternal(context, webIntent)) {
+            showExternalAppError("No music app or browser is available")
+        }
+    }
+
+    fun openCalendar(context: Context) {
+        val title = _windowState.value?.source?.takeIf { it.isNotBlank() }
+        val intent = Intent(Intent.ACTION_INSERT).apply {
+            data = CalendarContract.Events.CONTENT_URI
+            putExtra(CalendarContract.Events.TITLE, title)
+        }
+        if (!launchExternal(context, intent)) {
+            showExternalAppError("No calendar app is available")
+        }
+    }
+
+    fun share(context: Context) {
+        val output = _windowState.value?.output?.takeIf { it.isNotBlank() } ?: return
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, output)
+        }
+        context.startActivity(Intent.createChooser(intent, "Share Septante result").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    fun save(context: Context) {
+        val output = _windowState.value?.output?.takeIf { it.isNotBlank() } ?: return
+        val prefs = context.applicationContext.getSharedPreferences("septante_local_results", Context.MODE_PRIVATE)
+        val saved = prefs.getStringSet("saved", emptySet()).orEmpty().toMutableList()
+        saved.remove(output)
+        saved.add(0, output)
+        prefs.edit().putStringSet("saved", saved.take(20).toSet()).apply()
+        _windowState.value = _windowState.value?.copy(notice = "Saved locally")
+    }
+
+    fun insert(context: Context) {
+        val state = _windowState.value ?: return
+        val editorInstance by context.editorInstance()
+        val beforeSelection = editorInstance.activeContent.selection
+        val original = editorInstance.activeContent.selectedText
+        if (editorInstance.commitText(state.output)) {
+            val start = beforeSelection.start.coerceAtLeast(0)
+            _windowState.value = state.copy(operation = SeptanteOperation(
+                start = start,
+                end = start + state.output.length,
+                originalText = original,
+                replacementText = state.output,
+            ))
+        }
+    }
+
+    fun replace(context: Context) {
+        val state = _windowState.value ?: return
+        val editorInstance by context.editorInstance()
+        val selection = editorInstance.activeContent.selection
+        val useSourceRange = state.sourceStart >= 0 && state.sourceEnd >= state.sourceStart
+        val start = if (useSourceRange) state.sourceStart else if (selection.isSelectionMode) selection.start else selection.start
+        val end = if (useSourceRange) state.sourceEnd else if (selection.isSelectionMode) selection.end else selection.start
+        val original = if (selection.isSelectionMode) editorInstance.activeContent.selectedText
+        else state.sourceOriginal
+        if (editorInstance.replaceRange(start, end, state.output)) {
+            _windowState.value = state.copy(operation = SeptanteOperation(
+                start = start,
+                end = start + state.output.length,
+                originalText = original,
+                replacementText = state.output,
+            ))
+        }
+    }
+
+    fun undo(context: Context) {
+        val state = _windowState.value ?: return
+        val operation = state.operation ?: return
+        val editorInstance by context.editorInstance()
+        val previousSelection = editorInstance.activeContent.selection
+        if (!editorInstance.setSelection(operation.start, operation.end)) return
+        if (editorInstance.activeContent.selectedText != operation.replacementText) {
+            editorInstance.setSelection(previousSelection.start, previousSelection.end)
+            _windowState.value = state.copy(notice = "Undo is unavailable because the inserted text has changed")
+            return
+        }
+        if (editorInstance.replaceRange(operation.start, operation.end, operation.originalText)) {
+            _windowState.value = state.copy(operation = null)
+        }
+    }
+
+    fun copy(context: Context) {
+        val state = _windowState.value ?: return
+        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+        clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Septante", state.output))
+    }
+
+    private fun launchExternal(context: Context, intent: Intent): Boolean {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return try {
+            context.startActivity(intent)
+            true
+        } catch (_: ActivityNotFoundException) {
+            false
+        }
+    }
+
+    private fun showExternalAppError(message: String) {
+        _windowState.value = _windowState.value?.copy(
+            status = SeptanteWindowStatus.ERROR,
+            notice = message,
+        )
+    }
+}

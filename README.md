@@ -81,6 +81,16 @@ Beginning with v0.7 FlorisBoard will enter the public beta on Google Play.
 
 Feature roadmap: See [ROADMAP.md](ROADMAP.md)
 
+## Septante foundation
+
+This checkout includes an initial Septante P0 foundation: an embedded action dock,
+Result Window, local text transformations, a decimal calculator, explicit insert/replace
+actions and exact-range undo. It remains an Android IME slice and does not claim voice,
+cloud AI, translation or Skills marketplace support.
+
+Platform status: [Android and iOS support matrix](docs/PLATFORM_SUPPORT.md).
+This repository currently has no iOS app or keyboard-extension target.
+
 ## Contributing
 Want to contribute to FlorisBoard? That's great to hear! There are lots of
 different ways to help out, please see the [contribution guidelines](CONTRIBUTING.md) for more info.

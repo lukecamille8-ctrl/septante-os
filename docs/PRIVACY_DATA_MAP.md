@@ -1,0 +1,18 @@
+# Septante privacy data map
+
+This foundation performs transformations entirely inside the keyboard process.
+
+- Source text for the Result Window: read from the existing editor snapshot or the
+  current word/selection. It is held in process memory only.
+- Transformation output: held in process memory; no network calls or persistence.
+- Saved result: stored in app-private local preferences only after the user taps Save;
+  not synced to an account. Users can delete app data to remove saved results.
+- Clipboard copy: uses Android clipboard only after explicit user action.
+- Insert/Replace: writes to the current host field only after explicit user action.
+- Undo: replaces the latest Septante output with the exact captured original text.
+- Behavior-informed suggestions: when explicitly enabled, local preferences store
+  action identifiers and counts only. No raw text, keystrokes, clipboard contents,
+  prompts, or audio are used for personalization.
+- Sensitive input: Septante surfaces are hidden in incognito and password fields.
+
+Septante does not log source text, keystrokes, prompts or result text.
