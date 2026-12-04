@@ -22,7 +22,7 @@ The 250-entry inventory records the requested 200 F-items and 50 B-items, but so
 | Local conversion and estimate tools | Implemented | Searchable preview actions for length/weight/volume/temperature/base conversions, tax/tip arithmetic, and a 200-words/minute reading-time estimate |
 | Local date/time tools | Implemented | Searchable preview actions for ISO date differences/arithmetic, IANA time-zone conversion, and explicit Unix/ISO timestamp conversion |
 | Local file-size and color conversion | Implemented | Numeric SI/IEC file-size conversions and six-digit hex/RGB-to-HSL conversions; does not inspect files or render a color swatch |
-| CSV and Markdown table conversion | Implemented | Local RFC-style CSV parsing to a Markdown table preview and Markdown table-to-CSV formatting; malformed CSV fails closed |
+| CSV, Markdown table, and XML conversion | Implemented | Local RFC-style CSV parsing to Markdown table preview, Markdown table-to-CSV formatting, and secure XML formatting; malformed input fails closed |
 | Selected-text size limits | Implemented | Local request/input/output operations are capped at 32,768 UTF-16 code units and reject oversized or stale replace sources |
 | Account settings | Implemented | Settings and keyboard Dock entry points; signed-in state is restored on the keyboard surface |
 | Secure account session | Implemented | Android Keystore ciphertext; no password persistence |

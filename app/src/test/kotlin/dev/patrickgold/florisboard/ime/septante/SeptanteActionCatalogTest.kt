@@ -48,6 +48,7 @@ class SeptanteActionCatalogTest {
         assertTrue(SeptanteActionCatalog.search("time zone").any { it.id == "text-time-zone" })
         assertTrue(SeptanteActionCatalog.search("file size").any { it.id == "file-size-convert" })
         assertTrue(SeptanteActionCatalog.search("csv table").any { it.id == "text-csv-table" })
+        assertTrue(SeptanteActionCatalog.search("xml format").any { it.id == "text-xml-format" })
         assertFalse(SeptanteActionCatalog.search("not-a-real-action").isNotEmpty())
     }
 

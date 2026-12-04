@@ -84,6 +84,7 @@ object SeptanteActionCatalog {
         SeptanteAction("color-convert", "Color conversion", "Developer", SeptanteActionAvailability.AVAILABLE, setOf("color", "hex", "rgb", "hsl", "convert")),
         SeptanteAction("text-csv-table", "CSV to table", "Developer", SeptanteActionAvailability.AVAILABLE, setOf("csv", "table", "spreadsheet", "format")),
         SeptanteAction("text-table-csv", "Table to CSV", "Developer", SeptanteActionAvailability.AVAILABLE, setOf("table", "csv", "export", "format")),
+        SeptanteAction("text-xml-format", "Format XML", "Developer", SeptanteActionAvailability.AVAILABLE, setOf("xml", "format", "validate")),
         SeptanteAction("text-bullets", "To bullets", "Writing", SeptanteActionAvailability.AVAILABLE, setOf("text", "bullets", "list")),
         SeptanteAction("clipboard-copy", "Copy result", "Clipboard", SeptanteActionAvailability.AVAILABLE, setOf("copy", "clipboard")),
         SeptanteAction("clipboard-save", "Save locally", "Notes", SeptanteActionAvailability.AVAILABLE, setOf("save", "note", "local")),
