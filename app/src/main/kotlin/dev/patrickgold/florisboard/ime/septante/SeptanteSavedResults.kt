@@ -18,7 +18,7 @@ package dev.patrickgold.florisboard.ime.septante
 
 object SeptanteSavedResults {
     const val MAX_RESULTS = 20
-    const val MAX_RESULT_LENGTH = 32_768
+    const val MAX_RESULT_LENGTH = SeptanteTextLimits.MAX_TEXT_LENGTH
 
     fun normalize(results: List<String>): List<String> =
         results.asSequence()

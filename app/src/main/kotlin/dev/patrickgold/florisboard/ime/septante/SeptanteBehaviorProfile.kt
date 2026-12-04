@@ -22,8 +22,16 @@ import kotlinx.coroutines.flow.asStateFlow
 
 object SeptanteBehaviorProfile {
     private const val PREFS = "septante_behavior_profile"
+    private val supportedDockActions = setOf("calculate", "uppercase", "lowercase")
     private val _counts = MutableStateFlow<Map<String, Int>>(emptyMap())
     val counts = _counts.asStateFlow()
+
+    fun recommendedDockAction(counts: Map<String, Int>): String? = counts.entries
+        .asSequence()
+        .filter { it.key in supportedDockActions && it.value > 0 }
+        .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
+        .firstOrNull()
+        ?.key
 
     fun load(context: Context) {
         _counts.value = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)

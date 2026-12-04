@@ -16,6 +16,7 @@
 
 package dev.patrickgold.florisboard.ime.septante
 
+import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -36,6 +37,20 @@ class SeptanteActionCatalogTest {
             it.availability == SeptanteActionAvailability.PROVIDER_REQUIRED
         })
         assertTrue(SeptanteActionCatalog.search("math").any { it.id == "math-calculate" })
+        assertTrue(SeptanteActionCatalog.search("whitespace").any { it.id == "text-whitespace-cleanup" })
+        assertTrue(SeptanteActionCatalog.search("word count").any { it.id == "text-word-count" })
+        assertTrue(SeptanteActionCatalog.search("character count").any { it.id == "text-character-count" })
         assertFalse(SeptanteActionCatalog.search("not-a-real-action").isNotEmpty())
+    }
+
+    @Test
+    fun `search is case insensitive in locales with special casing rules`() {
+        val previousLocale = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.forLanguageTag("tr-TR"))
+            assertTrue(SeptanteActionCatalog.search("STICKER").any { it.id == "sticker-picker" })
+        } finally {
+            Locale.setDefault(previousLocale)
+        }
     }
 }

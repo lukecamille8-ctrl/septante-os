@@ -16,6 +16,7 @@
 
 package dev.patrickgold.florisboard.ime.septante
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,6 +31,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -61,6 +63,7 @@ fun SeptanteResultWindow() {
     var request by remember { mutableStateOf("") }
     var showSavedResults by remember { mutableStateOf(false) }
     var confirmClearSavedResults by remember { mutableStateOf(false) }
+    val previewStats = remember(result.output) { SeptanteTextAnalysis.analyze(result.output) }
     androidx.compose.runtime.LaunchedEffect(context) {
         SeptanteRuntime.loadSavedResults(context)
     }
@@ -99,6 +102,14 @@ fun SeptanteResultWindow() {
             )
             SnyggText(text = "Preview")
             SnyggText(text = result.output)
+            if (previewStats != null) {
+                SnyggText(
+                    text = "Preview counts: ${previewStats.words} words, " +
+                        "${previewStats.characters} characters (Unicode code points)",
+                )
+            } else {
+                SnyggText(text = "Preview counts unavailable above 32,768 UTF-16 code units")
+            }
             for (message in result.messages.takeLast(4)) {
                 SnyggText(text = "${message.role}: ${message.text}")
             }
@@ -226,6 +237,9 @@ fun SeptanteResultWindow() {
                     SeptanteRuntime.transform(SeptanteOperationKind.TITLE_CASE)
                 }) { SnyggText(text = "Title") }
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = {
+                    SeptanteRuntime.transform(SeptanteOperationKind.TRIM)
+                }) { SnyggText(text = "Trim") }
+                SnyggButton(FlorisImeUi.Key.elementName, onClick = {
                     SeptanteRuntime.transform(SeptanteOperationKind.SENTENCE_CASE)
                 }) { SnyggText(text = "Sentence") }
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = {
@@ -233,7 +247,7 @@ fun SeptanteResultWindow() {
                 }) { SnyggText(text = "Bullets") }
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = {
                     SeptanteRuntime.transform(SeptanteOperationKind.REMOVE_LINE_BREAKS)
-                }) { SnyggText(text = "Unwrap") }
+                }) { SnyggText(text = "Clean whitespace") }
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = { SeptanteRuntime.copy(context) }) {
                     SnyggText(text = "Copy")
                 }
@@ -267,14 +281,13 @@ fun SeptanteDock() {
     val largeControls by prefs.septante.accessibilityCompactControls.observeAsState()
     val authState by SeptanteAuthRepository.state.collectAsState()
     val behaviorCounts by SeptanteBehaviorProfile.counts.collectAsState()
-    androidx.compose.runtime.LaunchedEffect(Unit) { SeptanteBehaviorProfile.load(context) }
-    val recommendedAction = if (behaviorPersonalization) {
-        behaviorCounts.entries
-            .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
-            .firstOrNull()?.key
-    } else {
-        null
+    LaunchedEffect(context) {
+        SeptanteBehaviorProfile.load(context)
+        SeptanteAuthRepository.initialize(context)
     }
+    val recommendedAction = if (behaviorPersonalization) {
+        SeptanteBehaviorProfile.recommendedDockAction(behaviorCounts)
+    } else null
     val controlHeight = if (largeControls) 52.dp else FlorisImeSizing.smartbarHeight
     SnyggBox(
         elementName = FlorisImeUi.Window.elementName,
@@ -309,26 +322,6 @@ fun SeptanteDock() {
                 SeptanteRuntime.open(context)
                 SeptanteRuntime.transform(SeptanteOperationKind.LOWERCASE)
             }, modifier = Modifier.heightIn(min = controlHeight)) { SnyggText(text = "Lower") }
-            if (recommendedAction != null) {
-                SnyggButton(FlorisImeUi.Key.elementName, onClick = {
-                    when (recommendedAction) {
-                        "calculate" -> {
-                            SeptanteRuntime.open(context)
-                            SeptanteRuntime.transform(SeptanteOperationKind.CALCULATE)
-                        }
-                        "uppercase" -> {
-                            SeptanteRuntime.open(context)
-                            SeptanteRuntime.transform(SeptanteOperationKind.UPPERCASE)
-                        }
-                        "lowercase" -> {
-                            SeptanteRuntime.open(context)
-                            SeptanteRuntime.transform(SeptanteOperationKind.LOWERCASE)
-                        }
-                    }
-                }, modifier = Modifier.heightIn(min = controlHeight)) {
-                    SnyggText(text = "Recent: $recommendedAction")
-                }
-            }
             SnyggButton(FlorisImeUi.Key.elementName, onClick = {
                 SeptanteRuntime.open(context)
                 val source = SeptanteRuntime.windowState.value?.source.orEmpty()
@@ -357,6 +350,31 @@ fun SeptanteDock() {
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = {
                     scope.launch { SeptanteAuthRepository.logout() }
                 }, modifier = Modifier.heightIn(min = controlHeight)) { SnyggText(text = "Sign out") }
+            } else {
+                SnyggButton(FlorisImeUi.Key.elementName, onClick = {
+                    if (!SeptanteRuntime.openAccountSettings(context)) {
+                        Toast.makeText(context, "Unable to open account settings", Toast.LENGTH_SHORT).show()
+                    }
+                }, modifier = Modifier.heightIn(min = controlHeight)) { SnyggText(text = "Account") }
+            }
+            if (recommendedAction != null) {
+                val actionLabel = when (recommendedAction) {
+                    "calculate" -> "Calculate"
+                    "uppercase" -> "Upper"
+                    else -> "Lower"
+                }
+                SnyggButton(FlorisImeUi.Key.elementName, onClick = {
+                    SeptanteBehaviorProfile.record(context, recommendedAction, behaviorPersonalization)
+                    SeptanteRuntime.open(context)
+                    val operation = when (recommendedAction) {
+                        "calculate" -> SeptanteOperationKind.CALCULATE
+                        "uppercase" -> SeptanteOperationKind.UPPERCASE
+                        else -> SeptanteOperationKind.LOWERCASE
+                    }
+                    SeptanteRuntime.transform(operation)
+                }, modifier = Modifier.heightIn(min = controlHeight)) {
+                    SnyggText(text = "Popular: $actionLabel")
+                }
             }
         }
     }

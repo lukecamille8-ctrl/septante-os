@@ -79,6 +79,7 @@ import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.app.devtools.DevtoolsOverlay
 import dev.patrickgold.florisboard.ime.ImeUiMode
 import dev.patrickgold.florisboard.ime.clipboard.ClipboardInputLayout
+import dev.patrickgold.florisboard.ime.clipboard.ClipboardReadPolicy
 import dev.patrickgold.florisboard.ime.core.SelectSubtypePanel
 import dev.patrickgold.florisboard.ime.core.isSubtypeSelectionShowing
 import dev.patrickgold.florisboard.ime.editor.EditorRange
@@ -360,11 +361,17 @@ class FlorisImeService : LifecycleInputMethodService() {
         if (info == null) return
         val editorInfo = FlorisEditorInfo.wrap(info)
         activeState.batchEdit {
-            if (activeState.imeUiMode != ImeUiMode.CLIPBOARD || prefs.clipboard.historyHideOnNextTextField.get()) {
-                activeState.imeUiMode = ImeUiMode.TEXT
-            }
             activeState.isSelectionMode = editorInfo.initialSelection.isSelectionMode
             editorInstance.handleStartInputView(editorInfo, isRestart = restarting)
+            val isSensitiveInput = ClipboardReadPolicy.isSensitiveInput(
+                isIncognitoMode = activeState.isIncognitoMode,
+                keyVariation = activeState.keyVariation,
+            )
+            if (isSensitiveInput || activeState.imeUiMode != ImeUiMode.CLIPBOARD ||
+                prefs.clipboard.historyHideOnNextTextField.get()
+            ) {
+                activeState.imeUiMode = ImeUiMode.TEXT
+            }
         }
     }
 
@@ -678,7 +685,13 @@ class FlorisImeService : LifecycleInputMethodService() {
                             when (state.imeUiMode) {
                                 ImeUiMode.TEXT -> TextInputLayout()
                                 ImeUiMode.MEDIA -> MediaInputLayout()
-                                ImeUiMode.CLIPBOARD -> ClipboardInputLayout()
+                                ImeUiMode.CLIPBOARD -> {
+                                    val isSensitiveInput = ClipboardReadPolicy.isSensitiveInput(
+                                        isIncognitoMode = state.isIncognitoMode,
+                                        keyVariation = state.keyVariation,
+                                    )
+                                    if (isSensitiveInput) TextInputLayout() else ClipboardInputLayout()
+                                }
                             }
                         }
                     }

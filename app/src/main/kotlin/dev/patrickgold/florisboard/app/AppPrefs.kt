@@ -90,6 +90,10 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             key = "clipboard__sync_to_floris",
             default = ClipboardSyncBehavior.ALL_EVENTS,
         )
+        val systemClipboardReadEnabled = boolean(
+            key = "clipboard__system_read_enabled",
+            default = false,
+        )
         val syncToSystem = enum(
             key = "clipboard__sync_to_system",
             default = ClipboardSyncBehavior.NO_EVENTS,

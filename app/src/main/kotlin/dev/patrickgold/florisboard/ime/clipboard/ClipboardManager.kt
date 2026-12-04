@@ -25,6 +25,8 @@ import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardHistoryDao
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardHistoryDatabase
 import dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardItem
 import dev.patrickgold.florisboard.ime.clipboard.provider.ItemType
+import dev.patrickgold.florisboard.ime.text.key.KeyVariation
+import dev.patrickgold.florisboard.keyboardManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -91,6 +93,7 @@ class ClipboardManager(
     private val prefs by FlorisPreferenceStore
     private val appContext by context.appContext()
     private val editorInstance by context.editorInstance()
+    private val keyboardManager by context.keyboardManager()
     private val systemClipboardManager = context.systemService(AndroidClipboardManager::class)
 
     private val ioScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
@@ -165,10 +168,20 @@ class ClipboardManager(
      * Called by system clipboard when the system primary clip has changed.
      */
     override fun onPrimaryClipChanged() {
-        val useInternalClipboard = prefs.clipboard.useInternalClipboard.get()
         val syncBehavior = prefs.clipboard.syncToFloris.get()
-        if (useInternalClipboard && syncBehavior == ClipboardSyncBehavior.NO_EVENTS) {
-            return // ignore event
+        val activeState = keyboardManager.activeState
+        val isSensitiveInput = ClipboardReadPolicy.isSensitiveInput(
+            isIncognitoMode = activeState.isIncognitoMode,
+            keyVariation = activeState.keyVariation,
+        )
+        if (!ClipboardReadPolicy.shouldReadSystemClipboard(
+                explicitlyAllowed = prefs.clipboard.systemClipboardReadEnabled.get(),
+                internalClipboardEnabled = prefs.clipboard.useInternalClipboard.get(),
+                isSensitiveInput = isSensitiveInput,
+                syncBehavior = syncBehavior,
+            )
+        ) {
+            return
         }
 
         val systemPrimaryClip = systemClipboardManager.primaryClip

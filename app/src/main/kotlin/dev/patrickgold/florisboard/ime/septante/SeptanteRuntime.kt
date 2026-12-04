@@ -23,6 +23,7 @@ import android.net.Uri
 import android.provider.CalendarContract
 import dev.patrickgold.florisboard.editorInstance
 import dev.patrickgold.florisboard.ime.editor.EditorInstance
+import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -82,26 +83,67 @@ object SeptanteRuntime {
             ?: selected.takeIf { it.isNotEmpty() } ?: content.currentWordText
         val sourceRange = if (selected.isNotEmpty()) content.selection else content.currentWord
         val sourceOriginal = selected.takeIf { it.isNotEmpty() } ?: content.currentWordText
+        val exceedsLimit = source.length > SeptanteTextLimits.MAX_TEXT_LENGTH
         _windowState.value = SeptanteResultWindowState(
             title = "Septante",
             source = source,
             output = source,
+            status = if (exceedsLimit) SeptanteWindowStatus.ERROR else SeptanteWindowStatus.EMPTY,
+            notice = if (exceedsLimit) "Select no more than 32,768 UTF-16 code units for local actions" else null,
             sourceStart = if (sourceRange.isValid) sourceRange.start else -1,
             sourceEnd = if (sourceRange.isValid) sourceRange.end else -1,
             sourceOriginal = sourceOriginal,
         )
     }
 
+    fun openAccountSettings(context: Context): Boolean {
+        val intent = Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse("ui://florisboard/settings/account"),
+        ).addCategory(Intent.CATEGORY_BROWSABLE)
+        return launchExternal(context, intent)
+    }
+
     fun updateSource(source: String) {
         val current = _windowState.value ?: return
-        _windowState.value = current.copy(source = source, output = source)
+        val exceedsLimit = source.length > SeptanteTextLimits.MAX_TEXT_LENGTH
+        _windowState.value = current.copy(
+            source = source,
+            output = source,
+            status = if (exceedsLimit) SeptanteWindowStatus.ERROR else SeptanteWindowStatus.READY,
+            notice = if (exceedsLimit) "Select no more than 32,768 UTF-16 code units for local actions" else null,
+        )
     }
 
     fun transform(operation: SeptanteOperationKind) {
         val current = _windowState.value ?: return
+        if (current.source.length > SeptanteTextLimits.MAX_TEXT_LENGTH) {
+            _windowState.value = current.copy(
+                status = SeptanteWindowStatus.ERROR,
+                notice = "Select no more than 32,768 UTF-16 code units for local actions",
+            )
+            return
+        }
         val output = SeptanteTransformations.transform(current.source, operation)
-            ?: "Unable to calculate"
-        _windowState.value = current.copy(output = output)
+        if (output == null) {
+            _windowState.value = current.copy(
+                status = SeptanteWindowStatus.ERROR,
+                notice = "Unable to process this expression",
+            )
+            return
+        }
+        if (!SeptanteTextLimits.allowsTransform(current.source, output)) {
+            _windowState.value = current.copy(
+                status = SeptanteWindowStatus.ERROR,
+                notice = "The result exceeds the 32,768 UTF-16 code-unit limit",
+            )
+            return
+        }
+        _windowState.value = current.copy(
+            output = output,
+            status = SeptanteWindowStatus.READY,
+            notice = null,
+        )
     }
 
     fun close() {
@@ -109,21 +151,37 @@ object SeptanteRuntime {
     }
 
     fun sendRequest(request: String) {
-        val current = _windowState.value ?: return
+        val initial = _windowState.value ?: return
         val trimmed = request.trim()
         if (trimmed.isEmpty()) {
-            _windowState.value = current.copy(
+            _windowState.value = initial.copy(
                 status = SeptanteWindowStatus.ERROR,
+                searchQuery = null,
+                handoffType = SeptanteHandoffType.NONE,
                 notice = "Enter a request",
             )
             return
         }
+        if (trimmed.length > SeptanteTextLimits.MAX_TEXT_LENGTH) {
+            _windowState.value = initial.copy(
+                status = SeptanteWindowStatus.ERROR,
+                searchQuery = null,
+                handoffType = SeptanteHandoffType.NONE,
+                notice = "Requests are limited to 32,768 UTF-16 code units",
+            )
+            return
+        }
+        val current = initial.copy(searchQuery = null, handoffType = SeptanteHandoffType.NONE)
         val messages = current.messages + SeptanteMessage("You", trimmed)
-        val normalized = trimmed.lowercase()
+        val normalized = trimmed.lowercase(Locale.ROOT)
+        val searchQuery = SeptanteCommandParser.argument(trimmed, "search")
+        val actionsQuery = SeptanteCommandParser.argument(trimmed, "actions")
+        val mapsQuery = SeptanteCommandParser.argument(trimmed, "maps")
+        val musicQuery = SeptanteCommandParser.argument(trimmed, "music")
+        val imageQuery = SeptanteCommandParser.argument(trimmed, "image")
         when {
-            normalized.startsWith("search ") -> {
-                val query = trimmed.substringAfter("search ").trim()
-                if (query.isEmpty()) {
+            searchQuery != null -> {
+                if (searchQuery.isEmpty()) {
                     _windowState.value = current.copy(
                         status = SeptanteWindowStatus.ERROR,
                         messages = messages,
@@ -133,16 +191,15 @@ object SeptanteRuntime {
                     _windowState.value = current.copy(
                         status = SeptanteWindowStatus.READY,
                         messages = messages,
-                        searchQuery = query,
+                        searchQuery = searchQuery,
                         handoffType = SeptanteHandoffType.WEB,
                         notice = "Search request ready. It opens the browser only when you tap Open search.",
                     )
                 }
                 return
             }
-            normalized.startsWith("actions ") -> {
-                val query = trimmed.substringAfter("actions ").trim()
-                val matches = SeptanteActionCatalog.search(query)
+            actionsQuery != null -> {
+                val matches = SeptanteActionCatalog.search(actionsQuery)
                 val summary = if (matches.isEmpty()) {
                     "No matching actions"
                 } else {
@@ -161,9 +218,8 @@ object SeptanteRuntime {
                 )
                 return
             }
-            normalized.startsWith("maps ") -> {
-                val query = trimmed.substringAfter("maps ").trim()
-                if (query.isEmpty()) {
+            mapsQuery != null -> {
+                if (mapsQuery.isEmpty()) {
                     _windowState.value = current.copy(
                         status = SeptanteWindowStatus.ERROR,
                         messages = messages,
@@ -174,15 +230,14 @@ object SeptanteRuntime {
                 _windowState.value = current.copy(
                     status = SeptanteWindowStatus.READY,
                     messages = messages,
-                    searchQuery = query,
+                    searchQuery = mapsQuery,
                     handoffType = SeptanteHandoffType.MAPS,
                     notice = "Maps request ready. Choose Open Maps to leave Septante.",
                 )
                 return
             }
-            normalized.startsWith("music ") -> {
-                val query = trimmed.substringAfter("music ").trim()
-                if (query.isEmpty()) {
+            musicQuery != null -> {
+                if (musicQuery.isEmpty()) {
                     _windowState.value = current.copy(
                         status = SeptanteWindowStatus.ERROR,
                         messages = messages,
@@ -193,13 +248,13 @@ object SeptanteRuntime {
                 _windowState.value = current.copy(
                     status = SeptanteWindowStatus.READY,
                     messages = messages,
-                    searchQuery = query,
+                    searchQuery = musicQuery,
                     handoffType = SeptanteHandoffType.MUSIC,
                     notice = "Music request ready. Choose Open music to hand off to an installed app/provider.",
                 )
                 return
             }
-            normalized == "image" || normalized.startsWith("image ") -> {
+            imageQuery != null -> {
                 _windowState.value = current.copy(
                     status = SeptanteWindowStatus.READY,
                     messages = messages + SeptanteMessage(
@@ -211,24 +266,44 @@ object SeptanteRuntime {
                 return
             }
         }
+        val calculateQuery = SeptanteCommandParser.argument(trimmed, "calculate")
+        val uppercaseQuery = SeptanteCommandParser.argument(trimmed, "uppercase")
+        val lowercaseQuery = SeptanteCommandParser.argument(trimmed, "lowercase")
+        val bulletsQuery = SeptanteCommandParser.argument(trimmed, "bullets")
         val response = when {
-            normalized.startsWith("calculate ") ->
-                SeptanteTransformations.calculate(trimmed.substringAfter("calculate ").trim())?.let { "Result: $it" }
-            normalized.startsWith("uppercase ") ->
-                SeptanteTransformations.transform(trimmed.substringAfter("uppercase ").trim(), SeptanteOperationKind.UPPERCASE)
-            normalized.startsWith("lowercase ") ->
-                SeptanteTransformations.transform(trimmed.substringAfter("lowercase ").trim(), SeptanteOperationKind.LOWERCASE)
-            normalized.startsWith("bullets ") ->
-                SeptanteTransformations.transform(trimmed.substringAfter("bullets ").trim(), SeptanteOperationKind.TO_BULLETS)
+            calculateQuery != null ->
+                SeptanteTransformations.calculate(calculateQuery)?.let { "Result: $it" }
+            uppercaseQuery != null ->
+                SeptanteTransformations.transform(uppercaseQuery, SeptanteOperationKind.UPPERCASE)
+            lowercaseQuery != null ->
+                SeptanteTransformations.transform(lowercaseQuery, SeptanteOperationKind.LOWERCASE)
+            bulletsQuery != null ->
+                SeptanteTransformations.transform(bulletsQuery, SeptanteOperationKind.TO_BULLETS)
             normalized == "help" ->
                 "Try: calculate 12 * 3, uppercase hello, lowercase HELLO, bullets line one | line two, or search Android keyboard privacy"
             else ->
                 "Local assistant ready. This build has no cloud AI provider configured; no text was sent."
         }
+        if (response == null) {
+            _windowState.value = current.copy(
+                status = SeptanteWindowStatus.ERROR,
+                messages = messages,
+                notice = "Unable to process that request",
+            )
+            return
+        }
+        if (!SeptanteTextLimits.allowsTransform(trimmed, response)) {
+            _windowState.value = current.copy(
+                status = SeptanteWindowStatus.ERROR,
+                messages = messages,
+                notice = "The result exceeds the 32,768 UTF-16 code-unit limit",
+            )
+            return
+        }
         _windowState.value = current.copy(
             status = SeptanteWindowStatus.READY,
-            messages = messages + SeptanteMessage("Septante", response ?: "Unable to process that request"),
-            output = response ?: current.output,
+            messages = messages + SeptanteMessage("Septante", response),
+            output = response,
             notice = null,
         )
     }
@@ -282,6 +357,10 @@ object SeptanteRuntime {
 
     fun share(context: Context) {
         val output = _windowState.value?.output?.takeIf { it.isNotBlank() } ?: return
+        if (output.length > SeptanteTextLimits.MAX_TEXT_LENGTH) {
+            _windowState.value = _windowState.value?.copy(notice = "This result is too large to share from Septante")
+            return
+        }
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, output)
@@ -319,6 +398,13 @@ object SeptanteRuntime {
 
     fun previewSavedResult(result: String) {
         val state = _windowState.value ?: return
+        if (result.length > SeptanteTextLimits.MAX_TEXT_LENGTH) {
+            _windowState.value = state.copy(
+                status = SeptanteWindowStatus.ERROR,
+                notice = "This saved result exceeds the local action size limit",
+            )
+            return
+        }
         _windowState.value = state.copy(
             source = result,
             output = result,
@@ -342,6 +428,10 @@ object SeptanteRuntime {
         val before = content.textBeforeSelection
         val after = content.textAfterSelection
         val original = content.selectedText
+        if (!SeptanteTextLimits.allowsInsert(original, state.output)) {
+            _windowState.value = state.copy(notice = "Insert is limited to 32,768 UTF-16 code units")
+            return
+        }
         if (editorInstance.replaceRange(selection.start, selection.end, state.output)) {
             _windowState.value = state.copy(
                 operation = SeptanteOperation.capture(
@@ -376,9 +466,14 @@ object SeptanteRuntime {
             return
         }
         val targetContent = editorInstance.activeContent
-        if (targetContent.selectedText != state.sourceOriginal) {
+        if (!SeptanteTextLimits.allowsReplace(state.sourceOriginal, targetContent.selectedText, state.output)) {
             editorInstance.setSelection(selection.start, selection.end)
-            _windowState.value = state.copy(notice = "The original text changed. Reopen Septante to refresh the preview.")
+            val notice = if (targetContent.selectedText != state.sourceOriginal) {
+                "The original text changed. Reopen Septante to refresh the preview."
+            } else {
+                "Replace is limited to 32,768 UTF-16 code units"
+            }
+            _windowState.value = state.copy(notice = notice)
             return
         }
         val before = targetContent.textBeforeSelection
@@ -434,6 +529,10 @@ object SeptanteRuntime {
 
     fun copy(context: Context) {
         val state = _windowState.value ?: return
+        if (state.output.length > SeptanteTextLimits.MAX_TEXT_LENGTH) {
+            _windowState.value = state.copy(notice = "This result is too large to copy from Septante")
+            return
+        }
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
         clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Septante", state.output))
     }

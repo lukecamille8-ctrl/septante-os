@@ -39,10 +39,20 @@ object SeptanteTransformations {
         SeptanteOperationKind.TO_BULLETS -> source.lineSequence()
             .filter { it.isNotBlank() }
             .joinToString("\n") { "• ${it.trim()}" }
-        SeptanteOperationKind.REMOVE_LINE_BREAKS -> source
-            .replace(Regex("\\R+"), " ")
-            .replace(Regex("\\s+"), " ")
-            .trim()
+        SeptanteOperationKind.REMOVE_LINE_BREAKS -> collapseWhitespace(source)
+    }
+
+    private fun collapseWhitespace(source: String): String = buildString {
+        var pendingSpace = false
+        source.forEach { character ->
+            if (character.isWhitespace()) {
+                if (isNotEmpty()) pendingSpace = true
+            } else {
+                if (pendingSpace) append(' ')
+                append(character)
+                pendingSpace = false
+            }
+        }
     }
 
     private fun titleCase(source: String): String {

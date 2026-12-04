@@ -16,9 +16,26 @@
 
 package dev.patrickgold.florisboard.ime.clipboard
 
+import dev.patrickgold.florisboard.ime.text.key.KeyVariation
+
 enum class ClipboardSyncBehavior(val shouldSyncSet: Boolean, val shouldSyncClear: Boolean) {
     NO_EVENTS(shouldSyncSet = false, shouldSyncClear = false),
     ONLY_CLEAR_EVENTS(shouldSyncSet = false, shouldSyncClear = true),
     ONLY_SET_EVENTS(shouldSyncSet = true, shouldSyncClear = false),
     ALL_EVENTS(shouldSyncSet = true, shouldSyncClear = true);
+}
+
+internal object ClipboardReadPolicy {
+    fun isSensitiveInput(isIncognitoMode: Boolean, keyVariation: KeyVariation): Boolean =
+        isIncognitoMode || keyVariation == KeyVariation.PASSWORD
+
+    fun shouldReadSystemClipboard(
+        explicitlyAllowed: Boolean,
+        internalClipboardEnabled: Boolean,
+        isSensitiveInput: Boolean,
+        syncBehavior: ClipboardSyncBehavior,
+    ): Boolean = explicitlyAllowed &&
+        internalClipboardEnabled &&
+        !isSensitiveInput &&
+        syncBehavior != ClipboardSyncBehavior.NO_EVENTS
 }

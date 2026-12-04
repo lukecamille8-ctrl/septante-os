@@ -16,6 +16,8 @@
 
 package dev.patrickgold.florisboard.ime.septante
 
+import java.util.Locale
+
 enum class SeptanteActionAvailability {
     AVAILABLE,
     EXTERNAL_APP,
@@ -42,6 +44,9 @@ object SeptanteActionCatalog {
         SeptanteAction("math-calculate", "Complex math", "Calculator", SeptanteActionAvailability.AVAILABLE, setOf("math", "equation", "calculate", "sqrt", "trigonometry")),
         SeptanteAction("text-uppercase", "Uppercase", "Writing", SeptanteActionAvailability.AVAILABLE, setOf("text", "case", "upper")),
         SeptanteAction("text-lowercase", "Lowercase", "Writing", SeptanteActionAvailability.AVAILABLE, setOf("text", "case", "lower")),
+        SeptanteAction("text-whitespace-cleanup", "Clean whitespace", "Writing", SeptanteActionAvailability.AVAILABLE, setOf("text", "whitespace", "spaces", "format")),
+        SeptanteAction("text-word-count", "Word count", "Writing", SeptanteActionAvailability.AVAILABLE, setOf("text", "words", "count", "statistics")),
+        SeptanteAction("text-character-count", "Character count", "Writing", SeptanteActionAvailability.AVAILABLE, setOf("text", "characters", "count", "statistics")),
         SeptanteAction("text-bullets", "To bullets", "Writing", SeptanteActionAvailability.AVAILABLE, setOf("text", "bullets", "list")),
         SeptanteAction("clipboard-copy", "Copy result", "Clipboard", SeptanteActionAvailability.AVAILABLE, setOf("copy", "clipboard")),
         SeptanteAction("clipboard-save", "Save locally", "Notes", SeptanteActionAvailability.AVAILABLE, setOf("save", "note", "local")),
@@ -54,12 +59,12 @@ object SeptanteActionCatalog {
     )
 
     fun search(query: String): List<SeptanteAction> {
-        val normalized = query.trim().lowercase()
+        val normalized = query.trim().lowercase(Locale.ROOT)
         if (normalized.isEmpty()) return actions
         val terms = normalized.split(Regex("\\s+"))
         return actions.filter { action ->
             val haystack = (action.name + " " + action.category + " " + action.keywords.joinToString(" "))
-                .lowercase()
+                .lowercase(Locale.ROOT)
             terms.all { haystack.contains(it) }
         }
     }

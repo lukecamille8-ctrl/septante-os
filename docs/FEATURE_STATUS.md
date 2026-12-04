@@ -1,30 +1,35 @@
 # Septante feature status
 
+The 250-entry inventory currently records 44 implemented, 10 tested, 195 planned, and 1 blocked item. Its distinctness from the unavailable original master-spec attachment has not been verified line by line.
+
 | Capability | Status | Notes |
 |---|---|---|
 | Native keyboard text entry | Implemented | Preserved from FlorisBoard |
 | Septante Dock shell | Implemented | Local P0 actions |
 | Septante Result Window | Implemented | Shared embedded IME surface |
-| Uppercase/lowercase/trim | Implemented | Local transformations |
+| Uppercase/lowercase/trim | Implemented | Local transformations; Trim removes leading/trailing whitespace |
 | Decimal calculator | Implemented | Precedence and parentheses |
 | Insert/Replace | Implemented | Uses host `InputConnection`; fails closed when the original range is unavailable or changed |
 | Preview before writing | Implemented | Result is shown before a separate Insert or Replace action |
 | Context-checked undo | Implemented | Requires the inserted result and nearby editor text to match; host-editor integration remains untested |
 | Saved result shelf | Implemented | Explicit local save; browse, preview, remove, clear, retain up to 20 items |
-| Clipboard history | Existing Android capability | Uses FlorisBoard's clipboard history; Septante does not duplicate its storage |
+| Clipboard history | Existing Android capability | Uses FlorisBoard's clipboard history; internal clipboard mode and a separate read opt-in (off by default) are required; reads are suppressed in incognito/password fields |
 | Title/sentence case | Implemented | Local deterministic formatting |
-| Bullets and unwrap | Implemented | Local deterministic formatting |
-| Account settings | Implemented | Validation, sign-in/sign-up adapter and sign-out entry points |
+| Bullets and whitespace cleanup | Implemented | Cleanup collapses runs of Unicode whitespace and removes leading/trailing whitespace |
+| Word and character counts | Implemented | Preview-only counts; characters are Unicode code points, and word boundaries use a Unicode letter/number rule |
+| Selected-text size limits | Implemented | Local request/input/output operations are capped at 32,768 UTF-16 code units and reject oversized or stale replace sources |
+| Account settings | Implemented | Settings and keyboard Dock entry points; signed-in state is restored on the keyboard surface |
 | Secure account session | Implemented | Android Keystore ciphertext; no password persistence |
 | Account provider | Blocked | No existing provider/base URL configured in the repository |
-| Behavior personalization | Implemented | Opt-in local action-ID counters; no raw content or cloud profile |
+| Behavior personalization | Implemented | Opt-in local action-ID counters rank three fixed Dock actions; suggestions are appended after stable controls |
 | Privacy reset | Implemented | Resets opt-in preferences |
+| Septante content telemetry | Not collected | No raw text, keystroke, clipboard, or audio telemetry path |
 | Central Result Window assistant | Implemented | Local commands and conversation-style request UI |
+| Searchable action catalog | Implemented | Dock Actions displays category/availability results in the Result Window; actions still require separate explicit controls or commands |
 | Web search handoff | Implemented | Explicit Google browser action |
 | Maps handoff | Implemented | Explicit Android Maps intent |
 | Music handoff | Implemented | Installed Spotify or web-provider fallback |
 | Complex local math | Implemented | Powers, roots, trig, logs and constants |
-| Searchable action catalog | Implemented | Available/app/provider states |
 | Image generation | Blocked | No configured image provider |
 | Emoji palette | Implemented | Existing offline emoji picker retained |
 | System voice input | Implemented | Hands off to Android's configured voice IME |
