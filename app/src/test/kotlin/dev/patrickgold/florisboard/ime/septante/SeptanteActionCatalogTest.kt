@@ -43,6 +43,8 @@ class SeptanteActionCatalogTest {
         assertTrue(SeptanteActionCatalog.search("character count").any { it.id == "text-character-count" })
         assertTrue(SeptanteActionCatalog.search("json format").any { it.id == "text-json-format" })
         assertTrue(SeptanteActionCatalog.search("sha256").any { it.id == "text-sha256" })
+        assertTrue(SeptanteActionCatalog.search("length conversion").any { it.id == "unit-length" })
+        assertTrue(SeptanteActionCatalog.search("tip").any { it.id == "finance-tip" })
         assertFalse(SeptanteActionCatalog.search("not-a-real-action").isNotEmpty())
     }
 

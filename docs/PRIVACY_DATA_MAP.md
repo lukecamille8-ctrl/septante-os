@@ -12,6 +12,9 @@ This foundation performs transformations entirely inside the keyboard process.
   conversion, URL cleanup, encoding, hashing and UUID generation run in-process
   on the current preview. Results stay in the Result Window until an explicit
   copy/save/insert/replace/share action.
+- Local converters and estimates: values are parsed and computed on-device from
+  the current preview. No conversion input or result is transmitted or stored
+  unless the user explicitly applies/saves/shares the preview.
 - Saved result: stored in app-private local preferences only after the user taps Save;
   not synced to an account. The keyboard shelf supports previewing, deleting one
   item, or clearing all saved results. At most 20 results (32,768 UTF-16 code units each)

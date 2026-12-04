@@ -69,7 +69,10 @@ fun SeptanteResultWindow() {
     val previewStats = remember(result.output) { SeptanteTextAnalysis.analyze(result.output) }
     val localTools = remember(localToolQuery) {
         SeptanteActionCatalog.search(localToolQuery)
-            .filter { it.id.startsWith("text-") && it.availability == SeptanteActionAvailability.AVAILABLE }
+            .filter {
+                (it.id.startsWith("text-") || it.id.startsWith("unit-") || it.id.startsWith("finance-")) &&
+                    it.availability == SeptanteActionAvailability.AVAILABLE
+            }
     }
     androidx.compose.runtime.LaunchedEffect(context) {
         SeptanteRuntime.loadSavedResults(context)
@@ -175,7 +178,7 @@ fun SeptanteResultWindow() {
                 }) { SnyggText(text = "Calendar") }
             }
             if (showLocalTools) {
-                SnyggText(text = "Find a local text tool")
+                SnyggText(text = "Find a local tool")
                 BasicTextField(
                     value = localToolQuery,
                     onValueChange = { localToolQuery = it },

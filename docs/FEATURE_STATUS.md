@@ -19,6 +19,7 @@ The 250-entry inventory records the requested 200 F-items and 50 B-items, but so
 | Bullets and whitespace cleanup | Implemented | Cleanup collapses runs of Unicode whitespace and removes leading/trailing whitespace |
 | Word and character counts | Implemented | Preview-only counts; characters are Unicode code points, and word boundaries use a Unicode letter/number rule |
 | Offline text toolbox | Implemented | Searchable local actions for statistics, line/word cleanup and sorting, slugging, email/URL/phone extraction, JSON formatting, Markdown stripping, tracking-parameter removal, Base64/URL encoding, SHA-256 and UUID generation |
+| Local conversion and estimate tools | Implemented | Searchable preview actions for length/weight/volume/temperature/base conversions, tax/tip arithmetic, and a 200-words/minute reading-time estimate |
 | Selected-text size limits | Implemented | Local request/input/output operations are capped at 32,768 UTF-16 code units and reject oversized or stale replace sources |
 | Account settings | Implemented | Settings and keyboard Dock entry points; signed-in state is restored on the keyboard surface |
 | Secure account session | Implemented | Android Keystore ciphertext; no password persistence |

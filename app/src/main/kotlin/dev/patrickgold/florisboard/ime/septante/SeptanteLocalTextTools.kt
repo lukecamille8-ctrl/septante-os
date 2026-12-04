@@ -61,7 +61,7 @@ object SeptanteLocalTextTools {
             "text-url-decode" -> decodeUrl(source)
             "text-sha256" -> sha256(source)
             "text-uuid" -> UUID.randomUUID().toString()
-            else -> null
+            else -> SeptanteLocalConversions.execute(actionId, source)
         }?.takeIf { it.length <= SeptanteTextLimits.MAX_TEXT_LENGTH }
     }
 

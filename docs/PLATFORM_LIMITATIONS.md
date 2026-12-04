@@ -17,6 +17,10 @@
   pattern-based candidate finder, not locale-aware phone validation. Markdown
   conversion supports common inline syntax only, and URL tracking cleanup removes
   known query keys without determining whether a destination is safe.
+- Unit conversion accepts a single value and a supported unit pair; temperature
+  uses standard Celsius/Fahrenheit/Kelvin formulas. Tax/tip outputs are generic
+  amounts rounded to cents with no currency/locale selection, and reading time is
+  an estimate based on 200 words per minute.
 - Insert and Replace depend on the host editor's `InputConnection` support. Raw or
   unconventional input editors may not expose a valid selection or reliable cursor
   state.

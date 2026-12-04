@@ -2,7 +2,7 @@
 
 This inventory tracks 200 additional implementation capabilities (F201–F400) and 50 behavior-adaptive capabilities (B401–B450) against the full Septante product requirements. Some entries overlap or elaborate master-spec requirements rather than being net-new; `docs/MASTER_SPEC_TRACEABILITY.md` maps the full master checklist and flags material overlaps. The inventory reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. It is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. The Phase column is product priority; planned labels in Verification indicate the current implementation queue and may differ where an item is deferred or pulled forward. Status labels are **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**; short evidence or limitations may follow a label.
 
-Current verification roll-up: **46 implemented, 33 tested, 170 planned, and 1 blocked** (250 unique IDs). This inventory is not evidence that all master-spec requirements are complete; see the separate 197-item traceability matrix.
+Current verification roll-up: **46 implemented, 43 tested, 160 planned, and 1 blocked** (250 unique IDs). This inventory is not evidence that all master-spec requirements are complete; see the separate 197-item traceability matrix.
 
 ## Additional 200
 
@@ -113,7 +113,7 @@ Current verification roll-up: **46 implemented, 33 tested, 170 planned, and 1 bl
 | F303 | P1 | Diff preview | Local text tools | P1 planned |
 | F304 | P1 | Character count | Local text tools | Tested; preview counts Unicode code points |
 | F305 | P1 | Word count | Local Unicode tokenizer | Tested; Unicode letters/numbers and combining marks |
-| F306 | P1 | Reading-time estimate | Local text tools | P1 planned |
+| F306 | P1 | Reading-time estimate | Local text tools | Tested; heuristic 200 words/minute |
 | F307 | P1 | Line count | Local text tools | Tested; included in Text statistics |
 | F308 | P1 | Byte count | Local text tools | Tested; UTF-8 bytes |
 | F309 | P1 | Sentence count | Local text tools | Tested; heuristic punctuation segmentation |
@@ -160,16 +160,16 @@ Current verification roll-up: **46 implemented, 33 tested, 170 planned, and 1 bl
 | F350 | P1 | Date difference preview | Local date parser | P1 planned |
 | F351 | P1 | Time zone conversion | Local timezone API | P1 planned |
 | F352 | P1 | Currency conversion | Configured provider | P2 planned |
-| F353 | P1 | Unit conversion | Local converter | P1 planned |
-| F354 | P1 | Temperature conversion | Local converter | P1 planned |
-| F355 | P1 | Length conversion | Local converter | P1 planned |
-| F356 | P1 | Weight conversion | Local converter | P1 planned |
-| F357 | P1 | Volume conversion | Local converter | P1 planned |
-| F358 | P1 | Base conversion | Local converter | P1 planned |
-| F359 | P1 | Hex to decimal conversion | Local converter | P1 planned |
+| F353 | P1 | Unit conversion | Local converter | Tested; common length, weight and volume units |
+| F354 | P1 | Temperature conversion | Local converter | Tested; Celsius, Fahrenheit and Kelvin |
+| F355 | P1 | Length conversion | Local converter | Tested; metric and common imperial units |
+| F356 | P1 | Weight conversion | Local converter | Tested; metric, pounds and ounces |
+| F357 | P1 | Volume conversion | Local converter | Tested; metric and common US units |
+| F358 | P1 | Base conversion | Local converter | Tested; arbitrary radices 2–36 |
+| F359 | P1 | Hex to decimal conversion | Local converter | Tested; signed decimal and hexadecimal shorthand |
 | F360 | P1 | Percentage change calculation | Expression parser | Tested; positive/negative change from a baseline |
-| F361 | P1 | Tax calculation | Expression/parser | P1 planned |
-| F362 | P1 | Tip calculation | Expression/parser | P1 planned |
+| F361 | P1 | Tax calculation | Expression/parser | Tested; percentage added to an amount, rounded to cents |
+| F362 | P1 | Tip calculation | Expression/parser | Tested; percentage and optional even split, rounded to cents |
 | F363 | P1 | Loan amortization preview | Local finance calculator | P1 planned |
 | F364 | P1 | Date arithmetic | Local date API | P1 planned |
 | F365 | P1 | Time duration arithmetic | Local date API | P1 planned |
