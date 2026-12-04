@@ -50,6 +50,8 @@ import dev.patrickgold.florisboard.app.ext.ExtensionListScreen
 import dev.patrickgold.florisboard.app.ext.ExtensionListScreenType
 import dev.patrickgold.florisboard.app.ext.ExtensionViewScreen
 import dev.patrickgold.florisboard.app.settings.HomeScreen
+import dev.patrickgold.florisboard.app.account.AccountScreen
+import dev.patrickgold.florisboard.app.settings.PrivacyScreen
 import dev.patrickgold.florisboard.app.settings.about.AboutScreen
 import dev.patrickgold.florisboard.app.settings.about.ProjectLicenseScreen
 import dev.patrickgold.florisboard.app.settings.about.ThirdPartyLicensesScreen
@@ -107,6 +109,14 @@ object Routes {
         @Serializable
         @Deeplink("settings/home")
         object Home
+
+        @Serializable
+        @Deeplink("settings/account")
+        object Account
+
+        @Serializable
+        @Deeplink("settings/privacy")
+        object Privacy
 
         @Serializable
         @Deeplink("settings/localization")
@@ -276,6 +286,8 @@ object Routes {
             composable<Setup.Screen> { SetupScreen() }
 
             composableWithDeepLink(Settings.Home::class) { HomeScreen() }
+            composableWithDeepLink(Settings.Account::class) { AccountScreen() }
+            composableWithDeepLink(Settings.Privacy::class) { PrivacyScreen() }
 
             composableWithDeepLink(Settings.Localization::class) { LocalizationScreen() }
             composableWithDeepLink(Settings.SelectLocale::class) { SelectLocaleScreen() }

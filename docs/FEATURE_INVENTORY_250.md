@@ -1,0 +1,263 @@
+# Septante additional feature inventory
+
+This inventory contains 250 additional, distinguishable capabilities beyond the attached master specification. It reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. Status values: **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**.
+
+## Additional 200
+
+| ID | Phase | Feature | Dependencies | Verification |
+|---|---|---|---|---|
+| F201 | P0 | Adaptive extra-wide key sizing | Compose keyboard sizing | P0 planned |
+| F202 | P0 | Accessibility target-size preview | Android resources | P0 planned |
+| F203 | P0 | Per-field password-mode lock | Editor input attributes | P0 planned |
+| F204 | P0 | Selection to Result Window handoff | Editor selection snapshot | Implemented |
+| F205 | P0 | Explicit Replace-selection confirmation | Result Window actions | P0 planned |
+| F206 | P0 | Exact Insert undo | Transaction snapshot | Implemented; host integration untested |
+| F207 | P0 | Exact Replace undo | Transaction snapshot | Implemented; host integration untested |
+| F208 | P0 | Text-transform preview | Local transformer | Implemented; host integration untested |
+| F209 | P0 | Calculator decimal arithmetic | Local parser | Unit tested |
+| F210 | P0 | Calculator percentage helper | Expression parser | P0 planned |
+| F211 | P0 | Calculator currency display | Locale format | P1 planned |
+| F212 | P0 | Dock collapse persistence | Preference store | P0 planned |
+| F213 | P0 | Stable pinned Dock slots | Smartbar arrangement | P0 planned |
+| F214 | P0 | Dock overflow search | Action catalog | P0 planned |
+| F215 | P0 | One-step return to typing | Result Window close | Implemented |
+| F216 | P0 | Back-key Result Window dismissal | IME lifecycle | P0 planned |
+| F217 | P0 | Press-safe result copy | Android clipboard | P0 planned |
+| F218 | P0 | Clipboard text preview redaction | Clipboard privacy settings | P1 planned |
+| F219 | P0 | Sensitive field clipboard suppression | Password input attributes | P0 planned |
+| F220 | P0 | Explicit clipboard paste confirmation | Paste action | P0 planned |
+| F221 | P0 | Word delete preview | Selection snapshot | P0 planned |
+| F222 | P0 | Sentence delete preview | Break iterator | P0 planned |
+| F223 | P0 | Cursor left/right action | InputConnection | P1 planned |
+| F224 | P0 | Select-all action | InputConnection | P0 planned |
+| F225 | P0 | Selection end expansion | Selection snapshot | P1 planned |
+| F226 | P0 | Selection start contraction | Selection snapshot | P1 planned |
+| F227 | P0 | Caps-lock reset on field change | Editor lifecycle | P0 planned |
+| F228 | P0 | Keyboard field-type reset | Editor lifecycle | Implemented |
+| F229 | P0 | Reduced-motion key feedback | Accessibility settings | P1 planned |
+| F230 | P0 | Haptic feedback opt-in | Haptic API | P0 planned |
+| F231 | P0 | Long-press delay setting | Gesture controller | P1 planned |
+| F232 | P0 | Gesture sensitivity reset | Preference store | P1 planned |
+| F233 | P0 | Accent popup edge clamping | Popup layout | P0 planned |
+| F234 | P0 | Long-press popup scroll safety | Popup layout | P1 planned |
+| F235 | P0 | Physical keyboard shortcut map | Android key events | P1 planned |
+| F236 | P0 | TalkBack action labels | Compose semantics | P1 planned |
+| F237 | P0 | High-contrast theme guard | Theme system | P1 planned |
+| F238 | P0 | Large-font layout preview | Compose density | P1 planned |
+| F239 | P0 | Right-to-left action mirroring | Layout direction | P0 planned |
+| F240 | P0 | Incognito field behavior | Editor input attributes | P0 planned |
+| F241 | P0 | Account sign-out state | Secure session store | In progress |
+| F242 | P0 | Account sign-in validation | Auth provider | In progress |
+| F243 | P0 | Account sign-up validation | Auth provider | In progress |
+| F244 | P0 | HTTPS-only account transport | Auth provider | Implemented |
+| F245 | P0 | Android Keystore session token | Android Keystore | Implemented |
+| F246 | P0 | Password not persisted | Account repository | Implemented |
+| F247 | P0 | Remote logout best-effort | Auth provider | Implemented |
+| F248 | P0 | Local logout offline | Secure session store | Implemented |
+| F249 | P0 | Account-provider missing-state UI | Build configuration | Implemented |
+| F250 | P0 | Keyboard remains usable signed out | IME lifecycle | P0 planned |
+| F251 | P0 | Privacy behavior opt-in | Preference store | Implemented |
+| F252 | P0 | Cloud behavior opt-out default | Preference store | Implemented |
+| F253 | P0 | Personalization reset | Preference store | Implemented |
+| F254 | P0 | No raw text telemetry | Telemetry policy | P0 planned |
+| F255 | P0 | No raw keystroke telemetry | Telemetry policy | P0 planned |
+| F256 | P0 | No raw clipboard telemetry | Telemetry policy | P0 planned |
+| F257 | P0 | No raw audio telemetry | Voice policy | P0 planned |
+| F258 | P0 | Session-only text preview | Result Window state | P0 planned |
+| F259 | P0 | Sensitive clipboard auto-clean | Clipboard database | P1 planned |
+| F260 | P0 | Clipboard pin protects cleanup | Clipboard database | P1 planned |
+| F261 | P0 | Clipboard item delete | Clipboard database | P0 planned |
+| F262 | P0 | Clipboard collection groups | Clipboard database | P1 planned |
+| F263 | P0 | Clipboard text-only mode | Clipboard settings | P1 planned |
+| F264 | P0 | Clipboard sync opt-in | Clipboard settings | P0 planned |
+| F265 | P0 | System clipboard read opt-in | Android clipboard | P0 planned |
+| F266 | P0 | Primary clip clear confirmation | Clipboard manager | P0 planned |
+| F267 | P0 | History-size limit setting | Clipboard database | P0 planned |
+| F268 | P0 | History age cleanup setting | Clipboard database | P0 planned |
+| F269 | P0 | Incognito history suppression | Incognito state | P0 planned |
+| F270 | P0 | Clipboard search | Clipboard database | P1 planned |
+| F271 | P0 | Local note draft | Result Window state | P1 planned |
+| F272 | P0 | Pinned note | Local database | P1 planned |
+| F273 | P0 | Note folder | Local database | P1 planned |
+| F274 | P0 | Note title extraction | Local text tools | P1 planned |
+| F275 | P0 | Note plain-text export | Android storage | P1 planned |
+| F276 | P0 | Note markdown export | Android storage | P1 planned |
+| F277 | P0 | Note copy | Android clipboard | P1 planned |
+| F278 | P0 | Note insert | Editor commit | P1 planned |
+| F279 | P0 | Note replace | Editor range | P1 planned |
+| F280 | P0 | Note exact undo | Transaction snapshot | P1 planned |
+| F281 | P1 | Text title case | Local transformer | Tested |
+| F282 | P1 | Text sentence case | Local transformer | Tested |
+| F283 | P1 | Text to bullets | Local transformer | Tested |
+| F284 | P1 | Text unwrap | Local transformer | Tested |
+| F285 | P1 | Trim whitespace | Local transformer | Tested |
+| F286 | P1 | Remove duplicate lines | Local text tools | P1 planned |
+| F287 | P1 | Sort lines ascending | Local text tools | P1 planned |
+| F288 | P1 | Sort lines descending | Local text tools | P1 planned |
+| F289 | P1 | Deduplicate words | Local text tools | P1 planned |
+| F290 | P1 | Slug generation | Local text tools | P1 planned |
+| F291 | P1 | Email address extraction | Local text tools | P1 planned |
+| F292 | P1 | URL extraction | Local text tools | P1 planned |
+| F293 | P1 | Phone number extraction | Locale regex | P1 planned |
+| F294 | P1 | JSON formatting | Local parser | P1 planned |
+| F295 | P1 | JSON validation | Local parser | P1 planned |
+| F296 | P1 | XML formatting | Android parser | P1 planned |
+| F297 | P1 | CSV to table preview | Local parser | P1 planned |
+| F298 | P1 | Table to CSV export | Local formatter | P1 planned |
+| F299 | P1 | Markdown to plain text | Local parser | P1 planned |
+| F300 | P1 | Plain text to Markdown | Local formatter | P1 planned |
+| F301 | P1 | Markdown table preview | Result Window | P1 planned |
+| F302 | P1 | Code block preview | Result Window | P1 planned |
+| F303 | P1 | Diff preview | Local text tools | P1 planned |
+| F304 | P1 | Character count | Local text tools | P1 planned |
+| F305 | P1 | Word count | Break iterator | P1 planned |
+| F306 | P1 | Reading-time estimate | Local text tools | P1 planned |
+| F307 | P1 | Line count | Local text tools | P1 planned |
+| F308 | P1 | Byte count | Local text tools | P1 planned |
+| F309 | P1 | Sentence count | Break iterator | P1 planned |
+| F310 | P1 | Paragraph count | Local text tools | P1 planned |
+| F311 | P1 | Unicode character inspector | Unicode API | P1 planned |
+| F312 | P1 | Invisible-character viewer | Unicode API | P1 planned |
+| F313 | P1 | RTL text isolation | Layout direction | P1 planned |
+| F314 | P1 | Locale-aware capitalization | Locale API | P1 planned |
+| F315 | P1 | Locale-aware number format | Locale API | P1 planned |
+| F316 | P1 | Locale-aware date format | Locale API | P1 planned |
+| F317 | P1 | Locale-aware sort | Locale API | P1 planned |
+| F318 | P1 | Bidi text safety preview | Android bidi | P1 planned |
+| F319 | P1 | Keyboard language quick switch | Subtype manager | P0 planned |
+| F320 | P1 | Language layout preview | Layout manager | P1 planned |
+| F321 | P1 | Regional spelling variant | Dictionary provider | P1 planned |
+| F322 | P1 | Dictionary lookup | Local/selected provider | P1 planned |
+| F323 | P1 | Synonym list | Provider adapter | P2 planned |
+| F324 | P1 | Antonym list | Provider adapter | P2 planned |
+| F325 | P1 | Pronunciation display | Provider adapter | P2 planned |
+| F326 | P1 | Grammar issue preview | Provider adapter | P2 planned |
+| F327 | P1 | Rewrite tone preview | Provider adapter | P2 planned |
+| F328 | P1 | Summary preview | Provider adapter | P2 planned |
+| F329 | P1 | Extract facts | Provider adapter | P2 planned |
+| F330 | P1 | Translation result preview | Translation provider | P2 planned |
+| F331 | P1 | Translation language swap | Translation provider | P2 planned |
+| F332 | P1 | Translation source buffer | Result Window | P1 planned |
+| F333 | P1 | Voice partial transcript preview | Voice provider | P2 planned |
+| F334 | P1 | Voice transcript correction preview | Voice provider | P2 planned |
+| F335 | P1 | Voice explicit insert confirmation | Voice provider | P2 planned |
+| F336 | P1 | Voice explicit replacement confirmation | Voice provider | P2 planned |
+| F337 | P1 | OCR capture preview | Camera/Storage API | P2 planned |
+| F338 | P1 | OCR text preview | ML provider | P2 planned |
+| F339 | P1 | OCR insert confirmation | ML provider | P2 planned |
+| F340 | P1 | Image text extraction | ML provider | P2 planned |
+| F341 | P1 | Photo document scan | CameraX/provider | P2 planned |
+| F342 | P1 | PDF text export | Android storage | P2 planned |
+| F343 | P1 | Markdown export | Android storage | P1 planned |
+| F344 | P1 | Share result | Android share sheet | P1 planned |
+| F345 | P1 | Save result | Local storage | P1 planned |
+| F346 | P1 | Search result card | Provider adapter | P2 planned |
+| F347 | P1 | URL preview card | Network provider | P2 planned |
+| F348 | P1 | Tracking parameter removal | Local URL parser | P1 planned |
+| F349 | P1 | Address format preview | Locale/address tools | P1 planned |
+| F350 | P1 | Date difference preview | Local date parser | P1 planned |
+| F351 | P1 | Time zone conversion | Local timezone API | P1 planned |
+| F352 | P1 | Currency conversion | Configured provider | P2 planned |
+| F353 | P1 | Unit conversion | Local converter | P1 planned |
+| F354 | P1 | Temperature conversion | Local converter | P1 planned |
+| F355 | P1 | Length conversion | Local converter | P1 planned |
+| F356 | P1 | Weight conversion | Local converter | P1 planned |
+| F357 | P1 | Volume conversion | Local converter | P1 planned |
+| F358 | P1 | Base conversion | Local converter | P1 planned |
+| F359 | P1 | Hex to decimal conversion | Local converter | P1 planned |
+| F360 | P1 | Percentage calculation | Expression parser | P1 planned |
+| F361 | P1 | Tax calculation | Expression/parser | P1 planned |
+| F362 | P1 | Tip calculation | Expression/parser | P1 planned |
+| F363 | P1 | Loan amortization preview | Local finance calculator | P1 planned |
+| F364 | P1 | Date arithmetic | Local date API | P1 planned |
+| F365 | P1 | Time duration arithmetic | Local date API | P1 planned |
+| F366 | P1 | Equation solve preview | Expression/provider | P2 planned |
+| F367 | P1 | LaTeX conversion | Expression/provider | P2 planned |
+| F368 | P1 | Code format preview | Language/provider | P2 planned |
+| F369 | P1 | Code explain preview | Provider adapter | P2 planned |
+| F370 | P1 | Code debug preview | Provider adapter | P2 planned |
+| F371 | P1 | Developer log formatting | Local text tools | P1 planned |
+| F372 | P1 | JSON log redaction | Local text tools | P1 planned |
+| F373 | P1 | Secret-pattern redaction | Local text tools | P1 planned |
+| F374 | P1 | HTTP header redaction | Local text tools | P1 planned |
+| F375 | P1 | Stack trace summary | Provider adapter | P2 planned |
+| F376 | P1 | Shell-command safety preview | Local parser | P2 planned |
+| F377 | P1 | SQL format preview | Local formatter | P1 planned |
+| F378 | P1 | SQL injection warning | Static analyzer | P2 planned |
+| F379 | P1 | Regex test preview | Java regex | P1 planned |
+| F380 | P1 | Regex explanation | Provider adapter | P2 planned |
+| F381 | P1 | Cron expression preview | Local parser | P1 planned |
+| F382 | P1 | UUID generation | Java UUID | P1 planned |
+| F383 | P1 | Timestamp conversion | Java time | P1 planned |
+| F384 | P1 | Base64 encode/decode | Java Base64 | P1 planned |
+| F385 | P1 | URL encode/decode | Java URI | P1 planned |
+| F386 | P1 | Hash preview | Java crypto | P1 planned |
+| F387 | P1 | File-size converter | Local converter | P1 planned |
+| F388 | P1 | Color conversion | Local converter | P1 planned |
+| F389 | P1 | Hex color preview | Local converter | P1 planned |
+| F390 | P1 | DPI/PPI converter | Local converter | P1 planned |
+| F391 | P1 | Audio waveform preview | Media provider | P2 planned |
+| F392 | P1 | Video caption preview | Media provider | P2 planned |
+| F393 | P1 | Image crop preview | Android image APIs | P2 planned |
+| F394 | P1 | QR decode preview | ML provider | P2 planned |
+| F395 | P1 | QR generate preview | Android graphics | P2 planned |
+| F396 | P1 | Barcode decode preview | ML provider | P2 planned |
+| F397 | P1 | Contact card formatting | Android contacts | P2 planned |
+| F398 | P1 | Calendar text formatting | Android calendar | P2 planned |
+| F399 | P1 | Reminder text preview | Android intents | P2 planned |
+| F400 | P1 | Map-direction text preview | Android intents | P2 planned |
+
+## Behavior-adaptive additional 50
+
+| ID | Phase | Feature | Dependencies | Verification | Privacy guardrail |
+|---|---|---|---|---|---|
+| B401 | P1 | Frequently used local action ranking | Opt-in derived counters | P1 planned | Minimal on-device counters |
+| B402 | P1 | Contextual action recommendation slot | Opt-in context classifier | P1 planned | No pinned movement |
+| B403 | P1 | Dock density adaptation | Screen size/accessibility settings | P1 planned | User override persists |
+| B404 | P1 | Recent action unpinned slot | Opt-in action history | P1 planned | Inspectable/resettable |
+| B405 | P1 | Hide unused Dock items | Opt-in action usage | P1 planned | Never hide pinned |
+| B406 | P1 | Restore default Dock | Preference store | P1 planned | Immediate reset |
+| B407 | P1 | Suggestion timing preference | Local timing metrics | P1 planned | No content logging |
+| B408 | P1 | Lowercase-default field learning | Opt-in field category | P1 planned | No app text sent |
+| B409 | P1 | Punctuation cadence adaptation | Opt-in local cadence | P1 planned | No keystroke logging |
+| B410 | P1 | Auto-space preference adaptation | Opt-in local result | P1 planned | Reversible |
+| B411 | P1 | Haptic intensity adaptation | Accessibility feedback settings | P1 planned | Opt-in |
+| B412 | P1 | Popup delay adaptation | Gesture metrics | P1 planned | Resettable |
+| B413 | P1 | Long-press safe-region adaptation | Screen metrics | P1 planned | No text use |
+| B414 | P1 | One-handed layout recommendation | Screen-size metrics | P1 planned | User approval |
+| B415 | P1 | Keyboard height recommendation | Device metrics | P1 planned | User approval |
+| B416 | P1 | Split-keyboard recommendation | Device metrics | P1 planned | User approval |
+| B417 | P1 | Language switch recommendation | Opt-in subtype usage | P1 planned | No content logging |
+| B418 | P1 | Emoji cadence recommendation | Opt-in emoji usage | P1 planned | Local-only |
+| B419 | P1 | Clipboard result ranking | Opt-in clipboard categories | P1 planned | No clipboard bodies logged |
+| B420 | P1 | Recent result reuse | Opt-in local metadata | P1 planned | Inspectable |
+| B421 | P1 | Workflow sequence suggestions | Opt-in local action sequence | P1 planned | Requires approval |
+| B422 | P1 | Repeated transform shortcut | Opt-in local operation counter | P1 planned | Never auto-run |
+| B423 | P1 | Writing style suggestion | Opt-in local style category | P2 planned | No cloud by default |
+| B424 | P1 | Field category recognition | Local input attributes | P1 planned | No raw text |
+| B425 | P1 | Email-writing quick actions | Field category | P1 planned | Preview-only |
+| B426 | P1 | Code-field quick actions | Local field category | P1 planned | Preview-only |
+| B427 | P1 | Numeric-field quick actions | Field input type | P1 planned | Preview-only |
+| B428 | P1 | Password-field action suppression | Password field attributes | P1 planned | Mandatory |
+| B429 | P1 | Incognito-field action suppression | Incognito attributes | P1 planned | Mandatory |
+| B430 | P1 | Accessibility mode recommendation | Local accessibility settings | P1 planned | User approval |
+| B431 | P1 | TalkBack workflow simplification | TalkBack state | P1 planned | No input text |
+| B432 | P1 | Large-text preview scaling | System font scale | P1 planned | User approval |
+| B433 | P1 | Reduced-motion adaptation | System animation preference | P1 planned | Automatic system respect |
+| B434 | P1 | High-contrast adaptation | System contrast setting | P1 planned | Automatic system respect |
+| B435 | P1 | Break-timer reminders | Local session metrics | P2 planned | Opt-in only |
+| B436 | P1 | Typing fatigue recommendation | Local session duration | P2 planned | No keystroke logging |
+| B437 | P1 | One-handed fatigue recommendation | Device orientation/size | P2 planned | User approval |
+| B438 | P1 | Session duration summary | Minimal local metrics | P2 planned | Inspectable/resettable |
+| B439 | P1 | Result-window size memory | Opt-in UI metrics | P1 planned | Local-only |
+| B440 | P1 | Dock position memory | Opt-in UI metrics | P1 planned | Pinned controls unchanged |
+| B441 | P1 | Local personalized vocabulary | Opt-in local dictionary | P1 planned | Export/delete |
+| B442 | P1 | Personal vocabulary reset | Local dictionary | P1 planned | Immediate reset |
+| B443 | P1 | Misspelling pattern reduction | Opt-in local aggregate | P2 planned | No raw text |
+| B444 | P1 | Suggestion confidence calibration | Local aggregate feedback | P2 planned | No cloud profiling |
+| B445 | P1 | Privacy dashboard | Preference/repository state | P1 planned | Inspectable |
+| B446 | P1 | Data export | Local derived data | P1 planned | Explicit export |
+| B447 | P1 | Data deletion | Local derived data | P1 planned | Immediate |
+| B448 | P1 | Consent revocation | Preference repository | P1 planned | Stops future collection |
+| B449 | P1 | Cloud profiling hard lock | Privacy preferences | P1 planned | Mandatory default off |
+| B450 | P1 | Raw-text collection hard lock | Repository policy | P1 planned | Mandatory never |
