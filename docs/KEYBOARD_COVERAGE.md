@@ -28,3 +28,6 @@ will be handled.
 Core key positions and ordinary typing remain managed by the existing keyboard. The Septante
 action row is a separate optional row; the opt-in suggestion is appended after the fixed actions
 and never reorders or hides them.
+
+The full master-spec checkbox audit is in `MASTER_SPEC_TRACEABILITY.md`. This is an Android-only
+implementation; the matrix does not imply iOS parity or verified compatibility with every host app.

@@ -1,6 +1,8 @@
 # Septante additional feature inventory
 
-This inventory tracks the requested 200 additional capabilities and 50 behavior-adaptive capabilities against the cumulative Septante requirements. The original master-spec attachment was not available in this session or repository, so whether every entry is distinct from that source could not be verified line by line. The inventory reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. It is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. The Phase column is product priority; planned labels in Verification indicate the current implementation queue and may differ where an item is deferred or pulled forward. Status labels are **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**; short evidence or limitations may follow a label.
+This inventory tracks 200 additional implementation capabilities (F201–F400) and 50 behavior-adaptive capabilities (B401–B450) against the full Septante product requirements. Some entries overlap or elaborate master-spec requirements rather than being net-new; `docs/MASTER_SPEC_TRACEABILITY.md` maps the full master checklist and flags material overlaps. The inventory reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. It is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. The Phase column is product priority; planned labels in Verification indicate the current implementation queue and may differ where an item is deferred or pulled forward. Status labels are **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**; short evidence or limitations may follow a label.
+
+Current verification roll-up: **46 implemented, 47 tested, 156 planned, and 1 blocked** (250 unique IDs). This inventory is not evidence that all master-spec requirements are complete; see the separate 197-item traceability matrix.
 
 ## Additional 200
 
@@ -15,15 +17,15 @@ This inventory tracks the requested 200 additional capabilities and 50 behavior-
 | F207 | P0 | Exact Replace undo | Transaction snapshot | Tested; host integration untested |
 | F208 | P0 | Text-transform preview | Local transformer | Implemented; host integration untested |
 | F209 | P0 | Calculator decimal arithmetic | Local parser | Tested; local unit tests |
-| F210 | P0 | Calculator percentage helper | Expression parser | P0 planned |
-| F211 | P0 | Calculator currency display | Locale format | P1 planned |
+| F210 | P0 | Percentage-of helper in calculator | Decimal parser | Tested; e.g. 20% of 50 |
+| F211 | P0 | Calculator result history pinning | Local history store | P1 planned |
 | F212 | P0 | Dock collapse persistence | Preference store | P0 planned |
 | F213 | P0 | Stable pinned Dock slots | Smartbar arrangement | P0 planned |
 | F214 | P0 | Searchable Dock action catalog | Action catalog | Implemented; Dock Actions opens a searchable catalog in the Result Window |
 | F215 | P0 | One-step return to typing | Result Window close | Implemented |
 | F216 | P0 | Back-key Result Window dismissal | IME lifecycle | P0 planned |
 | F217 | P0 | Press-safe result copy | Android clipboard | Implemented; previewed result copies only on explicit tap and is size-limited |
-| F218 | P0 | Clipboard text preview redaction | Clipboard privacy settings | P1 planned |
+| F218 | P0 | Clipboard text preview redaction | Clipboard privacy settings | Implemented; sensitive clips use Android metadata and redacted history display |
 | F219 | P0 | Sensitive field clipboard suppression | Password input attributes | Implemented; system clipboard reads and history surface are suppressed |
 | F220 | P0 | Explicit clipboard paste confirmation | Paste action | P0 planned |
 | F221 | P0 | Word delete preview | Selection snapshot | P0 planned |
@@ -64,8 +66,8 @@ This inventory tracks the requested 200 additional capabilities and 50 behavior-
 | F256 | P0 | No raw clipboard telemetry | Telemetry policy | Implemented; Septante has no clipboard telemetry path |
 | F257 | P0 | No raw audio telemetry | Voice policy | Implemented; voice is handed to Android |
 | F258 | P0 | Session-only text preview | Result Window state | Implemented; persistence requires explicit Save |
-| F259 | P0 | Sensitive clipboard auto-clean | Clipboard database | P1 planned |
-| F260 | P0 | Clipboard pin protects cleanup | Clipboard database | P1 planned |
+| F259 | P0 | Sensitive clipboard auto-clean | Clipboard database | Implemented; configurable on Android 13+, disabled by default |
+| F260 | P0 | Clipboard pin protects cleanup | Clipboard database | Tested; pinned clips are excluded from sensitive and age-based cleanup |
 | F261 | P0 | Clipboard item delete | Clipboard database | Implemented; existing FlorisBoard clipboard history |
 | F262 | P0 | Clipboard collection groups | Clipboard database | P1 planned |
 | F263 | P0 | Clipboard text-only mode | Clipboard settings | P1 planned |
@@ -91,31 +93,31 @@ This inventory tracks the requested 200 additional capabilities and 50 behavior-
 | F283 | P1 | Text to bullets | Local transformer | Tested |
 | F284 | P1 | Text unwrap | Local transformer | Tested |
 | F285 | P1 | Trim whitespace | Local transformer | Tested |
-| F286 | P1 | Remove duplicate lines | Local text tools | P1 planned |
-| F287 | P1 | Sort lines ascending | Local text tools | P1 planned |
-| F288 | P1 | Sort lines descending | Local text tools | P1 planned |
-| F289 | P1 | Deduplicate words | Local text tools | P1 planned |
-| F290 | P1 | Slug generation | Local text tools | P1 planned |
-| F291 | P1 | Email address extraction | Local text tools | P1 planned |
-| F292 | P1 | URL extraction | Local text tools | P1 planned |
-| F293 | P1 | Phone number extraction | Locale regex | P1 planned |
-| F294 | P1 | JSON formatting | Local parser | P1 planned |
-| F295 | P1 | JSON validation | Local parser | P1 planned |
+| F286 | P1 | Remove duplicate lines | Local text tools | Tested; stable first occurrence |
+| F287 | P1 | Sort lines ascending | Local text tools | Tested; locale-independent ordering |
+| F288 | P1 | Sort lines descending | Local text tools | Tested; locale-independent ordering |
+| F289 | P1 | Deduplicate words | Local text tools | Tested; case-insensitive, preserves first-seen spelling |
+| F290 | P1 | Slug generation | Local text tools | Tested; Unicode normalization and mark removal |
+| F291 | P1 | Email address extraction | Local text tools | Tested; deterministic pattern extraction |
+| F292 | P1 | URL extraction | Local text tools | Tested; unique HTTP(S) links |
+| F293 | P1 | Phone number extraction | Local text tools | Tested; heuristic number pattern, not locale validation |
+| F294 | P1 | JSON formatting | Local parser | Tested; parses and pretty-prints JSON |
+| F295 | P1 | JSON validation | Local parser | Tested; invalid input fails without output |
 | F296 | P1 | XML formatting | Android parser | P1 planned |
 | F297 | P1 | CSV to table preview | Local parser | P1 planned |
 | F298 | P1 | Table to CSV export | Local formatter | P1 planned |
-| F299 | P1 | Markdown to plain text | Local parser | P1 planned |
+| F299 | P1 | Markdown to plain text | Local parser | Tested; common headings/lists/links/images/code markers |
 | F300 | P1 | Plain text to Markdown | Local formatter | P1 planned |
 | F301 | P1 | Markdown table preview | Result Window | P1 planned |
 | F302 | P1 | Code block preview | Result Window | P1 planned |
 | F303 | P1 | Diff preview | Local text tools | P1 planned |
 | F304 | P1 | Character count | Local text tools | Tested; preview counts Unicode code points |
 | F305 | P1 | Word count | Local Unicode tokenizer | Tested; Unicode letters/numbers and combining marks |
-| F306 | P1 | Reading-time estimate | Local text tools | P1 planned |
-| F307 | P1 | Line count | Local text tools | P1 planned |
-| F308 | P1 | Byte count | Local text tools | P1 planned |
-| F309 | P1 | Sentence count | Break iterator | P1 planned |
-| F310 | P1 | Paragraph count | Local text tools | P1 planned |
+| F306 | P1 | Reading-time estimate | Local text tools | Tested; heuristic 200 words/minute |
+| F307 | P1 | Line count | Local text tools | Tested; included in Text statistics |
+| F308 | P1 | Byte count | Local text tools | Tested; UTF-8 bytes |
+| F309 | P1 | Sentence count | Local text tools | Tested; heuristic punctuation segmentation |
+| F310 | P1 | Paragraph count | Local text tools | Tested; blank-line segmentation |
 | F311 | P1 | Unicode character inspector | Unicode API | P1 planned |
 | F312 | P1 | Invisible-character viewer | Unicode API | P1 planned |
 | F313 | P1 | RTL text isolation | Layout direction | P1 planned |
@@ -153,23 +155,23 @@ This inventory tracks the requested 200 additional capabilities and 50 behavior-
 | F345 | P1 | Save result | Local storage | Implemented; explicit local save, preview, and delete |
 | F346 | P1 | Search result card | Provider adapter | P2 planned |
 | F347 | P1 | URL preview card | Network provider | P2 planned |
-| F348 | P1 | Tracking parameter removal | Local URL parser | P1 planned |
+| F348 | P1 | Tracking parameter removal | Local URL parser | Tested; removes common UTM/ad query parameters and preserves other URL components |
 | F349 | P1 | Address format preview | Locale/address tools | P1 planned |
-| F350 | P1 | Date difference preview | Local date parser | P1 planned |
-| F351 | P1 | Time zone conversion | Local timezone API | P1 planned |
+| F350 | P1 | Date difference preview | Local date parser | Tested; signed ISO date difference in days |
+| F351 | P1 | Time zone conversion | Local timezone API | Tested; IANA zones, rejects ambiguous/nonexistent local times |
 | F352 | P1 | Currency conversion | Configured provider | P2 planned |
-| F353 | P1 | Unit conversion | Local converter | P1 planned |
-| F354 | P1 | Temperature conversion | Local converter | P1 planned |
-| F355 | P1 | Length conversion | Local converter | P1 planned |
-| F356 | P1 | Weight conversion | Local converter | P1 planned |
-| F357 | P1 | Volume conversion | Local converter | P1 planned |
-| F358 | P1 | Base conversion | Local converter | P1 planned |
-| F359 | P1 | Hex to decimal conversion | Local converter | P1 planned |
-| F360 | P1 | Percentage calculation | Expression parser | P1 planned |
-| F361 | P1 | Tax calculation | Expression/parser | P1 planned |
-| F362 | P1 | Tip calculation | Expression/parser | P1 planned |
+| F353 | P1 | Unit conversion | Local converter | Tested; common length, weight and volume units |
+| F354 | P1 | Temperature conversion | Local converter | Tested; Celsius, Fahrenheit and Kelvin |
+| F355 | P1 | Length conversion | Local converter | Tested; metric and common imperial units |
+| F356 | P1 | Weight conversion | Local converter | Tested; metric, pounds and ounces |
+| F357 | P1 | Volume conversion | Local converter | Tested; metric and common US units |
+| F358 | P1 | Base conversion | Local converter | Tested; arbitrary radices 2–36 |
+| F359 | P1 | Hex to decimal conversion | Local converter | Tested; signed decimal and hexadecimal shorthand |
+| F360 | P1 | Percentage change calculation | Expression parser | Tested; positive/negative change from a baseline |
+| F361 | P1 | Tax calculation | Expression/parser | Tested; percentage added to an amount, rounded to cents |
+| F362 | P1 | Tip calculation | Expression/parser | Tested; percentage and optional even split, rounded to cents |
 | F363 | P1 | Loan amortization preview | Local finance calculator | P1 planned |
-| F364 | P1 | Date arithmetic | Local date API | P1 planned |
+| F364 | P1 | Date arithmetic | Local date API | Tested; ISO date plus/minus days, weeks, months or years |
 | F365 | P1 | Time duration arithmetic | Local date API | P1 planned |
 | F366 | P1 | Equation solve preview | Expression/provider | P2 planned |
 | F367 | P1 | LaTeX conversion | Expression/provider | P2 planned |
@@ -187,11 +189,11 @@ This inventory tracks the requested 200 additional capabilities and 50 behavior-
 | F379 | P1 | Regex test preview | Java regex | P1 planned |
 | F380 | P1 | Regex explanation | Provider adapter | P2 planned |
 | F381 | P1 | Cron expression preview | Local parser | P1 planned |
-| F382 | P1 | UUID generation | Java UUID | P1 planned |
-| F383 | P1 | Timestamp conversion | Java time | P1 planned |
-| F384 | P1 | Base64 encode/decode | Java Base64 | P1 planned |
-| F385 | P1 | URL encode/decode | Java URI | P1 planned |
-| F386 | P1 | Hash preview | Java crypto | P1 planned |
+| F382 | P1 | UUID generation | Java UUID | Tested; generated locally on explicit action |
+| F383 | P1 | Timestamp conversion | Java time | Tested; explicit epoch seconds/milliseconds or ISO instant to UTC |
+| F384 | P1 | Base64 encode/decode | Java Base64 | Tested; UTF-8 input/output, malformed decode fails closed |
+| F385 | P1 | URL encode/decode | Java URI | Tested; UTF-8 form encoding |
+| F386 | P1 | Hash preview | Java crypto | Tested; local SHA-256 digest preview |
 | F387 | P1 | File-size converter | Local converter | P1 planned |
 | F388 | P1 | Color conversion | Local converter | P1 planned |
 | F389 | P1 | Hex color preview | Local converter | P1 planned |

@@ -12,6 +12,10 @@
 This checkout therefore **does not currently support iOS**. Passing Android checks
 does not imply that an iOS app or keyboard builds, installs, or works.
 
+The complete 197-item master checklist was individually classified in
+`MASTER_SPEC_TRACEABILITY.md`; `Partial` and `Planned` entries must not be read as
+implemented platform support.
+
 ## Native iOS implementation roadmap
 
 1. Define the iOS companion app and custom keyboard extension as separate native

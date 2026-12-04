@@ -146,6 +146,23 @@ object SeptanteRuntime {
         )
     }
 
+    fun runLocalTextTool(actionId: String) {
+        val current = _windowState.value ?: return
+        val output = SeptanteLocalTextTools.execute(actionId, current.source)
+        if (output == null) {
+            _windowState.value = current.copy(
+                status = SeptanteWindowStatus.ERROR,
+                notice = "This tool could not process the current text",
+            )
+            return
+        }
+        _windowState.value = current.copy(
+            output = output,
+            status = SeptanteWindowStatus.READY,
+            notice = "Local preview only. Choose Insert or Replace to apply it.",
+        )
+    }
+
     fun close() {
         _windowState.value = null
     }
@@ -270,9 +287,15 @@ object SeptanteRuntime {
         val uppercaseQuery = SeptanteCommandParser.argument(trimmed, "uppercase")
         val lowercaseQuery = SeptanteCommandParser.argument(trimmed, "lowercase")
         val bulletsQuery = SeptanteCommandParser.argument(trimmed, "bullets")
+        val percentQuery = SeptanteCommandParser.argument(trimmed, "percent")
         val response = when {
             calculateQuery != null ->
                 SeptanteTransformations.calculate(calculateQuery)?.let { "Result: $it" }
+            percentQuery != null && percentQuery.startsWith("change ", ignoreCase = true) ->
+                SeptanteTransformations.calculatePercentageChange(percentQuery.substringAfter(' '))
+                    ?.let { "Percentage change: $it%" }
+            percentQuery != null ->
+                SeptanteTransformations.calculate(percentQuery)?.let { "Result: $it" }
             uppercaseQuery != null ->
                 SeptanteTransformations.transform(uppercaseQuery, SeptanteOperationKind.UPPERCASE)
             lowercaseQuery != null ->
@@ -280,7 +303,7 @@ object SeptanteRuntime {
             bulletsQuery != null ->
                 SeptanteTransformations.transform(bulletsQuery, SeptanteOperationKind.TO_BULLETS)
             normalized == "help" ->
-                "Try: calculate 12 * 3, uppercase hello, lowercase HELLO, bullets line one | line two, or search Android keyboard privacy"
+                "Try: calculate 12 * 3, percent 20% of 50, percent change from 50 to 60, uppercase hello, or search Android keyboard privacy"
             else ->
                 "Local assistant ready. This build has no cloud AI provider configured; no text was sent."
         }

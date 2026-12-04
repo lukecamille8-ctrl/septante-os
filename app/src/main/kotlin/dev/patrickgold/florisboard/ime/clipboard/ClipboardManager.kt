@@ -17,7 +17,9 @@
 package dev.patrickgold.florisboard.ime.clipboard
 
 import android.content.ClipData
+import android.content.ClipDescription
 import android.content.Context
+import android.os.Build
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.appContext
 import dev.patrickgold.florisboard.editorInstance
@@ -41,6 +43,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.florisboard.lib.android.AndroidClipboardManager
 import org.florisboard.lib.android.AndroidClipboardManager_OnPrimaryClipChangedListener
+import org.florisboard.lib.android.AndroidVersion
 import org.florisboard.lib.android.clearPrimaryClipAnyApi
 import org.florisboard.lib.android.setOrClearPrimaryClip
 import org.florisboard.lib.android.showShortToastSync
@@ -184,6 +187,15 @@ class ClipboardManager(
             return
         }
 
+        val clipDescription = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            systemClipboardManager.primaryClipDescription
+        } else {
+            null
+        }
+        val isSensitiveClip = AndroidVersion.ATLEAST_API33_T &&
+            clipDescription?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true
+        if (!ClipboardReadPolicy.shouldImportSystemClip(isSensitiveClip)) return
+
         val systemPrimaryClip = systemClipboardManager.primaryClip
         if (!syncBehavior.shouldSyncSet && systemPrimaryClip != null ||
             !syncBehavior.shouldSyncClear && systemPrimaryClip == null) {
@@ -278,7 +290,12 @@ class ClipboardManager(
             itemsToRemove.addAll(nonPinnedItems.filter { it.creationTimestampMs < expiryTime })
         }
         if (prefs.clipboard.historyAutoCleanSensitiveEnabled.get()) {
-            val sensitiveData = clipHistory.all.filter { it.isSensitive }
+            val sensitiveData = clipHistory.all.filter {
+                ClipboardReadPolicy.shouldAutoCleanSensitiveClip(
+                    isPinned = it.isPinned,
+                    isSensitive = it.isSensitive,
+                )
+            }
             val expiryTime = System.currentTimeMillis() - (prefs.clipboard.historyAutoCleanSensitiveAfter.get() * 1000)
             itemsToRemove.addAll(sensitiveData.filter { it.creationTimestampMs < expiryTime })
         }

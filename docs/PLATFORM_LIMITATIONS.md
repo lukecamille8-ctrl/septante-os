@@ -13,6 +13,18 @@
 - Local Septante text operations are limited to 32,768 UTF-16 code units per
   request/input/output. Word counts use Unicode letters/numbers; character counts
   count Unicode code points, not user-perceived grapheme clusters.
+- Text statistics use heuristic sentence boundaries; phone extraction is a
+  pattern-based candidate finder, not locale-aware phone validation. Markdown
+  conversion supports common inline syntax only, and URL tracking cleanup removes
+  known query keys without determining whether a destination is safe.
+- Unit conversion accepts a single value and a supported unit pair; temperature
+  uses standard Celsius/Fahrenheit/Kelvin formulas. Tax/tip outputs are generic
+  amounts rounded to cents with no currency/locale selection, and reading time is
+  an estimate based on 200 words per minute.
+- Date/time tools accept ISO date/time input and IANA time-zone IDs; ambiguous or
+  nonexistent local wall times are rejected. Date arithmetic uses the platform's
+  ISO/Gregorian `java.time` behavior, and timestamps require an explicit Unix unit
+  or ISO instant.
 - Insert and Replace depend on the host editor's `InputConnection` support. Raw or
   unconventional input editors may not expose a valid selection or reliable cursor
   state.
@@ -21,7 +33,8 @@
   consent (off by default), is suppressed in incognito/password fields, and is
   subject to OS foreground/IME restrictions.
 - The local calculator supports decimal arithmetic, parentheses, powers, roots,
-  trigonometric/logarithmic functions, absolute value, and `pi`/`e`; it is not a
+  trigonometric/logarithmic functions, absolute value, percentage-of and percentage
+  change operations, and `pi`/`e`; it is not a
   symbolic algebra, graphing, or arbitrary-precision scientific engine.
 - Account sign-in/sign-up requires a build-configured HTTPS provider base URL.
   No provider, credentials or backend endpoints exist in this repository.

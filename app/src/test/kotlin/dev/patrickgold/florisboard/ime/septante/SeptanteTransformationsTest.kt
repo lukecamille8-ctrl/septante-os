@@ -29,6 +29,16 @@ class SeptanteTransformationsTest {
     }
 
     @Test
+    fun `calculator percentage helpers support of and change expressions`() {
+        assertEquals("10", SeptanteTransformations.calculate("20% of 50"))
+        assertEquals("3.125", SeptanteTransformations.calculate("12.5% of (10 + 15)"))
+        assertEquals("20", SeptanteTransformations.calculatePercentageChange("from 50 to 60"))
+        assertEquals("-20", SeptanteTransformations.calculatePercentageChange("from 50 to 40"))
+        assertNull(SeptanteTransformations.calculatePercentageChange("from 0 to 10"))
+        assertNull(SeptanteTransformations.calculatePercentageChange("50 to 60"))
+    }
+
+    @Test
     fun `calculator rejects unsafe and incomplete input`() {
         assertNull(SeptanteTransformations.calculate("alert('x')"))
         assertNull(SeptanteTransformations.calculate("10 / 0"))

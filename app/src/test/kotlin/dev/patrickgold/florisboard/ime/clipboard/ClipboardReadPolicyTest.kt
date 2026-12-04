@@ -91,4 +91,17 @@ class ClipboardReadPolicyTest {
             )
         }
     }
+
+    @Test
+    fun `sensitive cleanup never expires pinned clips`() {
+        assertFalse(ClipboardReadPolicy.shouldAutoCleanSensitiveClip(isPinned = true, isSensitive = true))
+        assertTrue(ClipboardReadPolicy.shouldAutoCleanSensitiveClip(isPinned = false, isSensitive = true))
+        assertFalse(ClipboardReadPolicy.shouldAutoCleanSensitiveClip(isPinned = false, isSensitive = false))
+    }
+
+    @Test
+    fun `system-marked sensitive clips are not imported into history`() {
+        assertFalse(ClipboardReadPolicy.shouldImportSystemClip(isSensitive = true))
+        assertTrue(ClipboardReadPolicy.shouldImportSystemClip(isSensitive = false))
+    }
 }

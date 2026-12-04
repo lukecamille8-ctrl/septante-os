@@ -37,9 +37,15 @@ class SeptanteActionCatalogTest {
             it.availability == SeptanteActionAvailability.PROVIDER_REQUIRED
         })
         assertTrue(SeptanteActionCatalog.search("math").any { it.id == "math-calculate" })
+        assertTrue(SeptanteActionCatalog.search("percentage change").any { it.id == "math-percent-change" })
         assertTrue(SeptanteActionCatalog.search("whitespace").any { it.id == "text-whitespace-cleanup" })
         assertTrue(SeptanteActionCatalog.search("word count").any { it.id == "text-word-count" })
         assertTrue(SeptanteActionCatalog.search("character count").any { it.id == "text-character-count" })
+        assertTrue(SeptanteActionCatalog.search("json format").any { it.id == "text-json-format" })
+        assertTrue(SeptanteActionCatalog.search("sha256").any { it.id == "text-sha256" })
+        assertTrue(SeptanteActionCatalog.search("length conversion").any { it.id == "unit-length" })
+        assertTrue(SeptanteActionCatalog.search("tip").any { it.id == "finance-tip" })
+        assertTrue(SeptanteActionCatalog.search("time zone").any { it.id == "text-time-zone" })
         assertFalse(SeptanteActionCatalog.search("not-a-real-action").isNotEmpty())
     }
 

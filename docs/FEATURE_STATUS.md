@@ -1,6 +1,6 @@
 # Septante feature status
 
-The 250-entry inventory currently records 44 implemented, 10 tested, 195 planned, and 1 blocked item. Its distinctness from the unavailable original master-spec attachment has not been verified line by line.
+The 250-entry inventory records the requested 200 F-items and 50 B-items, but some overlap or elaborate the master specification rather than being net-new. Its current verification roll-up is maintained in `docs/FEATURE_INVENTORY_250.md`; `docs/MASTER_SPEC_TRACEABILITY.md` contains a line-by-line status for each checked requirement.
 
 | Capability | Status | Notes |
 |---|---|---|
@@ -9,6 +9,7 @@ The 250-entry inventory currently records 44 implemented, 10 tested, 195 planned
 | Septante Result Window | Implemented | Shared embedded IME surface |
 | Uppercase/lowercase/trim | Implemented | Local transformations; Trim removes leading/trailing whitespace |
 | Decimal calculator | Implemented | Precedence and parentheses |
+| Percentage of / change | Implemented | Local deterministic commands: `percent 20% of 50` and `percent change from 50 to 60` |
 | Insert/Replace | Implemented | Uses host `InputConnection`; fails closed when the original range is unavailable or changed |
 | Preview before writing | Implemented | Result is shown before a separate Insert or Replace action |
 | Context-checked undo | Implemented | Requires the inserted result and nearby editor text to match; host-editor integration remains untested |
@@ -17,6 +18,9 @@ The 250-entry inventory currently records 44 implemented, 10 tested, 195 planned
 | Title/sentence case | Implemented | Local deterministic formatting |
 | Bullets and whitespace cleanup | Implemented | Cleanup collapses runs of Unicode whitespace and removes leading/trailing whitespace |
 | Word and character counts | Implemented | Preview-only counts; characters are Unicode code points, and word boundaries use a Unicode letter/number rule |
+| Offline text toolbox | Implemented | Searchable local actions for statistics, line/word cleanup and sorting, slugging, email/URL/phone extraction, JSON formatting, Markdown stripping, tracking-parameter removal, Base64/URL encoding, SHA-256 and UUID generation |
+| Local conversion and estimate tools | Implemented | Searchable preview actions for length/weight/volume/temperature/base conversions, tax/tip arithmetic, and a 200-words/minute reading-time estimate |
+| Local date/time tools | Implemented | Searchable preview actions for ISO date differences/arithmetic, IANA time-zone conversion, and explicit Unix/ISO timestamp conversion |
 | Selected-text size limits | Implemented | Local request/input/output operations are capped at 32,768 UTF-16 code units and reject oversized or stale replace sources |
 | Account settings | Implemented | Settings and keyboard Dock entry points; signed-in state is restored on the keyboard surface |
 | Secure account session | Implemented | Android Keystore ciphertext; no password persistence |
