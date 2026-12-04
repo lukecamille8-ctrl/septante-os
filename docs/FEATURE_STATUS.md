@@ -7,8 +7,11 @@
 | Septante Result Window | Implemented | Shared embedded IME surface |
 | Uppercase/lowercase/trim | Implemented | Local transformations |
 | Decimal calculator | Implemented | Precedence and parentheses |
-| Insert/Replace | Implemented | Uses host `InputConnection` |
-| Exact-range undo | Implemented | Per latest Septante operation |
+| Insert/Replace | Implemented | Uses host `InputConnection`; fails closed when the original range is unavailable or changed |
+| Preview before writing | Implemented | Result is shown before a separate Insert or Replace action |
+| Context-checked undo | Implemented | Requires the inserted result and nearby editor text to match; host-editor integration remains untested |
+| Saved result shelf | Implemented | Explicit local save; browse, preview, remove, clear, retain up to 20 items |
+| Clipboard history | Existing Android capability | Uses FlorisBoard's clipboard history; Septante does not duplicate its storage |
 | Title/sentence case | Implemented | Local deterministic formatting |
 | Bullets and unwrap | Implemented | Local deterministic formatting |
 | Account settings | Implemented | Validation, sign-in/sign-up adapter and sign-out entry points |
@@ -28,7 +31,6 @@
 | GIF search | Blocked | No GIF provider or insertion service configured |
 | Stickers | Blocked | No sticker provider configured; no fake gallery shown |
 | Copy result | Implemented | Android clipboard |
-| Voice input | Implemented | Hands off to the configured Android voice input method |
 | Translation | Not started | No provider configured |
 | Cloud AI | Not started | No server or disclosure flow |
 | Third-party Skills | Not started | Extension architecture needs separate design |

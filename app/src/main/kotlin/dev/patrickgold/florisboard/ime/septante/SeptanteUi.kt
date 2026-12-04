@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -42,6 +43,7 @@ import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.florisboard.app.account.SeptanteAuthRepository
 import dev.patrickgold.florisboard.app.account.SeptanteAuthStatus
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
+import dev.patrickgold.florisboard.lib.compose.FlorisConfirmDeleteDialog
 import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickAction
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData
 import dev.patrickgold.jetpref.datastore.model.observeAsState
@@ -53,9 +55,15 @@ import org.florisboard.lib.snygg.ui.SnyggText
 @Composable
 fun SeptanteResultWindow() {
     val state by SeptanteRuntime.windowState.collectAsState()
+    val savedResults by SeptanteRuntime.savedResults.collectAsState()
     val context = LocalContext.current
     val result = state ?: return
     var request by remember { mutableStateOf("") }
+    var showSavedResults by remember { mutableStateOf(false) }
+    var confirmClearSavedResults by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(context) {
+        SeptanteRuntime.loadSavedResults(context)
+    }
 
     SnyggBox(
         elementName = FlorisImeUi.Window.elementName,
@@ -89,6 +97,7 @@ fun SeptanteResultWindow() {
                     .height(36.dp),
                 textStyle = TextStyle.Default,
             )
+            SnyggText(text = "Preview")
             SnyggText(text = result.output)
             for (message in result.messages.takeLast(4)) {
                 SnyggText(text = "${message.role}: ${message.text}")
@@ -133,11 +142,70 @@ fun SeptanteResultWindow() {
                     SeptanteRuntime.save(context)
                 }) { SnyggText(text = "Save") }
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = {
+                    showSavedResults = !showSavedResults
+                    if (showSavedResults) SeptanteRuntime.loadSavedResults(context)
+                }) { SnyggText(text = "Saved (${savedResults.size})") }
+                SnyggButton(FlorisImeUi.Key.elementName, onClick = {
                     SeptanteRuntime.share(context)
                 }) { SnyggText(text = "Share") }
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = {
                     SeptanteRuntime.openCalendar(context)
                 }) { SnyggText(text = "Calendar") }
+            }
+            if (showSavedResults) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 112.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        SnyggText(text = "Saved on this device")
+                        if (savedResults.isNotEmpty()) {
+                            SnyggButton(FlorisImeUi.Key.elementName, onClick = {
+                                confirmClearSavedResults = true
+                            }) { SnyggText(text = "Clear all") }
+                        }
+                    }
+                    if (savedResults.isEmpty()) {
+                        SnyggText(text = "No saved results")
+                    } else {
+                        savedResults.forEach { saved ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                SnyggButton(
+                                    elementName = FlorisImeUi.Key.elementName,
+                                    onClick = {
+                                        SeptanteRuntime.previewSavedResult(saved)
+                                        showSavedResults = false
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    SnyggText(text = saved.replace('\n', ' ').take(32))
+                                }
+                                SnyggButton(FlorisImeUi.Key.elementName, onClick = {
+                                    SeptanteRuntime.removeSavedResult(context, saved)
+                                }) { SnyggText(text = "Delete") }
+                            }
+                        }
+                        if (confirmClearSavedResults) {
+                            FlorisConfirmDeleteDialog(
+                                onConfirm = {
+                                    SeptanteRuntime.clearSavedResults(context)
+                                    confirmClearSavedResults = false
+                                },
+                                onDismiss = { confirmClearSavedResults = false },
+                                what = "all saved Septante results",
+                            )
+                        }
+                    }
+                }
             }
             Row(
                 modifier = Modifier

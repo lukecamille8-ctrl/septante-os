@@ -6,7 +6,9 @@ This foundation performs transformations entirely inside the keyboard process.
   current word/selection. It is held in process memory only.
 - Transformation output: held in process memory; no network calls or persistence.
 - Saved result: stored in app-private local preferences only after the user taps Save;
-  not synced to an account. Users can delete app data to remove saved results.
+  not synced to an account. The keyboard shelf supports previewing, deleting one
+  item, or clearing all saved results. At most 20 results (32,768 characters each)
+  are retained.
 - Clipboard copy: uses Android clipboard only after explicit user action.
 - Insert/Replace: writes to the current host field only after explicit user action.
 - Undo: replaces the latest Septante output with the exact captured original text.
