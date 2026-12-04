@@ -65,6 +65,14 @@ data class SeptanteResultWindowState(
 object SeptanteRuntime {
     private val _windowState = MutableStateFlow<SeptanteResultWindowState?>(null)
     val windowState: StateFlow<SeptanteResultWindowState?> = _windowState.asStateFlow()
+    private val _savedResults = MutableStateFlow<List<String>>(emptyList())
+    val savedResults: StateFlow<List<String>> = _savedResults.asStateFlow()
+
+    fun loadSavedResults(context: Context) {
+        _savedResults.value = readSavedResults(
+            context.applicationContext.getSharedPreferences(SAVED_RESULTS_PREFS, Context.MODE_PRIVATE),
+        )
+    }
 
     fun open(context: Context, sourceOverride: String? = null) {
         val editorInstance by context.editorInstance()
@@ -283,12 +291,43 @@ object SeptanteRuntime {
 
     fun save(context: Context) {
         val output = _windowState.value?.output?.takeIf { it.isNotBlank() } ?: return
-        val prefs = context.applicationContext.getSharedPreferences("septante_local_results", Context.MODE_PRIVATE)
-        val saved = prefs.getStringSet("saved", emptySet()).orEmpty().toMutableList()
-        saved.remove(output)
-        saved.add(0, output)
-        prefs.edit().putStringSet("saved", saved.take(20).toSet()).apply()
+        if (output.length > SeptanteSavedResults.MAX_RESULT_LENGTH) {
+            _windowState.value = _windowState.value?.copy(
+                notice = "This result is too large to save locally",
+            )
+            return
+        }
+        val prefs = context.applicationContext.getSharedPreferences(SAVED_RESULTS_PREFS, Context.MODE_PRIVATE)
+        val saved = SeptanteSavedResults.save(readSavedResults(prefs), output)
+        writeSavedResults(prefs, saved)
+        _savedResults.value = saved
         _windowState.value = _windowState.value?.copy(notice = "Saved locally")
+    }
+
+    fun removeSavedResult(context: Context, result: String) {
+        val prefs = context.applicationContext.getSharedPreferences(SAVED_RESULTS_PREFS, Context.MODE_PRIVATE)
+        val saved = SeptanteSavedResults.remove(readSavedResults(prefs), result)
+        writeSavedResults(prefs, saved)
+        _savedResults.value = saved
+    }
+
+    fun clearSavedResults(context: Context) {
+        val prefs = context.applicationContext.getSharedPreferences(SAVED_RESULTS_PREFS, Context.MODE_PRIVATE)
+        writeSavedResults(prefs, emptyList())
+        _savedResults.value = emptyList()
+    }
+
+    fun previewSavedResult(result: String) {
+        val state = _windowState.value ?: return
+        _windowState.value = state.copy(
+            source = result,
+            output = result,
+            operation = null,
+            status = SeptanteWindowStatus.READY,
+            searchQuery = null,
+            handoffType = SeptanteHandoffType.NONE,
+            notice = "Loaded locally as a preview. Choose Insert or Replace to apply it.",
+        )
     }
 
     fun insert(context: Context) {
@@ -415,4 +454,28 @@ object SeptanteRuntime {
             notice = message,
         )
     }
+
+    private fun readSavedResults(prefs: android.content.SharedPreferences): List<String> {
+        val count = prefs.getInt(SAVED_RESULTS_COUNT, -1)
+        val stored = if (count >= 0) {
+            (0 until count).mapNotNull { prefs.getString("$SAVED_RESULT_PREFIX$it", null) }
+        } else {
+            prefs.getStringSet(SAVED_RESULTS_LEGACY_KEY, emptySet()).orEmpty().toList().sorted()
+        }
+        return SeptanteSavedResults.normalize(stored)
+    }
+
+    private fun writeSavedResults(prefs: android.content.SharedPreferences, results: List<String>) {
+        val normalized = SeptanteSavedResults.normalize(results)
+        val editor = prefs.edit().clear().putInt(SAVED_RESULTS_COUNT, normalized.size)
+        normalized.forEachIndexed { index, result ->
+            editor.putString("$SAVED_RESULT_PREFIX$index", result)
+        }
+        editor.apply()
+    }
+
+    private const val SAVED_RESULTS_PREFS = "septante_local_results"
+    private const val SAVED_RESULTS_COUNT = "count"
+    private const val SAVED_RESULT_PREFIX = "item:"
+    private const val SAVED_RESULTS_LEGACY_KEY = "saved"
 }

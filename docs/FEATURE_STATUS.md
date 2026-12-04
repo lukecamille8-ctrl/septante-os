@@ -10,6 +10,7 @@
 | Insert/Replace | Implemented | Uses host `InputConnection`; fails closed when the original range is unavailable or changed |
 | Preview before writing | Implemented | Result is shown before a separate Insert or Replace action |
 | Context-checked undo | Implemented | Requires the inserted result and nearby editor text to match; host-editor integration remains untested |
+| Saved result shelf | Implemented | Explicit local save; browse, preview, remove, clear, retain up to 20 items |
 | Clipboard history | Existing Android capability | Uses FlorisBoard's clipboard history; Septante does not duplicate its storage |
 | Title/sentence case | Implemented | Local deterministic formatting |
 | Bullets and unwrap | Implemented | Local deterministic formatting |
