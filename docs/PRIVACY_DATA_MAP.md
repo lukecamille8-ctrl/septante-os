@@ -19,6 +19,8 @@ This foundation performs transformations entirely inside the keyboard process.
   locally. No device location, calendar, or network time service is accessed.
 - File-size and color converters: only the text entered in the Result Window is
   parsed locally; no filesystem, image, or device-color data is read.
+- CSV/table conversion: parsing and formatting operate only on the current text
+  preview and remain local until the user applies, saves, or shares the result.
 - Saved result: stored in app-private local preferences only after the user taps Save;
   not synced to an account. The keyboard shelf supports previewing, deleting one
   item, or clearing all saved results. At most 20 results (32,768 UTF-16 code units each)

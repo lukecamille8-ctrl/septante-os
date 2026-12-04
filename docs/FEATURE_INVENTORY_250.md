@@ -2,7 +2,7 @@
 
 This inventory tracks 200 additional implementation capabilities (F201–F400) and 50 behavior-adaptive capabilities (B401–B450) against the full Septante product requirements. Some entries overlap or elaborate master-spec requirements rather than being net-new; `docs/MASTER_SPEC_TRACEABILITY.md` maps the full master checklist and flags material overlaps. The inventory reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. It is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. The Phase column is product priority; planned labels in Verification indicate the current implementation queue and may differ where an item is deferred or pulled forward. Status labels are **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**; short evidence or limitations may follow a label.
 
-Current verification roll-up: **46 implemented, 49 tested, 154 planned, and 1 blocked** (250 unique IDs). This inventory is not evidence that all master-spec requirements are complete; see the separate 197-item traceability matrix.
+Current verification roll-up: **46 implemented, 53 tested, 150 planned, and 1 blocked** (250 unique IDs). This inventory is not evidence that all master-spec requirements are complete; see the separate 197-item traceability matrix.
 
 ## Additional 200
 
@@ -104,8 +104,8 @@ Current verification roll-up: **46 implemented, 49 tested, 154 planned, and 1 bl
 | F294 | P1 | JSON formatting | Local parser | Tested; parses and pretty-prints JSON |
 | F295 | P1 | JSON validation | Local parser | Tested; invalid input fails without output |
 | F296 | P1 | XML formatting | Android parser | P1 planned |
-| F297 | P1 | CSV to table preview | Local parser | P1 planned |
-| F298 | P1 | Table to CSV export | Local formatter | P1 planned |
+| F297 | P1 | CSV to table preview | Local parser | Tested; quoted fields, escaped quotes, multiline cells and uneven rows |
+| F298 | P1 | Table to CSV export | Local formatter | Tested; Markdown table rows and CSV escaping |
 | F299 | P1 | Markdown to plain text | Local parser | Tested; common headings/lists/links/images/code markers |
 | F300 | P1 | Plain text to Markdown | Local formatter | P1 planned |
 | F301 | P1 | Markdown table preview | Result Window | P1 planned |
