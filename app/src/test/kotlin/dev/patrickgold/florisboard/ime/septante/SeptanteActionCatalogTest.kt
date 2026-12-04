@@ -41,6 +41,8 @@ class SeptanteActionCatalogTest {
         assertTrue(SeptanteActionCatalog.search("whitespace").any { it.id == "text-whitespace-cleanup" })
         assertTrue(SeptanteActionCatalog.search("word count").any { it.id == "text-word-count" })
         assertTrue(SeptanteActionCatalog.search("character count").any { it.id == "text-character-count" })
+        assertTrue(SeptanteActionCatalog.search("json format").any { it.id == "text-json-format" })
+        assertTrue(SeptanteActionCatalog.search("sha256").any { it.id == "text-sha256" })
         assertFalse(SeptanteActionCatalog.search("not-a-real-action").isNotEmpty())
     }
 

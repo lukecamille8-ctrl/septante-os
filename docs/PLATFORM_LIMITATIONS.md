@@ -13,6 +13,10 @@
 - Local Septante text operations are limited to 32,768 UTF-16 code units per
   request/input/output. Word counts use Unicode letters/numbers; character counts
   count Unicode code points, not user-perceived grapheme clusters.
+- Text statistics use heuristic sentence boundaries; phone extraction is a
+  pattern-based candidate finder, not locale-aware phone validation. Markdown
+  conversion supports common inline syntax only, and URL tracking cleanup removes
+  known query keys without determining whether a destination is safe.
 - Insert and Replace depend on the host editor's `InputConnection` support. Raw or
   unconventional input editors may not expose a valid selection or reliable cursor
   state.

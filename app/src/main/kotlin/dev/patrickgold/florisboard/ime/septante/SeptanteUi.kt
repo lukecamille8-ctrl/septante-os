@@ -20,6 +20,7 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -62,8 +63,14 @@ fun SeptanteResultWindow() {
     val result = state ?: return
     var request by remember { mutableStateOf("") }
     var showSavedResults by remember { mutableStateOf(false) }
+    var showLocalTools by remember { mutableStateOf(false) }
+    var localToolQuery by remember { mutableStateOf("") }
     var confirmClearSavedResults by remember { mutableStateOf(false) }
     val previewStats = remember(result.output) { SeptanteTextAnalysis.analyze(result.output) }
+    val localTools = remember(localToolQuery) {
+        SeptanteActionCatalog.search(localToolQuery)
+            .filter { it.id.startsWith("text-") && it.availability == SeptanteActionAvailability.AVAILABLE }
+    }
     androidx.compose.runtime.LaunchedEffect(context) {
         SeptanteRuntime.loadSavedResults(context)
     }
@@ -153,6 +160,10 @@ fun SeptanteResultWindow() {
                     SeptanteRuntime.save(context)
                 }) { SnyggText(text = "Save") }
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = {
+                    showLocalTools = !showLocalTools
+                    if (showLocalTools) localToolQuery = ""
+                }) { SnyggText(text = "Text tools") }
+                SnyggButton(FlorisImeUi.Key.elementName, onClick = {
                     showSavedResults = !showSavedResults
                     if (showSavedResults) SeptanteRuntime.loadSavedResults(context)
                 }) { SnyggText(text = "Saved (${savedResults.size})") }
@@ -162,6 +173,39 @@ fun SeptanteResultWindow() {
                 SnyggButton(FlorisImeUi.Key.elementName, onClick = {
                     SeptanteRuntime.openCalendar(context)
                 }) { SnyggText(text = "Calendar") }
+            }
+            if (showLocalTools) {
+                SnyggText(text = "Find a local text tool")
+                BasicTextField(
+                    value = localToolQuery,
+                    onValueChange = { localToolQuery = it },
+                    modifier = Modifier.fillMaxWidth().height(36.dp),
+                    textStyle = TextStyle.Default,
+                )
+                Column(
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 112.dp).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    localTools.chunked(3).forEach { rowTools ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            rowTools.forEach { tool ->
+                                SnyggButton(
+                                    elementName = FlorisImeUi.Key.elementName,
+                                    onClick = {
+                                        SeptanteRuntime.runLocalTextTool(tool.id)
+                                        showLocalTools = false
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                ) { SnyggText(text = tool.name) }
+                            }
+                            repeat(3 - rowTools.size) { Spacer(Modifier.weight(1f)) }
+                        }
+                    }
+                    if (localTools.isEmpty()) SnyggText(text = "No matching local text tools")
+                }
             }
             if (showSavedResults) {
                 Column(

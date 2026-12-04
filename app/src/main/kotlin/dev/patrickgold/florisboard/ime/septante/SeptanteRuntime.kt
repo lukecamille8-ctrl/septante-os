@@ -146,6 +146,23 @@ object SeptanteRuntime {
         )
     }
 
+    fun runLocalTextTool(actionId: String) {
+        val current = _windowState.value ?: return
+        val output = SeptanteLocalTextTools.execute(actionId, current.source)
+        if (output == null) {
+            _windowState.value = current.copy(
+                status = SeptanteWindowStatus.ERROR,
+                notice = "This tool could not process the current text",
+            )
+            return
+        }
+        _windowState.value = current.copy(
+            output = output,
+            status = SeptanteWindowStatus.READY,
+            notice = "Local preview only. Choose Insert or Replace to apply it.",
+        )
+    }
+
     fun close() {
         _windowState.value = null
     }

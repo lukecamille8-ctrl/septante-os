@@ -2,7 +2,7 @@
 
 This inventory tracks 200 additional implementation capabilities (F201–F400) and 50 behavior-adaptive capabilities (B401–B450) against the full Septante product requirements. Some entries overlap or elaborate master-spec requirements rather than being net-new; `docs/MASTER_SPEC_TRACEABILITY.md` maps the full master checklist and flags material overlaps. The inventory reconciles against existing FlorisBoard behavior and does not claim platform parity or backend completion. It is a planning inventory, not evidence that every listed feature is implemented; the Verification column records current evidence/status for each item. The Phase column is product priority; planned labels in Verification indicate the current implementation queue and may differ where an item is deferred or pulled forward. Status labels are **Implemented**, **Tested**, **In progress**, **P0 planned**, **P1 planned**, **P2 planned**, **Blocked**, or **Deferred**; short evidence or limitations may follow a label.
 
-Current verification roll-up: **46 implemented, 13 tested, 190 planned, and 1 blocked** (250 unique IDs). This inventory is not evidence that all master-spec requirements are complete; see the separate 197-item traceability matrix.
+Current verification roll-up: **46 implemented, 33 tested, 170 planned, and 1 blocked** (250 unique IDs). This inventory is not evidence that all master-spec requirements are complete; see the separate 197-item traceability matrix.
 
 ## Additional 200
 
@@ -93,20 +93,20 @@ Current verification roll-up: **46 implemented, 13 tested, 190 planned, and 1 bl
 | F283 | P1 | Text to bullets | Local transformer | Tested |
 | F284 | P1 | Text unwrap | Local transformer | Tested |
 | F285 | P1 | Trim whitespace | Local transformer | Tested |
-| F286 | P1 | Remove duplicate lines | Local text tools | P1 planned |
-| F287 | P1 | Sort lines ascending | Local text tools | P1 planned |
-| F288 | P1 | Sort lines descending | Local text tools | P1 planned |
-| F289 | P1 | Deduplicate words | Local text tools | P1 planned |
-| F290 | P1 | Slug generation | Local text tools | P1 planned |
-| F291 | P1 | Email address extraction | Local text tools | P1 planned |
-| F292 | P1 | URL extraction | Local text tools | P1 planned |
-| F293 | P1 | Phone number extraction | Locale regex | P1 planned |
-| F294 | P1 | JSON formatting | Local parser | P1 planned |
-| F295 | P1 | JSON validation | Local parser | P1 planned |
+| F286 | P1 | Remove duplicate lines | Local text tools | Tested; stable first occurrence |
+| F287 | P1 | Sort lines ascending | Local text tools | Tested; locale-independent ordering |
+| F288 | P1 | Sort lines descending | Local text tools | Tested; locale-independent ordering |
+| F289 | P1 | Deduplicate words | Local text tools | Tested; case-insensitive, preserves first-seen spelling |
+| F290 | P1 | Slug generation | Local text tools | Tested; Unicode normalization and mark removal |
+| F291 | P1 | Email address extraction | Local text tools | Tested; deterministic pattern extraction |
+| F292 | P1 | URL extraction | Local text tools | Tested; unique HTTP(S) links |
+| F293 | P1 | Phone number extraction | Local text tools | Tested; heuristic number pattern, not locale validation |
+| F294 | P1 | JSON formatting | Local parser | Tested; parses and pretty-prints JSON |
+| F295 | P1 | JSON validation | Local parser | Tested; invalid input fails without output |
 | F296 | P1 | XML formatting | Android parser | P1 planned |
 | F297 | P1 | CSV to table preview | Local parser | P1 planned |
 | F298 | P1 | Table to CSV export | Local formatter | P1 planned |
-| F299 | P1 | Markdown to plain text | Local parser | P1 planned |
+| F299 | P1 | Markdown to plain text | Local parser | Tested; common headings/lists/links/images/code markers |
 | F300 | P1 | Plain text to Markdown | Local formatter | P1 planned |
 | F301 | P1 | Markdown table preview | Result Window | P1 planned |
 | F302 | P1 | Code block preview | Result Window | P1 planned |
@@ -114,10 +114,10 @@ Current verification roll-up: **46 implemented, 13 tested, 190 planned, and 1 bl
 | F304 | P1 | Character count | Local text tools | Tested; preview counts Unicode code points |
 | F305 | P1 | Word count | Local Unicode tokenizer | Tested; Unicode letters/numbers and combining marks |
 | F306 | P1 | Reading-time estimate | Local text tools | P1 planned |
-| F307 | P1 | Line count | Local text tools | P1 planned |
-| F308 | P1 | Byte count | Local text tools | P1 planned |
-| F309 | P1 | Sentence count | Break iterator | P1 planned |
-| F310 | P1 | Paragraph count | Local text tools | P1 planned |
+| F307 | P1 | Line count | Local text tools | Tested; included in Text statistics |
+| F308 | P1 | Byte count | Local text tools | Tested; UTF-8 bytes |
+| F309 | P1 | Sentence count | Local text tools | Tested; heuristic punctuation segmentation |
+| F310 | P1 | Paragraph count | Local text tools | Tested; blank-line segmentation |
 | F311 | P1 | Unicode character inspector | Unicode API | P1 planned |
 | F312 | P1 | Invisible-character viewer | Unicode API | P1 planned |
 | F313 | P1 | RTL text isolation | Layout direction | P1 planned |
@@ -155,7 +155,7 @@ Current verification roll-up: **46 implemented, 13 tested, 190 planned, and 1 bl
 | F345 | P1 | Save result | Local storage | Implemented; explicit local save, preview, and delete |
 | F346 | P1 | Search result card | Provider adapter | P2 planned |
 | F347 | P1 | URL preview card | Network provider | P2 planned |
-| F348 | P1 | Tracking parameter removal | Local URL parser | P1 planned |
+| F348 | P1 | Tracking parameter removal | Local URL parser | Tested; removes common UTM/ad query parameters and preserves other URL components |
 | F349 | P1 | Address format preview | Locale/address tools | P1 planned |
 | F350 | P1 | Date difference preview | Local date parser | P1 planned |
 | F351 | P1 | Time zone conversion | Local timezone API | P1 planned |
@@ -189,11 +189,11 @@ Current verification roll-up: **46 implemented, 13 tested, 190 planned, and 1 bl
 | F379 | P1 | Regex test preview | Java regex | P1 planned |
 | F380 | P1 | Regex explanation | Provider adapter | P2 planned |
 | F381 | P1 | Cron expression preview | Local parser | P1 planned |
-| F382 | P1 | UUID generation | Java UUID | P1 planned |
+| F382 | P1 | UUID generation | Java UUID | Tested; generated locally on explicit action |
 | F383 | P1 | Timestamp conversion | Java time | P1 planned |
-| F384 | P1 | Base64 encode/decode | Java Base64 | P1 planned |
-| F385 | P1 | URL encode/decode | Java URI | P1 planned |
-| F386 | P1 | Hash preview | Java crypto | P1 planned |
+| F384 | P1 | Base64 encode/decode | Java Base64 | Tested; UTF-8 input/output, malformed decode fails closed |
+| F385 | P1 | URL encode/decode | Java URI | Tested; UTF-8 form encoding |
+| F386 | P1 | Hash preview | Java crypto | Tested; local SHA-256 digest preview |
 | F387 | P1 | File-size converter | Local converter | P1 planned |
 | F388 | P1 | Color conversion | Local converter | P1 planned |
 | F389 | P1 | Hex color preview | Local converter | P1 planned |

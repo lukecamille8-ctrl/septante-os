@@ -164,7 +164,7 @@ Current checklist status: **14 implemented, 40 partial, 132 planned, 8 blocked, 
 | 156 | Flashcards/quizzes/study notes. | Planned | Existing user dictionary and local formatters cover only a small subset. |
 | 157 | Basic/scientific calculator. | Partial | Local deterministic calculator supports decimal expressions, powers, roots, trig and logs; no full scientific UI. |
 | 158 | Algebra/solve/factor/graph. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
-| 159 | Percent/ratio/statistics. | Partial | This audit adds local percentage-of and percentage-change helpers; ratios/statistics remain absent. |
+| 159 | Percent/ratio/statistics. | Partial | Local percentage-of/change and text statistics are available; ratio and numeric-statistics tools remain absent. |
 | 160 | Units and currency. | Partial | Currency is not implemented; percentage helpers added in this audit. |
 | 161 | Loan/interest/savings. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
 | 162 | Date/time/timezone. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
@@ -176,7 +176,7 @@ Current checklist status: **14 implemented, 40 partial, 132 planned, 8 blocked, 
 | 168 | Meeting/report/proposal/invoice tools. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
 | 169 | Templates and dynamic snippets. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
 | 170 | Shopping/travel helpers. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
-| 171 | Safe link preview and tracking cleanup. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
+| 171 | Safe link preview and tracking cleanup. | Partial | Local common tracking-parameter removal exists; no preview/reputation service, and it makes no safety guarantee. |
 | 172 | Sensitive-data detection/redaction. | Planned | Local calculator and explicit web/app handoffs cover only a small subset. |
 | 173 | Explicit screenshot/image OCR. | Planned | No OCR provider or user-mediated image import flow is configured. |
 | 174 | Screen Lens with platform-compliant capture. | Planned | No capture flow exists; Android MediaProjection requires user consent and lifecycle handling. |
