@@ -60,6 +60,21 @@ class SeptanteLocalConversionsTest {
     }
 
     @Test
+    fun `loan amortization computes payment interest and total with assumptions`() {
+        val result = SeptanteLocalConversions.execute("finance-loan", "100000 at 5% for 360 months").orEmpty()
+        assertTrue(result.startsWith("Monthly payment: 536.82"))
+        assertTrue(result.contains("Total interest: 93255.2"))
+        assertTrue(result.contains("Total paid: 193255.2"))
+        assertTrue(result.contains("excludes taxes, fees and insurance"))
+        val zeroRate = SeptanteLocalConversions.execute("finance-loan", "1200 at 0% for 12 months").orEmpty()
+        assertTrue(zeroRate.startsWith("Monthly payment: 100"))
+        assertTrue(zeroRate.contains("Total interest: 0"))
+        assertNull(SeptanteLocalConversions.execute("finance-loan", "10000 at 5%"))
+        assertNull(SeptanteLocalConversions.execute("finance-loan", "-5 at 5% for 12 months"))
+        assertNull(SeptanteLocalConversions.execute("finance-loan", "100 at 5% for 0 months"))
+    }
+
+    @Test
     fun `reading time is based on a transparent 200 words per minute estimate`() {
         assertEquals(
             "201 words\nEstimated reading time: 2 min at 200 words/min",

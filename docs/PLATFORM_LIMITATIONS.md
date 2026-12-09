@@ -26,14 +26,60 @@
   ISO/Gregorian `java.time` behavior, and timestamps require an explicit Unix unit
   or ISO instant.
 - File-size conversion uses SI/IEC byte units entered as text, not actual file
-  metadata. Color conversion accepts six-digit hex or `rgb(...)`; it reports
-  HSL values as text and does not render a swatch or support alpha/short hex.
+  metadata. Color conversion accepts six-digit hex, three-digit hex or
+  `rgb(...)`; it reports HSL values as text and does not render a swatch or
+  support alpha. The color preview computes WCAG relative luminance and
+  contrast ratios as text from the parsed value only; it shows no rendered
+  color and does not judge any real UI context.
+- Loan amortization accepts one fixed-rate principal, annual percentage rate
+  and term in months, and returns the equal monthly payment, total interest and
+  total paid (zero rate supported). It has no amortization schedule table,
+  compounding options, taxes, fees, insurance or currency/locale selection.
+- Address formatting accepts explicit `country`/`name`/`street`/`locality`/
+  `region`/`postal` key/value lines and supports only US, GB, DE, FR, JP, CA
+  and AU layouts. It does not geocode, validate or look up postal codes, and
+  unknown countries or malformed input fail closed.
+- Plain text to Markdown joins wrapped paragraphs and normalizes ATX headings,
+  bullets and numbering only; Markdown table preview renders an aligned
+  plain-text grid for simple pipe tables. Neither is a full Markdown parser or
+  a rendered Markdown view, and both reject input that does not match.
+- SQL formatting splits statements and places major clauses on new lines while
+  preserving string literals and comments, but it is not a full SQL parser and
+  rejects unbalanced quotes or text without SQL keywords. Log formatting
+  requires a detected ISO or logcat timestamp per line and normalizes level
+  names; stack trace summarizing is static text analysis that does not
+  deobfuscate, symbolicate or resolve minified frames. Shell safety and SQL
+  injection scans are fixed pattern lists over pasted text that execute
+  nothing: a clean result proves nothing about real safety, unlisted patterns
+  are missed, and only the listed shapes are reported.
 - CSV conversion supports strict comma-separated fields, double-quoted values
   and doubled quote escapes; Markdown conversion handles simple pipe tables and
   does not implement the full Markdown specification.
 - XML formatting requires a platform parser that supports all configured secure
   processing controls; if those controls are unavailable, formatting is rejected
   rather than falling back to external-entity processing.
+- Unicode inspection displays at most 256 code points and identifies common
+  formatting/bidi controls; it is not a comprehensive Unicode spoofing detector
+  or a substitute for reviewing the original text.
+- Locale-aware case, number, date and sort previews require an explicit
+  well-formed locale tag, use platform locale and collation data, and do not
+  parse locale-formatted numbers as input; unassigned but well-formed tags fall
+  back to platform defaults. They are not translation or dictionary services.
+- Duration arithmetic accepts clock (`H:MM:SS`) and compact (`2h30m`) duration
+  units only, without dates or time zones. Line diff is a bounded line-level LCS
+  (120 lines per side), not a word, formatting or document diff.
+- Redaction uses fixed pattern, JSON field-name and HTTP header-name lists; it
+  can miss unlisted secrets, inspects no HTTP bodies, and makes no safety
+  guarantee about the remaining text.
+- Regex preview compiles Java regexes with a 128-character pattern cap and a
+  4,096-character subject cap, and rejects nested or alternation quantifier
+  patterns as ambiguous; it is a preview, not a sandbox, and very unusual
+  patterns can still be slow.
+- Cron preview supports five-field minute schedules only (no seconds, names,
+  time zones or `@` aliases), returns the next five occurrences within 366 days,
+  and treats either day field as matching when both day fields are restricted.
+- DPI/PPI conversion is arithmetic on values entered as text; it does not probe
+  device hardware or inspect images.
 - Insert and Replace depend on the host editor's `InputConnection` support. Raw or
   unconventional input editors may not expose a valid selection or reliable cursor
   state.

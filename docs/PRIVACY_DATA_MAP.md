@@ -18,11 +18,25 @@ This foundation performs transformations entirely inside the keyboard process.
 - Date/time utilities: ISO dates, timestamps and named time zones are processed
   locally. No device location, calendar, or network time service is accessed.
 - File-size and color converters: only the text entered in the Result Window is
-  parsed locally; no filesystem, image, or device-color data is read.
+  parsed locally; no filesystem, image, or device-color data is read. The color
+  preview's luminance and contrast numbers are computed on-device from that
+  parsed value.
+- Developer and markup previews (SQL and log formatting, stack trace summary,
+  shell/SQL injection scans, address layout, plain text to Markdown and table
+  preview): operate only on the pasted preview text, entirely on-device. The
+  scans execute no commands and no queries, and nothing is transmitted.
 - CSV/table conversion: parsing and formatting operate only on the current text
   preview and remain local until the user applies, saves, or shares the result.
 - XML formatting: parses only the current preview on-device; DTD and external
   entity access are disabled, and unsupported secure parser settings fail closed.
+- Unicode inspection: code-point names and invisible/control markers are
+  generated locally from the selected preview, capped to 256 displayed code
+  points, and are not persisted.
+- Local preview tools (locale formatting, duration arithmetic, line diff,
+  redaction, regex testing, cron preview and DPI conversion): operate only on
+  the current preview text, entirely on-device. Outputs stay in the Result
+  Window until an explicit Insert, Replace, Save or Share and are not persisted;
+  redaction never transmits the pasted content.
 - Saved result: stored in app-private local preferences only after the user taps Save;
   not synced to an account. The keyboard shelf supports previewing, deleting one
   item, or clearing all saved results. At most 20 results (32,768 UTF-16 code units each)

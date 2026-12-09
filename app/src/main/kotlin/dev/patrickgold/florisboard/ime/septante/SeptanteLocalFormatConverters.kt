@@ -38,6 +38,14 @@ object SeptanteLocalFormatConverters {
     fun execute(actionId: String, source: String): String? = when (actionId) {
         "file-size-convert" -> convertFileSize(source)
         "color-convert" -> convertColor(source)
+        "color-preview" -> previewColor(source)
+        else -> null
+    }
+
+    fun usage(actionId: String): String? = when (actionId) {
+        "file-size-convert" -> "Usage: <value> <unit> to <unit>, e.g. 1.5 GiB to MiB"
+        "color-convert" -> "Usage: a hex color like #ff0000 (or #f00) or rgb(255, 0, 0)"
+        "color-preview" -> "Usage: a hex color like #336699 or rgb(51, 102, 153) for a contrast preview"
         else -> null
     }
 
@@ -53,30 +61,69 @@ object SeptanteLocalFormatConverters {
         return "${format(value)} $fromName = ${format(converted)} $toName"
     }
 
-    private fun convertColor(source: String): String? {
-        val hexMatch = Regex("""^\s*#?([0-9a-f]{6})\s*$""", RegexOption.IGNORE_CASE).matchEntire(source)
+    private fun parseColor(source: String): Triple<Int, Int, Int>? {
+        val hexMatch = Regex("""^\s*#?([0-9a-f]{3}|[0-9a-f]{6})\s*$""", RegexOption.IGNORE_CASE).matchEntire(source)
         val rgbMatch = Regex(
             """^\s*rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)\s*$""",
             RegexOption.IGNORE_CASE,
         ).matchEntire(source)
-        val red: Int
-        val green: Int
-        val blue: Int
         if (hexMatch != null) {
-            val color = hexMatch.groupValues[1].toLongOrNull(16)?.toInt() ?: return null
-            red = color shr 16 and 0xFF
-            green = color shr 8 and 0xFF
-            blue = color and 0xFF
-        } else if (rgbMatch != null) {
-            red = rgbMatch.groupValues[1].toIntOrNull()?.takeIf { it in 0..255 } ?: return null
-            green = rgbMatch.groupValues[2].toIntOrNull()?.takeIf { it in 0..255 } ?: return null
-            blue = rgbMatch.groupValues[3].toIntOrNull()?.takeIf { it in 0..255 } ?: return null
-        } else {
-            return null
+            val digits = hexMatch.groupValues[1]
+            val expanded = if (digits.length == 3) digits.map { "$it$it" }.joinToString("") else digits
+            val color = expanded.toLongOrNull(16)?.toInt() ?: return null
+            return Triple(color shr 16 and 0xFF, color shr 8 and 0xFF, color and 0xFF)
         }
+        if (rgbMatch != null) {
+            val red = rgbMatch.groupValues[1].toIntOrNull()?.takeIf { it in 0..255 } ?: return null
+            val green = rgbMatch.groupValues[2].toIntOrNull()?.takeIf { it in 0..255 } ?: return null
+            val blue = rgbMatch.groupValues[3].toIntOrNull()?.takeIf { it in 0..255 } ?: return null
+            return Triple(red, green, blue)
+        }
+        return null
+    }
+
+    private fun convertColor(source: String): String? {
+        val (red, green, blue) = parseColor(source) ?: return null
         val (hue, saturation, lightness) = rgbToHsl(red, green, blue)
         val hex = String.format(Locale.ROOT, "%02X%02X%02X", red, green, blue)
         return "HEX: #$hex\nRGB: $red, $green, $blue\nHSL: ${format(hue)}°, ${format(saturation)}%, ${format(lightness)}%"
+    }
+
+    private fun previewColor(source: String): String? {
+        val (red, green, blue) = parseColor(source) ?: return null
+        val (hue, saturation, lightness) = rgbToHsl(red, green, blue)
+        val hex = String.format(Locale.ROOT, "%02X%02X%02X", red, green, blue)
+        val luminance = relativeLuminance(red, green, blue)
+        val vsWhite = 1.05 / (luminance + 0.05)
+        val vsBlack = (luminance + 0.05) / 0.05
+        val bestIsBlack = vsBlack >= vsWhite
+        val bestRatio = if (bestIsBlack) vsBlack else vsWhite
+        val bestName = if (bestIsBlack) "black" else "white"
+        return buildString {
+            append("HEX: #$hex\n")
+            append("RGB: $red, $green, $blue\n")
+            append("HSL: ${format(hue)}°, ${format(saturation)}%, ${format(lightness)}%\n")
+            append("Relative luminance: ${"%.4f".format(Locale.ROOT, luminance)}\n")
+            append("Contrast vs white text: ${"%.2f".format(Locale.ROOT, vsWhite)}:1 (${contrastVerdict(vsWhite)})\n")
+            append("Contrast vs black text: ${"%.2f".format(Locale.ROOT, vsBlack)}:1 (${contrastVerdict(vsBlack)})\n")
+            append("Best text color here: $bestName (" + "%.2f".format(Locale.ROOT, bestRatio) + ":1)\n")
+            append("Text-only preview: no color swatch is rendered; ratios use the WCAG relative luminance formula.")
+        }
+    }
+
+    private fun contrastVerdict(ratio: Double): String = when {
+        ratio >= 7.0 -> "passes AAA normal text"
+        ratio >= 4.5 -> "passes AA normal text"
+        ratio >= 3.0 -> "passes AA large text only"
+        else -> "fails AA"
+    }
+
+    private fun relativeLuminance(red: Int, green: Int, blue: Int): Double {
+        fun channel(value: Int): Double {
+            val c = value / 255.0
+            return if (c <= 0.03928) c / 12.92 else Math.pow((c + 0.055) / 1.055, 2.4)
+        }
+        return 0.2126 * channel(red) + 0.7152 * channel(green) + 0.0722 * channel(blue)
     }
 
     private fun rgbToHsl(red: Int, green: Int, blue: Int): Triple<BigDecimal, BigDecimal, BigDecimal> {
